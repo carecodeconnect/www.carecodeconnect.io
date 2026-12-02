@@ -16,7 +16,7 @@
 
 - [ ] 3.1 Crop the Dartmouth typescript page
 - [ ] 3.2 Extract the Automata Studies title page
-- [ ] 3.3 Author approves, then download the three portraits and record credits
+- [x] 3.3 Author approves, then download the three portraits and record credits
 
 ## 4. Slides
 
