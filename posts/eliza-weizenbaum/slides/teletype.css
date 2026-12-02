@@ -49,3 +49,6 @@ body,.reveal,.reveal-viewport{background:#000!important;color:#fff}
 .reveal .ctss pre{all:unset;display:block;height:520px;overflow:auto;white-space:pre-wrap;font:19.5px/1.5 'Courier Prime',monospace;background:var(--paper);color:var(--ink);padding:14px 20px;box-sizing:border-box}
 .ctss input{width:100%;box-sizing:border-box;font:22px 'Courier Prime',monospace;background:#000;color:#fff;border:1px solid #777;padding:8px 20px}
 .ctss input:focus-visible{outline:2px solid #fff}
+.reveal .portrait p{font-size:22px;text-align:left;margin:.35em 0}
+.reveal .portrait blockquote p{font-size:24px}
+.reveal #overview p{text-align:left;font-size:32px}

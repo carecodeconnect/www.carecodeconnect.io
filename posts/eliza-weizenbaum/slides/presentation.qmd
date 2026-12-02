@@ -107,6 +107,15 @@ Jeff Shrager wrote this BASIC ELIZA in 1973. *Creative Computing* published it i
 15. Bullies.
 :::
 
+## OVERVIEW {#overview .quotes}
+
+ELIZA aimed to make the interface with the machine a conversation.
+
+Trust, passing and the credibility of AI
+
+::: {.notes}
+:::
+
 ## {#dartmouth}
 
 ![](images/dartmouth-1955-p1-highlight.jpg){alt="Typescript: A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence, page 1" height="560"}
@@ -140,11 +149,91 @@ Dartmouth proposal, 31 August 1955 [@new_dartmouth1955]
 ::: {.notes}
 :::
 
+## {#turing-life .quotes .portrait}
+
+::: {.columns}
+::: {.column width="36%"}
+![](images/turing-1951.jpg){alt="Alan Turing, 1951" height="480"}
+:::
+::: {.column width="64%"}
+> "Like any homosexual man, he was living an imitation game, not in the sense of conscious play-acting, but by being accepted as a person that he was not."
+>
+> Hodges, *Alan Turing: The Enigma* [-@hodges2014enigma, pp. 163--164]
+
+Alan Turing, 1951. Elliott & Fry
+:::
+:::
+
+::: {.notes}
+:::
+
 ## {#striking-form .quotes}
 
 > "Some subjects have been very hard to convince that ELIZA (with its present script) is *not* human. This is a striking form of Turing's test."
 >
 > Weizenbaum [-@weizenbaum1966eliza, p. 42]
+
+::: {.notes}
+:::
+
+## JOSEPH WEIZENBAUM {#weizenbaum .quotes .portrait}
+
+::: {.columns}
+::: {.column width="36%"}
+![](images/weizenbaum-1982.jpg){alt="Joseph Weizenbaum, 1982" height="480"}
+:::
+::: {.column width="64%"}
+1923 Born in Berlin to a Jewish family
+
+1936 Flees Nazi Germany at 13, to Detroit
+
+1963 MIT, Project MAC
+
+1966 ELIZA
+
+1976 *Computer Power and Human Reason*
+
+2008 Dies in Germany
+
+[@ciston2026inventing, pp. 45--53, 320]. Photo 1982, Rochester Institute of Technology
+:::
+:::
+
+::: {.notes}
+:::
+
+## 1966 {#eliza-aims .quotes}
+
+> "ELIZA is a program which makes natural language conversation with a computer possible." [@weizenbaum1966eliza, p. 36]
+
+> "ELIZA shows, if nothing else, how easy it is to create and maintain the illusion of understanding, hence perhaps of judgment deserving of credibility. A certain danger lurks there." [@weizenbaum1966eliza, pp. 42--43]
+
+::: {.notes}
+:::
+
+## "THE WORLD'S FIRST CHATBOT" {#first-chatbot .quotes}
+
+> "the psychiatric interview is one of the few examples of categorized dyadic natural language communication in which one of the participating pair is free to assume the pose of knowing almost nothing of the real world." [@weizenbaum1966eliza, p. 42]
+
+> "Weizenbaum did not intend to invent the chatbot" [@shrager2024eliza, p. 1]
+
+::: {.notes}
+:::
+
+## CARL ROGERS {#rogers .quotes .portrait}
+
+::: {.columns}
+::: {.column width="36%"}
+![](images/carl-rogers.jpg){alt="Drawing of Carl Rogers" height="480"}
+:::
+::: {.column width="64%"}
+> "play (I should really say parody) the role of a Rogerian psychotherapist engaged in an initial interview with a patient."
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 3]
+
+Drawing uploaded by [Didius](https://commons.wikimedia.org/wiki/File:Carl_Ransom_Rogers.jpg), [CC BY 2.5](https://creativecommons.org/licenses/by/2.5)
+:::
+:::
 
 ::: {.notes}
 :::

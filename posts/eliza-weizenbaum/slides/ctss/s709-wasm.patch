@@ -1,4 +1,4 @@
-diff --color -ruN /tmp/mad/s709x/s709-2.4.4/commdev.c /tmp/mad/wsrc/commdev.c
+diff --color -ruN s709x/s709-2.4.4/commdev.c wsrc/commdev.c
 --- s709x/s709-2.4.4/commdev.c	2025-05-20 20:25:54.000000000 +0200
 +++ wsrc/commdev.c	2026-12-02 11:27:28.976676155 +0100
 @@ -41,8 +41,11 @@
@@ -402,7 +402,7 @@ diff --color -ruN /tmp/mad/s709x/s709-2.4.4/commdev.c /tmp/mad/wsrc/commdev.c
 +   commattach (dev);
     return (0);
  }
-diff --color -ruN /tmp/mad/s709x/s709-2.4.4/s709.c /tmp/mad/wsrc/s709.c
+diff --color -ruN s709x/s709-2.4.4/s709.c wsrc/s709.c
 --- s709x/s709-2.4.4/s709.c	2015-03-19 20:52:05.000000000 +0100
 +++ wsrc/s709.c	2026-12-02 11:30:51.859236545 +0100
 @@ -45,7 +45,7 @@
