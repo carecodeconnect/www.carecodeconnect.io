@@ -386,6 +386,19 @@ DID YOUR PARENTS AM AFRAID OF YOU. The mistake is in the recorded output, and it
 ::: {.notes}
 :::
 
+## THE CON MAN {#con-man .quotes}
+
+> "So the consistent theme here is that I'm fundamentally a con man."
+>
+> Weizenbaum to McCorduck, quoted in *Inventing ELIZA* [-@ciston2026inventing, p. 48]
+
+> "Weizenbaum the innovator was also a bit of a trickster with computers"
+>
+> *Inventing ELIZA* [-@ciston2026inventing, p. 45]
+
+::: {.notes}
+:::
+
 ## {#computer-power .quotes}
 
 ::: {.columns}
@@ -400,6 +413,32 @@ DID YOUR PARENTS AM AFRAID OF YOU. The mistake is in the recorded output, and it
 > "deceptive software design turns a potentially mutually transformative communicative encounter between humans and computers into an alienating one." *Inventing ELIZA* [@ciston2026inventing, p. 54]
 :::
 :::
+
+::: {.notes}
+:::
+
+## JUDGMENT AND CALCULATION {#judgment .quotes}
+
+> "his vision of rationality tragically twisted so as to equate it with logicality."
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 13]
+
+> "since we do not now have any ways of making computers wise, we ought not now to give computers tasks that demand wisdom."
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 227]
+
+::: {.notes}
+:::
+
+## THE ARTIFICIAL INTELLIGENTSIA {#intelligentsia .quotes}
+
+> "there is nothing at all which humans know that cannot, at least in principle, be somehow made accessible to computers."
+>
+> The proposition Weizenbaum attributes to them [-@weizenbaum1976computer, p. 207]
+
+> "life is what is computable and only that."
+>
+> The theories that "have hypnotized the artificial intelligentsia" [@weizenbaum1976computer, p. 200]
 
 ::: {.notes}
 :::
