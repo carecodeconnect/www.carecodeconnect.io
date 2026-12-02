@@ -759,11 +759,20 @@ A chatbot app for mental health, based on cognitive behavioural therapy.
 
 ## CRITICAL TECHNICAL PRACTICE {#critical-practice .quotes .tight}
 
+::: {.columns}
+::: {.column width="34%"}
+![](images/agre-1997-title-page.png){alt="Title page of Philip E. Agre, Computation and Human Experience, Cambridge University Press"}
+
+Title page, Cambridge University Press, 1997
+:::
+::: {.column width="66%"}
 > "one foot planted in the craft work of design and the other foot planted in the reflexive work of critique" [@agre1997toward, p. 155]
 
 **"Toward a Critical Technical Practice"** (1997) Agre's account of trying to reform AI from inside. AI's words, such as "planning", are precise as programs and vague as claims about people.
 
 ***Computation and Human Experience*** (1997) AI treats the mind as a space apart from the world. Agre starts instead from everyday interaction, and builds programs to learn from where they fail. Criticism becomes part of technical work [@agre1997computation].
+:::
+:::
 
 ::: {.notes}
 **Philip Agre:** Trained in AI at MIT. Agre read Heidegger and Garfinkel to find words for what was wrong with AI's methods.
