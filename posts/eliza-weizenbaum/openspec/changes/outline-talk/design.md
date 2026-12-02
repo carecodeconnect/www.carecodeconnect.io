@@ -16,7 +16,7 @@ Source PDFs are held locally, outside the repo. Literature review page numbers a
 
 | # | Section | Min | On screen |
 |---|---|---|---|
-| 1 | Title and BASIC opening (existing) | 2 | Live BASIC |
+| 1 | Title and BASIC opening (existing) | 1 | Live BASIC |
 | 2 | Overview | 1 | Aim of the talk |
 | 3 | Dartmouth, 1955 | 2 | Typescript page |
 | 4 | Imitation game, 1950 | 3 | Turing quotations |
@@ -26,10 +26,11 @@ Source PDFs are held locally, outside the repo. Literature review page numbers a
 | 8 | ELIZA's aims, 1966 | 3 | "Striking form of Turing's test" after the Turing slides and before the ELIZA introduction; other quotations |
 | 9 | "World's first chatbot"? | 2 | Phrase, then qualification |
 | 10 | Carl Rogers | 1 | Portrait |
-| 11 | ELIZA DEMO | 3 | 1965 photo, MAD-SLIP, research purpose, then terminal |
-| 12 | THE ELIZA EFFECT | 2 | Turkle |
-| 13 | Computer Power and Human Reason, 1976 | 3 | Cover, criticisms |
-| 14 | Next Steps | 2 | To be written |
+| 11 | ELIZA DEMO | 3 | 1965 photo, MAD-SLIP and research quotation, terminal |
+| 12 | The name: Weizenbaum, Pygmalion, My Fair Lady | 2 | Quotations, before/after images |
+| 13 | THE ELIZA EFFECT | 2 | Turkle |
+| 14 | Computer Power and Human Reason, 1976 | 3 | Cover, criticisms |
+| 15 | Next Steps | 1 | To be written |
 
 The order is thematic: Turing (1950) comes after Dartmouth (1955). The notes should say so.
 
@@ -55,6 +56,7 @@ Checked against the PDF in this planning pass:
 
 - Weizenbaum 1966, pp. 42-43 (scan): "ELIZA shows, if nothing else, how easy it is to create and maintain the illusion of understanding, hence perhaps of judgment deserving of credibility. A certain danger lurks there." Also p. 42: "The human speaker will, as has been said, contribute much to clothe ELIZA'S responses in vestments of plausibility."
 - Weizenbaum 1966, p. 42, on experiments: "Some subjects have been very hard to convince that ELIZA (with its present script) is not human. This is a striking form of Turing's test."
+- Weizenbaum 1966, p. 36 (scan), on the name; *Pygmalion* Act I (PDF 94), "pass that girl off".
 - Goffman 1963, p. 42 (PDF 51); Garfinkel 1967, pp. 136-137 (PDF 76, scan read by eye).
 - Turkle 1995, printed p. 101 (PDF 103; the literature review gives the PDF page).
 - *Inventing ELIZA*, printed p. 23 (PDF 25): Project MAC reports "emphasize ELIZA's original conception as an educational and research tool rather than merely a conversational chatbot."
