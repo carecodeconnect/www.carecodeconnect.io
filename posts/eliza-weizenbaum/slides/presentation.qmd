@@ -678,7 +678,7 @@ A chatbot app for mental health, based on cognitive behavioural therapy.
 **Segue:** If anthropomorphism is a design variable, then designers choose how much of it to use. Weizenbaum wrote about what builders should refuse, and what they should ask themselves.
 :::
 
-## IMPLICATIONS FOR PRACTICE: HOW TO BUILD {#what-not-to-build .quotes .tight}
+## IMPLICATIONS FOR PRACTICE {#what-not-to-build .quotes .tight}
 
 > "I would put all projects that propose to substitute a computer system for a human function that involves interpersonal respect, understanding, and love in the same category."
 >
@@ -695,7 +695,7 @@ A chatbot app for mental health, based on cognitive behavioural therapy.
 ::: {.notes}
 :::
 
-## IMPLICATIONS FOR PRACTICE: HOW TO BUILD {#how-to-build .quotes .tight}
+## IMPLICATIONS FOR PRACTICE {#how-to-build .quotes .tight}
 
 > "I urge the introduction of ethical thought into science planning."
 >
@@ -714,30 +714,10 @@ A chatbot app for mental health, based on cognitive behavioural therapy.
 > *Inventing ELIZA* [-@ciston2026inventing, p. 262]
 
 ::: {.notes}
-**Segue:** Weizenbaum asks builders what their work is finally used for. Philip Agre tried to make that kind of criticism part of technical work.
+**Segue:** Weizenbaum asks builders what their work is finally used for. The authors of *Inventing ELIZA* turn this into lessons for now.
 :::
 
-## CRITICAL TECHNICAL PRACTICE {#critical-practice .quotes .tight}
-
-> "one foot planted in the craft work of design and the other foot planted in the reflexive work of critique" [@agre1997toward, p. 155]
-
-**"Toward a Critical Technical Practice"** (1997) Agre's account of trying to reform AI from inside. AI's words, such as "planning", are precise as programs and vague as claims about people.
-
-***Computation and Human Experience*** (1997) AI treats the mind as a space apart from the world. Agre starts instead from everyday interaction, and builds programs to learn from where they fail. Criticism becomes part of technical work [@agre1997computation].
-
-::: {.notes}
-**Philip Agre:** Trained in AI at MIT. Agre read Heidegger and Garfinkel to find words for what was wrong with AI's methods.
-
-**Article:** The vagueness of AI's vocabulary is on p. 142, routine interaction instead of problem solving in the mind on p. 149, and "complex engagement, not a clean break" on p. 151.
-
-**Book:** Defines critical technical practice as one where critical reflection is part of the practice itself (p. xii). It calls the mind-apart view mentalism and the alternative interactionism (p. 24, chapter 3). Its program Pengi plays a video game by improvising. Agre says critical tools should be "not hammers but scalpels" (p. 24).
-
-**Agre on Weizenbaum:** Agre says Weizenbaum rejects AI's idea of rationality on ethical grounds, but largely accepts that it can be built (p. 20). Agre questions it on technical grounds too.
-
-**Segue:** Agre asks builders to be critics of their own work. The authors of *Inventing ELIZA* turn Weizenbaum's questions into lessons for now.
-:::
-
-## PRACTICAL IMPLICATIONS {#next-steps-eliza .quotes .context .steps-list}
+## IMPLICATIONS FOR PRACTICE {#next-steps-eliza .quotes .context .steps-list}
 
 - **What not to compute** "what problems should and should not be solved computationally" (p. 287)
 
@@ -767,13 +747,34 @@ A chatbot app for mental health, based on cognitive behavioural therapy.
 **Segue:** The authors ask what should and should not be computed. Weizenbaum put that question in 1976.
 :::
 
-## PRACTICAL IMPLICATIONS {#next-steps .quotes}
+## IMPLICATIONS FOR PRACTICE {#next-steps .quotes}
 
 > "the relevant issues are neither technological nor even mathematical; they are ethical. They cannot be settled by asking questions beginning with 'can.' The limits of the applicability of computers are ultimately statable only in terms of oughts."
 >
 > Weizenbaum [-@weizenbaum1976computer, p. 227]
 
 ::: {.notes}
+**Segue:** Weizenbaum says these questions are ethical. Philip Agre tried to make that kind of criticism part of technical work.
+:::
+
+## CRITICAL TECHNICAL PRACTICE {#critical-practice .quotes .tight}
+
+> "one foot planted in the craft work of design and the other foot planted in the reflexive work of critique" [@agre1997toward, p. 155]
+
+**"Toward a Critical Technical Practice"** (1997) Agre's account of trying to reform AI from inside. AI's words, such as "planning", are precise as programs and vague as claims about people.
+
+***Computation and Human Experience*** (1997) AI treats the mind as a space apart from the world. Agre starts instead from everyday interaction, and builds programs to learn from where they fail. Criticism becomes part of technical work [@agre1997computation].
+
+::: {.notes}
+**Philip Agre:** Trained in AI at MIT. Agre read Heidegger and Garfinkel to find words for what was wrong with AI's methods.
+
+**Article:** The vagueness of AI's vocabulary is on p. 142, routine interaction instead of problem solving in the mind on p. 149, and "complex engagement, not a clean break" on p. 151.
+
+**Book:** Defines critical technical practice as one where critical reflection is part of the practice itself (p. xii). It calls the mind-apart view mentalism and the alternative interactionism (p. 24, chapter 3). Its program Pengi plays a video game by improvising. Agre says critical tools should be "not hammers but scalpels" (p. 24).
+
+**Agre on Weizenbaum:** Agre says Weizenbaum rejects AI's idea of rationality on ethical grounds, but largely accepts that it can be built (p. 20). Agre questions it on technical grounds too.
+
+**Close:** Agre asks builders to be critics of their own work.
 :::
 
 ## RESOURCES {#resources}
