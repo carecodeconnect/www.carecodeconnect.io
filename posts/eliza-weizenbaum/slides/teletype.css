@@ -44,11 +44,15 @@ body,.reveal,.reveal-viewport{background:#000!important;color:#fff}
 .reveal #computer-power blockquote{font-size:22px}
 .reveal #eliza-demo>p{font-size:30px}
 .reveal :is(#dartmouth,#weizenbaum-eliza) p{font-size:18px;text-align:center;margin:.3em 0}
-.reveal :is(#dartmouth,#weizenbaum-eliza) img{margin:0 auto;display:block}
+.reveal :is(#dartmouth,#weizenbaum-eliza) img{max-height:510px;width:auto;margin:0 auto;display:block}
 .ctss{width:1040px;margin:0 auto;text-align:left;background-color:var(--paper);background-image:radial-gradient(circle,#000 3.2px,transparent 3.7px),radial-gradient(circle,#000 3.2px,transparent 3.7px);background-size:30px 24px;background-position:left top,right top;background-repeat:repeat-y;padding:0 36px;box-sizing:border-box;border-bottom:35px solid #26323a;border-radius:0 0 6px 6px}
-.reveal .ctss pre{all:unset;display:block;height:500px;overflow:auto;scrollbar-width:none;white-space:pre-wrap;font:19.5px/1.5 'Courier Prime',monospace;color:var(--ink);padding:14px 0 0;box-sizing:border-box}
+.reveal .ctss pre{all:unset;display:block;height:440px;overflow:auto;scrollbar-width:none;white-space:pre-wrap;font:19.5px/1.5 'Courier Prime',monospace;color:var(--ink);padding:14px 0 0;box-sizing:border-box}
 .ctss input{width:100%;box-sizing:border-box;font:19.5px/1.5 'Courier Prime',monospace;background:none;color:var(--ink);border:0;border-top:1px dashed #8a8d86;padding:8px 0;outline:0}
 .ctss:focus-within{box-shadow:0 0 0 2px #fff}
 .reveal .portrait p{font-size:22px;text-align:left;margin:.35em 0}
 .reveal .portrait blockquote p{font-size:24px}
-.reveal #overview p{text-align:left;font-size:32px}
+.reveal .overview-list{columns:2;break-inside:avoid;column-gap:40px;display:block;width:100%;margin:0;padding-left:2em;box-sizing:border-box;font-size:24px;line-height:1.9;text-align:left}
+.reveal .overview-list a{text-decoration:none}
+.reveal #computer-power h2{font-size:1.25em}
+.reveal #computer-power img{max-height:500px;width:auto}
+.reveal #my-fair-lady-trailer iframe{height:500px;width:889px}
