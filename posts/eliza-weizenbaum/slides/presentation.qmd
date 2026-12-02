@@ -349,6 +349,24 @@ window.addEventListener('load', function () {
 ::: {.notes}
 :::
 
+## THE ELIZA EFFECT {#computer-power .quotes}
+
+::: {.columns}
+::: {.column width="36%"}
+![](images/computer-power-cover.png){alt="Cover of Joseph Weizenbaum, Computer Power and Human Reason: From Judgment to Calculation" height="560"}
+:::
+::: {.column width="64%"}
+> "My own shock was administered not by any important political figure espousing his philosophy of science, but by some people who insisted on misinterpreting a piece of work I had done." [@weizenbaum1976computer, p. 2]
+
+> "What I had not realized is that extremely short exposures to a relatively simple computer program could induce powerful delusional thinking in quite normal people." [@weizenbaum1976computer, p. 7]
+
+> "they can explain the computer's intellectual feats only by bringing to bear the single analogy available to them, that is, their model of their own capacity to think." [@weizenbaum1976computer, p. 10]
+:::
+:::
+
+::: {.notes}
+:::
+
 ## THE ELIZA EFFECT {#eliza-effect .quotes .portrait}
 
 ::: {.columns}
@@ -392,24 +410,6 @@ window.addEventListener('load', function () {
 > "Weizenbaum the innovator was also a bit of a trickster with computers"
 >
 > *Inventing ELIZA* [-@ciston2026inventing, p. 45]
-
-::: {.notes}
-:::
-
-## COMPUTER POWER AND HUMAN REASON {#computer-power .quotes}
-
-::: {.columns}
-::: {.column width="36%"}
-![](images/computer-power-cover.png){alt="Cover of Joseph Weizenbaum, Computer Power and Human Reason: From Judgment to Calculation" height="560"}
-:::
-::: {.column width="64%"}
-> "My own shock was administered not by any important political figure espousing his philosophy of science, but by some people who insisted on misinterpreting a piece of work I had done." [@weizenbaum1976computer, p. 2]
-
-> "What I had not realized is that extremely short exposures to a relatively simple computer program could induce powerful delusional thinking in quite normal people." [@weizenbaum1976computer, p. 7]
-
-> "they can explain the computer's intellectual feats only by bringing to bear the single analogy available to them, that is, their model of their own capacity to think." [@weizenbaum1976computer, p. 10]
-:::
-:::
 
 ::: {.notes}
 :::
