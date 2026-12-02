@@ -6,6 +6,7 @@ pagetitle: "ELIZA's Warning: Joseph Weizenbaum's lessons for the age of generati
 draft: true
 resources:
   - "basic/*"
+  - "ctss/*"
 bibliography: refs.bib
 format:
   revealjs:
@@ -341,6 +342,40 @@ The faint reversed text was the back of the paper. There, script 200, adapted fr
 DID YOUR PARENTS AM AFRAID OF YOU. The mistake is in the recorded output, and it stays.
 :::
 
+## {#eliza-live}
+
+```{=html}
+<div class="ctss" role="region" aria-label="Live MAD-SLIP ELIZA on CTSS"><pre aria-live="polite"></pre><input maxlength="70" autocomplete="off" spellcheck="false" disabled aria-label="Type to ELIZA and press Enter"></div>
+<script>
+window.addEventListener('load', function () {
+  var box = document.querySelector('.ctss'), pre = box.querySelector('pre'), inp = box.querySelector('input'), w, shown = '';
+  function draw(s) { shown += s.replace(/\r/g, '').replace(/[^\n -~]/g, ''); pre.textContent = shown; pre.scrollTop = pre.scrollHeight; }
+  function start() {
+    if (w || new URLSearchParams(location.search).has('receiver')) return; // not in speaker-view previews
+    w = new Worker('ctss/worker.js');
+    w.onerror = function (e) { pre.textContent = 'CTSS did not start: ' + e.message; };
+    w.onmessage = function (e) { var d = e.data;
+      if (d.status) pre.textContent = d.status + ' ...';
+      if (d.text) draw(d.text);
+      if (d.ready) { inp.disabled = false; if (Reveal.getCurrentSlide().id === 'eliza-live') inp.focus({ preventScroll: true }); }
+      if (d.error) pre.textContent = 'CTSS stopped: ' + d.error; };
+  }
+  inp.addEventListener('keydown', function (e) {
+    if (/^Page/.test(e.key)) { e.preventDefault(); e.stopPropagation(); inp.blur(); e.key === 'PageDown' ? Reveal.next() : Reveal.prev(); return; }
+    e.stopPropagation(); if (e.key !== 'Enter') return; e.preventDefault();
+    var t = inp.value.replace(/[\u2018\u2019]/g, "'").replace(/[^ -~]/g, '').trim(); if (!t) return;
+    inp.value = ''; w.postMessage(t);
+  });
+  function at(s) { if (/^(eliza-demo|eliza-terminal|eliza-live)$/.test(s.id)) start(); if (s.id === 'eliza-live' && !inp.disabled) inp.focus({ preventScroll: true }); }
+  Reveal.on('slidechanged', function (e) { at(e.currentSlide); }); Reveal.on('ready', function (e) { at(e.currentSlide); });
+  if (Reveal.isReady()) at(Reveal.getCurrentSlide());
+});
+</script>
+```
+
+::: {.notes}
+:::
+
 ## WHY "ELIZA"? {#eliza-name .quotes}
 
 > "Its name was chosen to emphasize that it may be incrementally improved by its users, since its language abilities may be continually improved by a 'teacher'. Like the Eliza of Pygmalion fame, it can be made to appear even more civilized, the relation of appearance to reality, however, remaining in the domain of the playwright."
@@ -449,6 +484,8 @@ DID YOUR PARENTS AM AFRAID OF YOU. The mistake is in the recorded output, and it
 Session output: [rupertl/eliza-ctss](https://github.com/rupertl/eliza-ctss), Weizenbaum's code released under CC0. The login and the conversation come from two separate recorded runs.
 
 BASIC listing: [elizagen.org archive](https://github.com/jeffshrager/elizagen.org), Jeff Shrager, edited by Steve North. The BBC Micro screen is a reconstruction. Commas are left out of the input, because BASIC treats them as separators.
+
+Live ELIZA: the same code, running on CTSS on the s709 IBM 7094 emulator (MIT licence), compiled to WebAssembly. [Source and changes](ctss/README.txt).
 
 BASIC interpreter: [Matrix Brandy BASIC VI](https://github.com/stardot/MatrixBrandy) 1.23.6, a BBC BASIC interpreter (GPL v2), compiled to WebAssembly with [Emscripten](https://emscripten.org/) 3.1.64. [Licence, source and changes](basic/README.txt).
 

@@ -87,6 +87,7 @@ Copeland and Proudfoot (p. 19) say the man-imitates-woman game is "frequently mi
 ## Risks / Trade-offs
 
 - The retrospective McCarthy quotation explains the term "artificial intelligence", not the aim of AI. Keep them separate.
+- Live ELIZA needs about 550 MB of memory and keeps a core busy; test on the talk laptop. The recorded terminal is the fallback.
 - Twelve sections in 30 minutes is tight. Cut the BASIC opening first.
 - White scans on a black deck will glare. Try dimming or inverting before altering the scans.
 - Licence details are as listed by Commons; scan reuse of Dartmouth and Princeton pages has not been cleared.
