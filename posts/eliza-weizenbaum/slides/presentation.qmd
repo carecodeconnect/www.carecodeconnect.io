@@ -44,7 +44,7 @@ Acorn DFS
 BASIC
 &#8203;
 &gt;RUN
-</pre></div></div><div class="platen"><span class="ball"></span></div></div></div>
+</pre></div></div><div class="platen"><span class="ball"></span></div><img class="micro" src="images/bbc-micro.webp" alt="BBC Micro computer, seen from the front"></div></div>
 ```
 
 ::: {.notes}
@@ -794,7 +794,7 @@ Weizenbaum Institute: [ELIZA exhibition](https://www.weizenbaum-institut.de/w-10
 
 Documentaries: [*Weizenbaum. Rebel at Work*](https://www.youtube.com/watch?v=6j6Qcyu96S4) (Holzinger and Haas, 2007; trailer from the film-maker); [*Plug & Pray*](https://www.youtube.com/watch?v=X1-2e484u1A) (Schanze, 2010; trailer); [*Seeking Mavis Beacon*](https://www.youtube.com/watch?v=pUrO0blAJOk) (Jones, 2024; trailer)
 
-BASIC listing: [elizagen.org archive](https://github.com/jeffshrager/elizagen.org), Jeff Shrager, edited by Steve North. The BBC Micro screen is a reconstruction. Commas are left out of the input, because BASIC treats them as separators.
+BASIC listing: [elizagen.org archive](https://github.com/jeffshrager/elizagen.org), Jeff Shrager, edited by Steve North. The BBC Micro screen is a reconstruction. The monitor is drawn. The computer is from [BBC Micro Front Restored](https://commons.wikimedia.org/wiki/File:BBC_Micro_Front_Restored.jpg) by Stuart Brady and Ubcule, public domain, with its background removed. Commas are left out of the input, because BASIC treats them as separators.
 
 Live ELIZA: [rupertl/eliza-ctss](https://github.com/rupertl/eliza-ctss), Weizenbaum's code released under CC0, running on CTSS on the s709 IBM 7094 emulator (MIT licence), compiled to WebAssembly. [Source and changes](ctss/README.txt).
 
