@@ -10,3 +10,4 @@ Downloaded unmodified from Wikimedia Commons on 2026-12-02. Licences are as stat
 - `dartmouth-1955-p1.jpg`: page 1 of the Dartmouth proposal typescript, cropped. `dartmouth-1955-p1-highlight.jpg` adds yellow highlighting. Photo courtesy Dartmouth College, as printed in AI Magazine 27(4), 2006, p. 13. Rights not cleared.
 - `life-on-the-screen-cover.jpg`: cover of Sherry Turkle, *Life on the Screen* (Simon & Schuster), from the author's PDF (Internet Archive scan). In copyright; rights to publish not cleared.
 - `wizard-of-oz-1900.jpg`: "Exactly so! I am a humbug." W. W. Denslow, *The Wonderful Wizard of Oz*, 1900. Resized. Public domain as listed on Commons. <https://commons.wikimedia.org/wiki/File:The_Wonderful_Wizard_of_Oz_Book_-_p219.jpg>
+- `captcha.png`: Cloudflare "Are you a robot?" check, screenshot by the author, 30 November 2026.

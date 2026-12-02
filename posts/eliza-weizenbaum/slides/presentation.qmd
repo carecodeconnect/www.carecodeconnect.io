@@ -181,6 +181,15 @@ Alan Turing, 1951. Elliott & Fry
 ::: {.notes}
 :::
 
+## THE TURING TEST {#captcha .quotes .tight}
+
+![](images/captcha.png){alt="Are you a robot? Please confirm you are a human by completing the captcha challenge below. A Verify you are human checkbox." width="620"}
+
+**CAPTCHA** "Completely Automated Public Turing test to tell Computers and Humans Apart" [@vonahn2008recaptcha]
+
+::: {.notes}
+:::
+
 ## THE TURING TEST {#striking-form .quotes}
 
 > "Some subjects have been very hard to convince that ELIZA (with its present script) is *not* human. This is a striking form of Turing's test."
@@ -233,6 +242,9 @@ Alan Turing, 1951. Elliott & Fry
 > "ELIZA shows, if nothing else, how easy it is to create and maintain the illusion of understanding, hence perhaps of judgment deserving of credibility. A certain danger lurks there." [@weizenbaum1966eliza, pp. 42--43]
 
 ::: {.notes}
+ELIZA is not a chatbot.
+
+ELIZA is not an acronym. MAD-SLIP is: Michigan Algorithm Decoder, Symmetric List Processor. ELIZA is a human, female name, and the name begins the anthropomorphism.
 :::
 
 ## "THE WORLD'S FIRST CHATBOT" {#first-chatbot .quotes}
@@ -574,13 +586,13 @@ window.addEventListener('load', function () {
 
 ## HOW TO BUILD {#how-to-build .quotes .tight}
 
-> "What do I actually do? What is the final application and use of my work? Am I content or ashamed to have contributed to this use?"
+> "What do I actually do? What is the final application and use of the products of my work?" and ultimately, "am I content or ashamed to have contributed to this use?"
 >
-> Weizenbaum, "Not Without Us" [-@weizenbaum1986not]
+> Weizenbaum, "Not Without Us" [-@weizenbaum1986not, p. 4]
 
 > "We speak so spectacularly and so readily of computer systems that understand, that see, decide, make judgments"
 >
-> Weizenbaum, "Not Without Us" [-@weizenbaum1986not], as quoted in So et al. [-@so2026beyond, p. 3]
+> Weizenbaum, "Not Without Us" [-@weizenbaum1986not, p. 4]
 
 > "Weizenbaum is advocating to make code legible"
 >
@@ -602,6 +614,8 @@ window.addEventListener('load', function () {
 
 Weizenbaum Institute: [ELIZA exhibition](https://www.weizenbaum-institut.de/w-100/exhibition-eliza/); [digital exhibition on Joseph Weizenbaum](https://jw.weizenbaum-institut.de) (in German); [About Joseph Weizenbaum](https://www.weizenbaum-institut.de/en/institute/our-guiding-principles/about-joseph-weizenbaum/)
 
+
+Documentaries: [*Weizenbaum. Rebel at Work*](https://www.youtube.com/watch?v=6j6Qcyu96S4) (Holzinger and Haas, 2007; trailer from the film-maker); [*Plug & Pray*](https://www.youtube.com/watch?v=X1-2e484u1A) (Schanze, 2010; trailer)
 
 Session output: [rupertl/eliza-ctss](https://github.com/rupertl/eliza-ctss), Weizenbaum's code released under CC0. The login and the conversation come from two separate recorded runs.
 
