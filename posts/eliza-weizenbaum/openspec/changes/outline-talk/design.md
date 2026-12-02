@@ -30,7 +30,7 @@ Source PDFs are held locally, outside the repo. Literature review page numbers a
 | 12 | The name: Weizenbaum, Pygmalion, My Fair Lady | 2 | Quotations, before/after images |
 | 13 | THE ELIZA EFFECT | 2 | Turkle, secretary, Wizard of Oz, con man |
 | 14 | Computer Power and Human Reason, 1976 | 3 | Cover, criticisms, judgment and calculation, artificial intelligentsia |
-| 15 | Next Steps | 1 | To be written |
+| 15 | Next Steps | 1 | Can and ought (1976, p. 227) |
 
 The order is thematic: Turing (1950) comes after Dartmouth (1955). The notes should say so.
 

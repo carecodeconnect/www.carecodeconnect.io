@@ -4,7 +4,7 @@
 
 - [x] 1.1 Author: key theme is trust, passing and the credibility of AI
 - [ ] 1.2 Author: confirm running order and minutes
-- [ ] 1.3 Author: supply Next Steps content
+- [x] 1.3 Next Steps: Weizenbaum's can and ought, p. 227
 
 ## 2. Sources
 
@@ -27,11 +27,11 @@
 - [x] 4.4 Weizenbaum, ELIZA's aims, chatbot question, Rogers
 - [x] 4.4a PASSING, THE ELIZA EFFECT, book slide, ELIZA DEMO text (script notes empty)
 - [x] 4.4b ELIZA name and Pygmalion slides
-- [ ] 4.4c My Fair Lady before/after: choose images, check rights
+- [ ] 4.4c My Fair Lady: after image placed; before image needed; rights disputed on Commons
 - [x] 4.4d Secretary and Wizard of Oz slides
 - [x] 4.4e Con man, judgment/calculation, artificial intelligentsia slides
 - [x] 4.4f Live MAD-SLIP ELIZA slide (CTSS on s709 in WebAssembly); recorded demo kept as fallback
-- [ ] 4.5 Place the demos and add Next Steps
+- [x] 4.5 Place the demos and add Next Steps
 - [x] 4.6 Empty notes block on each new slide for the author's script
 
 ## 5. Check

@@ -483,6 +483,17 @@ window.addEventListener('load', function () {
 ::: {.notes}
 :::
 
+## MY FAIR LADY {#my-fair-lady}
+
+<!-- Before (flower girl) still to come from the author; put it to the left of this image. -->
+
+![](images/hepburn-after.jpg){alt="Audrey Hepburn as Eliza Doolittle the lady, in My Fair Lady, 1964" height="500"}
+
+Audrey Hepburn, 1964. *Movie Pictorial*, January 1965
+
+::: {.notes}
+:::
+
 ## THE ELIZA EFFECT {#eliza-effect .quotes}
 
 > "our more general tendency to treat responsive computer programs as more intelligent than they really are. Very small amounts of interactivity cause us to project our own complexity onto the undeserving object."
@@ -563,6 +574,15 @@ window.addEventListener('load', function () {
 > "life is what is computable and only that."
 >
 > The theories that "have hypnotized the artificial intelligentsia" [@weizenbaum1976computer, p. 200]
+
+::: {.notes}
+:::
+
+## NEXT STEPS {#next-steps .quotes}
+
+> "the relevant issues are neither technological nor even mathematical; they are ethical. They cannot be settled by asking questions beginning with 'can.' The limits of the applicability of computers are ultimately statable only in terms of oughts."
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 227]
 
 ::: {.notes}
 :::
