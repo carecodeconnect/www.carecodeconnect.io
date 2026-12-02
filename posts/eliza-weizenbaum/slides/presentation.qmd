@@ -256,6 +256,24 @@ ELIZA is not an acronym. MAD-SLIP is: Michigan Algorithm Decoder, Symmetric List
 ::: {.notes}
 :::
 
+## ELIZA IS NOT A CHATBOT {#platform .quotes .context}
+
+**A research platform** "to build a platform for research into human-machine conversation" [@shrager2024eliza, p. 1]
+
+**Many scripts** DOCTOR is one. Others: YAPYAP, SPACKS, ARITHM, FIGURE [@ciston2026inventing, pp. 23--24]
+
+**Memory** A MEMORY rule stores what you say and brings it back later [@ciston2026inventing, p. 69]
+
+**Context** "The script defines, so to speak, a global context" [@weizenbaum1967contextual, p. 478]
+
+**Retrieval** "a system which already has access to a store of information ... and which ... can reveal both what it knows, i.e., behave as an information retrieval system, and where its knowledge ends" [@weizenbaum1966eliza, p. 43]
+
+::: {.notes}
+The ports, like the BASIC one, keep DOCTOR and lose the rest. The 1967 ELIZA could "fetch new scripts from among an unlimited supply stored on a disk storage unit", compute, and store results (Weizenbaum 1967, p. 478).
+
+Retrieval was a goal for an augmented ELIZA. Calling it RAG-like is a comparison with now.
+:::
+
 ## CARL ROGERS {#rogers .quotes .portrait}
 
 ::: {.columns}
@@ -451,6 +469,32 @@ window.addEventListener('load', function () {
 > "once a particular program is unmasked, once its inner workings are explained in language sufficiently plain to induce understanding, its magic crumbles away"
 >
 > Weizenbaum [-@weizenbaum1966eliza, p. 36]
+
+::: {.notes}
+:::
+
+## AFTER ELIZA {#impact .quotes .portrait}
+
+::: {.columns}
+::: {.column width="50%"}
+![](images/woebot-darcy-2021.jpg){alt="Alison Darcy of Woebot Health speaking at Web Summit, 2021" height="250"}
+
+**Automated psychotherapy** Colby, 1966, to Woebot, 2017--2025
+
+"Joe ... objected strongly to using computers for therapy." Colby, in [@ciston2026inventing, p. 52]
+
+Alison Darcy, Woebot. Harry Murphy / Web Summit, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+:::
+::: {.column width="50%"}
+![](images/mavis-jones-2024.jpg){alt="Jazmin Renée Jones, director of Seeking Mavis Beacon, 2024" height="250"}
+
+**Mavis Beacon Teaches Typing**, 1987
+
+"makes use of the Eliza effect by personifying the interactions" [@ciston2026inventing, p. 249]
+
+Jazmin Renée Jones, director of *Seeking Mavis Beacon*. Frank Schulenburg, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+:::
+:::
 
 ::: {.notes}
 :::

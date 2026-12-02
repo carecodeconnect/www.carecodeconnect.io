@@ -67,6 +67,7 @@ Checked against the PDF in this planning pass:
 - The 1975 McCorduck interview and Crevier p. 133 are cited through *Inventing ELIZA* (notes 19-21); originals not seen.
 - Agre cites Weizenbaum; no source found says Weizenbaum shaped Agre's work.
 - "Not Without Us": both quotations checked in the SIGCAS PDF, printed p. 4 (PDF p. 3; article pp. 2-7). So et al. 2026 checked in the PDF (pp. 1-3); a design provocation, no user study. CPHR pp. 268-273 checked in scan OCR.
+- Weizenbaum 1967 pp. 478-479 read from the scan (scripts as subroutines, fetching scripts from disk, "designed to reveal, as opposed to conceal"). 1966 p. 43 retrieval goal from scan. "RAG-like" is the author's comparison. Mavis Beacon lineage is "indirect" (*Inventing ELIZA* p. 249), and its creator Les Crane did not mention ELIZA.
 - "Artificial intelligentsia" is Louis Fein's phrase, credited by Weizenbaum.
 - Goffman 1963, p. 42 (PDF 51); Garfinkel 1967, pp. 136-137 (PDF 76, scan read by eye).
 - Turkle 1995, printed p. 101 (PDF 103; the literature review gives the PDF page).

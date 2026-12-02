@@ -11,3 +11,5 @@ Downloaded unmodified from Wikimedia Commons on 2026-12-02. Licences are as stat
 - `life-on-the-screen-cover.jpg`: cover of Sherry Turkle, *Life on the Screen* (Simon & Schuster), from the author's PDF (Internet Archive scan). In copyright; rights to publish not cleared.
 - `wizard-of-oz-1900.jpg`: "Exactly so! I am a humbug." W. W. Denslow, *The Wonderful Wizard of Oz*, 1900. Resized. Public domain as listed on Commons. <https://commons.wikimedia.org/wiki/File:The_Wonderful_Wizard_of_Oz_Book_-_p219.jpg>
 - `captcha.png`: Cloudflare "Are you a robot?" check, screenshot by the author, 30 November 2026.
+- `woebot-darcy-2021.jpg`: Alison Darcy, Woebot Health, 2021. Photo Harry Murphy / Web Summit, CC BY 2.0, resized. <https://commons.wikimedia.org/wiki/File:2021_-_Centre_Stage_HM1_8059_(51650046759).jpg>
+- `mavis-jones-2024.jpg`: Jazmin Renée Jones at the premiere of *Seeking Mavis Beacon*, 2024. Photo Frank Schulenburg, CC BY-SA 4.0, resized. <https://commons.wikimedia.org/wiki/File:Sundance_Film_Festival_2024_-_Seeking_Mavis_Beacon_-_Jazmin_Ren%C3%A9e_Jones-104A2172.jpg>
