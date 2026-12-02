@@ -65,7 +65,8 @@ Checked against the PDF in this planning pass:
 - Goffman 1963, p. 42 (PDF 51); Garfinkel 1967, pp. 136-137 (PDF 76, scan read by eye).
 - Turkle 1995, printed p. 101 (PDF 103; the literature review gives the PDF page).
 - *Inventing ELIZA*, printed p. 23 (PDF 25): Project MAC reports "emphasize ELIZA's original conception as an educational and research tool rather than merely a conversational chatbot."
-- *Inventing ELIZA*, printed pp. 54-55 (PDF 56-57): criticisms on the book slide. "single analogy" is also in the 1976 epub; its p. 10 is from their note 61. "delusional thinking" (p. 51, PDF 53) is also in the epub. Not used on the book slide: "What we have to fear" (p. 55), absent from the epub, and "no human is any longer responsible" (p. 54), from a paper, "On the Impact of the Computer on Society" (their note 58).
+- Book slide: the three passages are quoted from the 1976 original (pp. 2, 7, 10, checked against the scan OCR), chosen because *Inventing ELIZA* quotes them (pp. 55, 51, 55).
+- *Inventing ELIZA*, printed pp. 54-55 (PDF 56-57): criticisms. "single analogy" is also in the 1976 epub; its p. 10 is from their note 61. "delusional thinking" (p. 51, PDF 53) is also in the epub. Not used on the book slide: "What we have to fear" (p. 55), absent from the epub, and "no human is any longer responsible" (p. 54), from a paper, "On the Impact of the Computer on Society" (their note 58).
 
 Taken from the literature reviews, unchecked:
 

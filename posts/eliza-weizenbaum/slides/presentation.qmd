@@ -365,11 +365,20 @@ window.addEventListener('load', function () {
 ::: {.notes}
 :::
 
-## THE WIZARD OF OZ {#wizard-of-oz .quotes}
+## THE WIZARD OF OZ {#wizard-of-oz .quotes .portrait}
 
+::: {.columns}
+::: {.column width="36%"}
+![](images/wizard-of-oz-1900.jpg){alt="The Wizard exposed before his fallen screen, with Dorothy, the Tin Woodman, the Scarecrow, the Lion and Toto" height="480"}
+:::
+::: {.column width="64%"}
 > "experimental participants are given the impression that they are interacting with a program that understands English as well as another human would... The experimenter, acting as 'Wizard', surreptitiously intercepts communications between participant and program, supplying answers and new inputs as needed"
 >
 > Kelley [-@kelley1983empirical, p. 193], quoted in Pelikan et al. [-@pelikan2025people]
+
+"Exactly so! I am a humbug." W. W. Denslow, 1900
+:::
+:::
 
 ::: {.notes}
 :::
@@ -394,11 +403,11 @@ window.addEventListener('load', function () {
 ![](images/computer-power-cover.png){alt="Cover of Joseph Weizenbaum, Computer Power and Human Reason: From Judgment to Calculation" height="560"}
 :::
 ::: {.column width="64%"}
-> "they can explain the computer's intellectual feats only by bringing to bear the single analogy available to them, that is, their model of their own capacity to think." [@weizenbaum1976computer, p. 10; see @ciston2026inventing, p. 55]
+> "My own shock was administered not by any important political figure espousing his philosophy of science, but by some people who insisted on misinterpreting a piece of work I had done." [@weizenbaum1976computer, p. 2]
 
-> "extremely short exposures to a relatively simple computer program could induce powerful delusional thinking in quite normal people." [@weizenbaum1976computer, p. 7; see @ciston2026inventing, p. 51]
+> "What I had not realized is that extremely short exposures to a relatively simple computer program could induce powerful delusional thinking in quite normal people." [@weizenbaum1976computer, p. 7]
 
-> "deceptive software design turns a potentially mutually transformative communicative encounter between humans and computers into an alienating one." *Inventing ELIZA* [@ciston2026inventing, p. 54]
+> "they can explain the computer's intellectual feats only by bringing to bear the single analogy available to them, that is, their model of their own capacity to think." [@weizenbaum1976computer, p. 10]
 :::
 :::
 
