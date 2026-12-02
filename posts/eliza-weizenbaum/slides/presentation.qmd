@@ -108,7 +108,7 @@ Jeff Shrager wrote this BASIC ELIZA in 1973. *Creative Computing* published it i
 
 ## {#dartmouth}
 
-![](images/dartmouth-1955-p1.jpg){alt="Typescript: A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence, page 1" height="560"}
+![](images/dartmouth-1955-p1-highlight.jpg){alt="Typescript: A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence, page 1" height="560"}
 
 Dartmouth proposal, 31 August 1955 [@new_dartmouth1955]
 
