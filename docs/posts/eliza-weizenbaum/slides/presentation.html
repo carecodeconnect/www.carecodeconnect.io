@@ -153,6 +153,7 @@
 <section>
 <section id="elizas-warning-joseph-weizenbaums-lessons-for-the-age-of-generative-ai" class="title-slide slide level1 title-slide-plain center">
 <h1>ELIZA’s Warning:<br>Joseph Weizenbaum’s lessons for the age of generative AI</h1>
+<p><a href="https://www.carecodeconnect.io" class="site-link">www.carecodeconnect.io</a></p>
 <aside class="notes">
 <p>This talk scrolls up and down, like paper feeding through a typewriter or text moving up a terminal. It does not go left to right like PowerPoint.</p>
 <p>This talk is an homage to Joseph Weizenbaum.</p>
@@ -438,7 +439,6 @@ window.addEventListener('load', function () {
     if (e.key !== 'Enter') return; e.preventDefault(); if (inp.readOnly) return;
     w.postMessage(inp.value.replace(/[\u2018\u2019]/g, "'").replace(/[^ -~]/g, '') + '\r'); inp.value = '';
   });
-  Reveal.configure({ keyboard: { 69: null } }); // E would switch to print view
   function at(s) { if (/^(weizenbaum|eliza-aims|eliza-live)$/.test(s.id)) start(); if (s.id === 'eliza-live') inp.focus({ preventScroll: true }); }
   Reveal.on('slidechanged', function (e) { at(e.currentSlide); }); Reveal.on('ready', function (e) { at(e.currentSlide); });
   if (Reveal.isReady()) at(Reveal.getCurrentSlide());
@@ -1598,9 +1598,9 @@ Weizenbaum, Joseph. 1986. <span>“Not Without Us.”</span> <em>ACM SIGCAS Comp
             rows(r[0]).forEach(add); add('?');
           });
         };
-        // If focus has strayed (a click on the margin, say), typing brings it back. Space and arrows still move the deck.
+        // Typing early, while the start-up text prints, or after focus has strayed goes to ELIZA, not to the deck's shortcuts. Space and arrows still move the deck.
         window.addEventListener('keydown', function (e) {
-          if (self !== top || !field || !asking || e.ctrlKey || e.altKey || e.metaKey || document.activeElement === field) return;
+          if (self !== top || !field || e.ctrlKey || e.altKey || e.metaKey || document.activeElement === field) return;
           if (Reveal.getCurrentSlide() !== run.closest('section') || Reveal.isOverview() || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
           if (!/^[^ ]$/.test(e.key) && e.key !== 'Backspace') return;
           field.focus({ preventScroll: true }); e.stopPropagation();   // the key's default action now types into the field
@@ -1608,7 +1608,7 @@ Weizenbaum, Joseph. 1986. <span>“Not Without Us.”</span> <em>ACM SIGCAS Comp
         field.addEventListener('keydown', function (e) {
           if (/^Page/.test(e.key)) { e.preventDefault(); e.stopPropagation(); field.blur(); e.key === 'PageDown' ? Reveal.next() : Reveal.prev(); return; }
           e.stopPropagation();
-          if (e.key !== 'Enter') return; e.preventDefault();
+          if (e.key !== 'Enter') return; e.preventDefault(); if (!asking) return;
           var t = field.value.toUpperCase().replace(/[",]/g, '').replace(/[^ -~]/g, '').trim(); if (!t || field.busy) return;
           field.busy = true;
           BasicEliza.run(typed.concat(t)).then(function (r) {
@@ -1680,8 +1680,11 @@ Weizenbaum, Joseph. 1986. <span>“Not Without Us.”</span> <em>ACM SIGCAS Comp
     });
     });
     // The deck is one vertical stack, so let left/right (and clickers) move along it too.
-    Reveal.on('ready', function () { Reveal.configure({ keyboard: { 39: 'next', 37: 'prev' } }); });
-    if (Reveal.isReady()) Reveal.configure({ keyboard: { 39: 'next', 37: 'prev' } });
+    // Letters that would jump slides (N P H J K L), print (E) or switch to scroll view (R) are off: people type on these slides.
+    var deckKeys = { 39: 'next', 37: 'prev', 69: null, 82: null, 78: null, 80: null, 72: null, 74: null, 75: null, 76: null };
+    Reveal.on('ready', function () { Reveal.configure({ keyboard: deckKeys }); });
+    if (Reveal.isReady()) Reveal.configure({ keyboard: deckKeys });
+    window.addEventListener('load', function () { Reveal.configure({ keyboard: deckKeys }); });
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {

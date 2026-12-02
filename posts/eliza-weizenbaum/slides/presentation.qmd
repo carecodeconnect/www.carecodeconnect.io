@@ -12,6 +12,8 @@ format:
     css: teletype.css
     navigation-mode: vertical
     mouse-wheel: true
+    scroll-view:
+      activation-width: 0
     center: true
     controls: false
     slide-number: false
@@ -23,6 +25,8 @@ format:
 ---
 
 # ELIZA's Warning:<br>Joseph Weizenbaum's lessons for the age of generative AI {.title-slide-plain}
+
+[www.carecodeconnect.io](https://www.carecodeconnect.io){.site-link}
 
 ::: {.notes}
 This talk scrolls up and down, like paper feeding through a typewriter or text moving up a terminal. It does not go left to right like PowerPoint.
@@ -247,7 +251,6 @@ window.addEventListener('load', function () {
     if (e.key !== 'Enter') return; e.preventDefault(); if (inp.readOnly) return;
     w.postMessage(inp.value.replace(/[\u2018\u2019]/g, "'").replace(/[^ -~]/g, '') + '\r'); inp.value = '';
   });
-  Reveal.configure({ keyboard: { 69: null } }); // E would switch to print view
   function at(s) { if (/^(weizenbaum|eliza-aims|eliza-live)$/.test(s.id)) start(); if (s.id === 'eliza-live') inp.focus({ preventScroll: true }); }
   Reveal.on('slidechanged', function (e) { at(e.currentSlide); }); Reveal.on('ready', function (e) { at(e.currentSlide); });
   if (Reveal.isReady()) at(Reveal.getCurrentSlide());
