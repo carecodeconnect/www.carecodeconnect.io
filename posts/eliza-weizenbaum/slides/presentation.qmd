@@ -74,8 +74,10 @@ Jeff Shrager wrote this BASIC ELIZA in 1973. *Creative Computing* published it i
 <li><a href="#/eliza-live">ELIZA demo</a></li>
 <li><a href="#/platform">ELIZA as a research platform</a></li>
 <li><a href="#/eliza-name">Pygmalion and the ELIZA effect</a></li>
-<li><a href="#/mavis-beacon">From builder to critic</a></li>
+<li><a href="#/shift">From builder to critic</a></li>
+<li><a href="#/mavis-beacon">After ELIZA</a></li>
 <li><a href="#/eliza-effect-now">The ELIZA effect now</a></li>
+<li><a href="#/critical-practice">Critical technical practice</a></li>
 </ol>
 ```
 
@@ -364,24 +366,6 @@ Retrieval was a goal for an augmented ELIZA. Calling it RAG-like is a comparison
 ::: {.notes}
 :::
 
-## THE ELIZA EFFECT {#computer-power .quotes}
-
-::: {.columns}
-::: {.column width="36%"}
-![](images/computer-power-cover.png){alt="Cover of Joseph Weizenbaum, Computer Power and Human Reason: From Judgment to Calculation" height="560"}
-:::
-::: {.column width="64%"}
-> "My own shock was administered not by any important political figure espousing his philosophy of science, but by some people who insisted on misinterpreting a piece of work I had done." [@weizenbaum1976computer, p. 2]
-
-> "What I had not realized is that extremely short exposures to a relatively simple computer program could induce powerful delusional thinking in quite normal people." [@weizenbaum1976computer, p. 7]
-
-> "they can explain the computer's intellectual feats only by bringing to bear the single analogy available to them, that is, their model of their own capacity to think." [@weizenbaum1976computer, p. 10]
-:::
-:::
-
-::: {.notes}
-:::
-
 ## THE ELIZA EFFECT {#eliza-effect .quotes .portrait}
 
 ::: {.columns}
@@ -459,7 +443,122 @@ Retrieval was a goal for an augmented ELIZA. Calling it RAG-like is a comparison
 ::: {.notes}
 **Source:** Weizenbaum, in Crevier's book, p. 133, as quoted in *Inventing ELIZA*, p. 47. "That" is the article "How to Make a Computer Appear Intelligent", about a five-in-a-row game.
 
-**Segue:** Weizenbaum wanted to explain the program so that its magic would go. Others took up the idea of a program that acts as a person, in teaching and in therapy.
+**Segue:** Weizenbaum wanted to explain the program so that its magic would go. The next slides explain how a builder of programs came to criticise the field.
+:::
+
+## FROM BUILDER TO CRITIC {#shift .quotes .tight}
+
+> "The knowledge of behavior of German academics during the Hitler time weighed on me very heavily. I was born in Germany, I couldn't relax and sit by and watch [MIT] behaving in the same way."
+
+> "Weizenbaum marked his public declaration of independence from the 'artificial intelligentsia,' including his colleagues back at MIT."
+
+[@ciston2026inventing, pp. 53, 55]
+
+::: {.notes}
+**Sources:** The first quotation is Weizenbaum (p. 53). The second is the authors of *Inventing ELIZA* (p. 55).
+
+**Segue:** Weizenbaum compared MIT with German universities under Hitler. The 1976 book begins with the shock of how people took ELIZA.
+:::
+
+## THE ELIZA EFFECT {#computer-power .quotes}
+
+::: {.columns}
+::: {.column width="36%"}
+![](images/computer-power-cover.png){alt="Cover of Joseph Weizenbaum, Computer Power and Human Reason: From Judgment to Calculation" height="560"}
+:::
+::: {.column width="64%"}
+> "My own shock was administered not by any important political figure espousing his philosophy of science, but by some people who insisted on misinterpreting a piece of work I had done." [@weizenbaum1976computer, p. 2]
+
+> "What I had not realized is that extremely short exposures to a relatively simple computer program could induce powerful delusional thinking in quite normal people." [@weizenbaum1976computer, p. 7]
+
+> "they can explain the computer's intellectual feats only by bringing to bear the single analogy available to them, that is, their model of their own capacity to think." [@weizenbaum1976computer, p. 10]
+:::
+:::
+
+::: {.notes}
+**Segue:** People took ELIZA as if it could think as they do. The book answers with the difference between judgement and calculation.
+:::
+
+## JUDGEMENT AND CALCULATION {#judgment .quotes .tight}
+
+> "[They] did not judge; they calculated."
+>
+> Hannah Arendt on Pentagon policymakers, quoted in Weizenbaum [-@weizenbaum1976computer, p. 14]
+
+> "I combat the imperialism of instrumental reason, not reason."
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 256]
+
+> "The alternative to the kind of rationality that sees the solution to world problems in psychotechnology is not mindlessness. It is reason restored to human dignity, to authenticity, to self-esteem, and to individual autonomy."
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 255]
+
+::: {.notes}
+**Arendt:** Weizenbaum quotes Hannah Arendt, *Crises of the Republic* (1972), on people who made and carried out policy in the Pentagon.
+
+**Instrumental reason:** Reasoning about how to reach an end without asking whether the end is right. Weizenbaum draws on Max Horkheimer (pp. 252--254). It can decide, but it cannot choose (p. 259).
+
+**Psychotechnology:** The psychologist Kenneth B. Clark's word, from the title of a 1971 article. Clark proposed giving tranquillisers to world leaders, and said the only alternative to rational thinking is mindlessness. Weizenbaum is answering Clark (pp. 254--255).
+
+**Rationality and logicality:** Weizenbaum's own phrase is the "rationality-logicality equation" (p. 16): people have come to take rationality to be the same as logic (p. 13). Human dilemmas, and even wars, then look like problems to be solved. Weizenbaum does not credit this phrase to Arendt. *Inventing ELIZA* says Arendt's critique of rationality as calculation influenced Weizenbaum's thinking (p. 287).
+
+**Segue:** Weizenbaum wants reason that includes judgement. The next slides say what judgement involves, and which decisions should stay with people.
+:::
+
+## JUDGEMENT AND CALCULATION {#choosing .quotes .tight}
+
+> "Instrumental reason can make decisions, but there is all the difference between deciding and choosing."
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 259]
+
+> "the difference between a mechanical act and an authentically human one is that the latter terminates at a node whose decisive parameter is not 'Because you told me to,' but 'Because I chose to.'"
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 260]
+
+::: {.notes}
+:::
+
+## JUDGEMENT AND CALCULATION {#decisions .quotes .tight}
+
+> "Computers can make judicial decisions, computers can make psychiatric judgments ... The point is that they ought not be given such tasks."
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 227]
+
+> "since we do not now have any ways of making computers wise, we ought not now to give computers tasks that demand wisdom."
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 227]
+
+> "there are some human functions for which computers ought not to be substituted ... Respect, understanding, and love are not technical problems."
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 270]
+
+::: {.notes}
+**Segue:** Weizenbaum argues that some tasks ought not to be given to computers, even if computers can do them. Some colleagues in AI disagreed.
+:::
+
+## THE ARTIFICIAL INTELLIGENTSIA {#intelligentsia .quotes .tight}
+
+> "The dream of the artificial intelligentsia---a happy phrase the world owes to Dr. Louis Fein---is, of course, to bring into the world 'machines that think, that learn, and that create'"
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 179]
+
+> "The achievements of the artificial intelligentsia are mainly triumphs of technique."
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 229]
+
+::: {.notes}
+:::
+
+## THE ARTIFICIAL INTELLIGENTSIA {#mccarthy-review .quotes .tight}
+
+> "This moralistic and incoherent book uses computer science and technology as an illustration to support the view promoted by Lewis Mumford, Theodore Roszak, and Jacques Ellul, that science has led to an immoral view of man and the world."
+>
+> McCarthy, ["An Unreasonable Book"](https://www-formal.stanford.edu/jmc/reviews/weizenbaum/weizenbaum.html) [-@mccarthy1976unreasonable]
+
+::: {.notes}
+**John McCarthy:** An AI researcher at Stanford and one of the authors of the Dartmouth proposal.
+
+**Segue:** McCarthy rejected the book. Meanwhile, others took up the idea of a program that acts as a person, in teaching and in therapy.
 :::
 
 ## AFTER ELIZA: MAVIS BEACON {#mavis-beacon .quotes .portrait .after}
@@ -560,123 +659,7 @@ A chatbot app for mental health, based on cognitive behavioural therapy.
 ::: {.notes}
 **Woebot:** A chatbot app based on cognitive behavioural therapy, founded by the psychologist Alison Darcy. The app opened in 2017 and closed in 2025. It is the kind of use Weizenbaum objected to, although it did not grow out of ELIZA's code.
 
-**Segue:** Weizenbaum objected to using computers for therapy. The next slides explain how a builder of programs came to criticise the field.
-:::
-
-## FROM BUILDER TO CRITIC {#shift .quotes .tight}
-
-> "The knowledge of behavior of German academics during the Hitler time weighed on me very heavily. I was born in Germany, I couldn't relax and sit by and watch [MIT] behaving in the same way."
-
-> "Weizenbaum marked his public declaration of independence from the 'artificial intelligentsia,' including his colleagues back at MIT."
-
-[@ciston2026inventing, pp. 53, 55]
-
-::: {.notes}
-**Sources:** The first quotation is Weizenbaum (p. 53). The second is the authors of *Inventing ELIZA* (p. 55).
-
-**Segue:** Weizenbaum compared MIT with German universities under Hitler. The 1976 book sets out the argument, starting with the difference between judgement and calculation.
-:::
-
-## JUDGEMENT AND CALCULATION {#judgment .quotes .tight}
-
-> "[They] did not judge; they calculated."
->
-> Hannah Arendt on Pentagon policymakers, quoted in Weizenbaum [-@weizenbaum1976computer, p. 14]
-
-> "I combat the imperialism of instrumental reason, not reason."
->
-> Weizenbaum [-@weizenbaum1976computer, p. 256]
-
-> "The alternative to the kind of rationality that sees the solution to world problems in psychotechnology is not mindlessness. It is reason restored to human dignity, to authenticity, to self-esteem, and to individual autonomy."
->
-> Weizenbaum [-@weizenbaum1976computer, p. 255]
-
-::: {.notes}
-**Arendt:** Weizenbaum quotes Hannah Arendt, *Crises of the Republic* (1972), on people who made and carried out policy in the Pentagon.
-
-**Instrumental reason:** Reasoning about how to reach an end without asking whether the end is right. Weizenbaum draws on Max Horkheimer (pp. 252--254). It can decide, but it cannot choose (p. 259).
-
-**Psychotechnology:** The psychologist Kenneth B. Clark's word, from the title of a 1971 article. Clark proposed giving tranquillisers to world leaders, and said the only alternative to rational thinking is mindlessness. Weizenbaum is answering Clark (pp. 254--255).
-
-**Rationality and logicality:** Weizenbaum's own phrase is the "rationality-logicality equation" (p. 16): people have come to take rationality to be the same as logic (p. 13). Human dilemmas, and even wars, then look like problems to be solved. Weizenbaum does not credit this phrase to Arendt. *Inventing ELIZA* says Arendt's critique of rationality as calculation influenced Weizenbaum's thinking (p. 287).
-
-**Segue:** Weizenbaum wants reason that includes judgement. The next slides say what judgement involves, and which decisions should stay with people.
-:::
-
-## JUDGEMENT AND CALCULATION {#choosing .quotes .tight}
-
-> "Instrumental reason can make decisions, but there is all the difference between deciding and choosing."
->
-> Weizenbaum [-@weizenbaum1976computer, p. 259]
-
-> "the difference between a mechanical act and an authentically human one is that the latter terminates at a node whose decisive parameter is not 'Because you told me to,' but 'Because I chose to.'"
->
-> Weizenbaum [-@weizenbaum1976computer, p. 260]
-
-::: {.notes}
-:::
-
-## JUDGEMENT AND CALCULATION {#decisions .quotes .tight}
-
-> "Computers can make judicial decisions, computers can make psychiatric judgments ... The point is that they ought not be given such tasks."
->
-> Weizenbaum [-@weizenbaum1976computer, p. 227]
-
-> "since we do not now have any ways of making computers wise, we ought not now to give computers tasks that demand wisdom."
->
-> Weizenbaum [-@weizenbaum1976computer, p. 227]
-
-> "there are some human functions for which computers ought not to be substituted ... Respect, understanding, and love are not technical problems."
->
-> Weizenbaum [-@weizenbaum1976computer, p. 270]
-
-::: {.notes}
-**Segue:** Weizenbaum argues that some tasks ought not to be given to computers, even if computers can do them. Some colleagues in AI disagreed.
-:::
-
-## THE ARTIFICIAL INTELLIGENTSIA {#intelligentsia .quotes .tight}
-
-> "The dream of the artificial intelligentsia---a happy phrase the world owes to Dr. Louis Fein---is, of course, to bring into the world 'machines that think, that learn, and that create'"
->
-> Weizenbaum [-@weizenbaum1976computer, p. 179]
-
-> "The achievements of the artificial intelligentsia are mainly triumphs of technique."
->
-> Weizenbaum [-@weizenbaum1976computer, p. 229]
-
-::: {.notes}
-:::
-
-## THE ARTIFICIAL INTELLIGENTSIA {#mccarthy-review .quotes .tight}
-
-> "This moralistic and incoherent book uses computer science and technology as an illustration to support the view promoted by Lewis Mumford, Theodore Roszak, and Jacques Ellul, that science has led to an immoral view of man and the world."
->
-> McCarthy, ["An Unreasonable Book"](https://www-formal.stanford.edu/jmc/reviews/weizenbaum/weizenbaum.html) [-@mccarthy1976unreasonable]
-
-::: {.notes}
-**John McCarthy:** An AI researcher at Stanford and one of the authors of the Dartmouth proposal.
-
-**Segue:** McCarthy rejected the book. Other researchers have tried to combine technical work with criticism of it.
-:::
-
-## CRITICAL TECHNICAL PRACTICE {#critical-practice .quotes .tight}
-
-> "one foot planted in the craft work of design and the other foot planted in the reflexive work of critique" [@agre1997toward, p. 155]
-
-**"Toward a Critical Technical Practice"** (1997) Agre's account of trying to reform AI from inside. AI's words, such as "planning", are precise as programs and vague as claims about people.
-
-***Computation and Human Experience*** (1997) AI treats the mind as a space apart from the world. Agre starts instead from everyday interaction, and builds programs to learn from where they fail. Criticism becomes part of technical work [@agre1997computation].
-
-::: {.notes}
-**Philip Agre:** Trained in AI at MIT. Agre read Heidegger and Garfinkel to find words for what was wrong with AI's methods.
-
-**Article:** The vagueness of AI's vocabulary is on p. 142, routine interaction instead of problem solving in the mind on p. 149, and "complex engagement, not a clean break" on p. 151.
-
-**Book:** Defines critical technical practice as one where critical reflection is part of the practice itself (p. xii). It calls the mind-apart view mentalism and the alternative interactionism (p. 24, chapter 3). Its program Pengi plays a video game by improvising. Agre says critical tools should be "not hammers but scalpels" (p. 24).
-
-**Agre on Weizenbaum:** Agre says Weizenbaum rejects AI's idea of rationality on ethical grounds, but largely accepts that it can be built (p. 20). Agre questions it on technical grounds too.
-
-**Segue:** Agre asks builders to be critics of their own work. I now turn to the ELIZA effect in large language models.
+**Segue:** Weizenbaum objected to using computers for therapy. I now turn to the ELIZA effect in large language models.
 :::
 
 ## THE ELIZA EFFECT NOW {#eliza-effect-now .quotes .tight}
@@ -731,7 +714,27 @@ A chatbot app for mental health, based on cognitive behavioural therapy.
 > *Inventing ELIZA* [-@ciston2026inventing, p. 262]
 
 ::: {.notes}
-**Segue:** Weizenbaum asks builders what their work is finally used for. The authors of *Inventing ELIZA* turn this into lessons for now.
+**Segue:** Weizenbaum asks builders what their work is finally used for. Philip Agre tried to make that kind of criticism part of technical work.
+:::
+
+## CRITICAL TECHNICAL PRACTICE {#critical-practice .quotes .tight}
+
+> "one foot planted in the craft work of design and the other foot planted in the reflexive work of critique" [@agre1997toward, p. 155]
+
+**"Toward a Critical Technical Practice"** (1997) Agre's account of trying to reform AI from inside. AI's words, such as "planning", are precise as programs and vague as claims about people.
+
+***Computation and Human Experience*** (1997) AI treats the mind as a space apart from the world. Agre starts instead from everyday interaction, and builds programs to learn from where they fail. Criticism becomes part of technical work [@agre1997computation].
+
+::: {.notes}
+**Philip Agre:** Trained in AI at MIT. Agre read Heidegger and Garfinkel to find words for what was wrong with AI's methods.
+
+**Article:** The vagueness of AI's vocabulary is on p. 142, routine interaction instead of problem solving in the mind on p. 149, and "complex engagement, not a clean break" on p. 151.
+
+**Book:** Defines critical technical practice as one where critical reflection is part of the practice itself (p. xii). It calls the mind-apart view mentalism and the alternative interactionism (p. 24, chapter 3). Its program Pengi plays a video game by improvising. Agre says critical tools should be "not hammers but scalpels" (p. 24).
+
+**Agre on Weizenbaum:** Agre says Weizenbaum rejects AI's idea of rationality on ethical grounds, but largely accepts that it can be built (p. 20). Agre questions it on technical grounds too.
+
+**Segue:** Agre asks builders to be critics of their own work. The authors of *Inventing ELIZA* turn Weizenbaum's questions into lessons for now.
 :::
 
 ## NEXT STEPS {#next-steps-eliza .quotes .context .steps-list}
