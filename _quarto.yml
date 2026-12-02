@@ -25,7 +25,7 @@ website:
       - href: about.qmd
         text: About
       - href: blog.qmd
-        text: Blog
+        text: Talks
       - href: projects.qmd
         text: Projects
       - href: testimonials.qmd

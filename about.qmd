@@ -16,7 +16,7 @@ We combine the tools of social science and data science to build solutions to co
 
 In short, we **care**, **code**, **connect**.
 
-Explore our [blog](blog.qmd) and [projects](projects.qmd) to find out more!
+Explore our [talks](blog.qmd) and [projects](projects.qmd) to find out more!
 
 # Recent Work Experience
 

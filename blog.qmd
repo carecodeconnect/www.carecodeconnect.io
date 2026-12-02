@@ -1,5 +1,5 @@
 ---
-title: "Blog"
+title: "Talks"
 toc: true
 listing:
   id: blog-listing
