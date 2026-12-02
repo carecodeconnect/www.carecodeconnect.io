@@ -1,6 +1,7 @@
 project:
   type: website
   output-dir: docs
+  post-render: sh scripts/old-feed.sh
   render:
     # Only .qmd is a page. Quarto's default sweeps up every .md in the project,
     # which published the agent notes at /CLAUDE.html and an image-credits file
@@ -24,14 +25,14 @@ website:
         text: Home
       - href: about.qmd
         text: About
-      - href: blog.qmd
+      - href: talks.qmd
         text: Talks
       - href: projects.qmd
         text: Projects
       - href: testimonials.qmd
         text: Testimonials
       - icon: rss
-        href: blog.xml
+        href: talks.xml
 
 format:
   html:

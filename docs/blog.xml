@@ -6,8 +6,8 @@
       version="2.0">
 <channel>
 <title>carecodeconnect</title>
-<link>https://www.carecodeconnect.io/blog.html</link>
-<atom:link href="https://www.carecodeconnect.io/blog.xml" rel="self" type="application/rss+xml"/>
+<link>https://www.carecodeconnect.io/talks.html</link>
+<atom:link href="https://www.carecodeconnect.io/talks.xml" rel="self" type="application/rss+xml"/>
 <description>Revisioning data science for the age of AI</description>
 <generator>quarto-1.8.26</generator>
 <lastBuildDate>Sun, 01 Mar 2026 00:00:00 GMT</lastBuildDate>

@@ -1,8 +1,10 @@
 ---
 title: "Talks"
+aliases:
+  - blog.html
 toc: true
 listing:
-  id: blog-listing
+  id: talks-listing
   contents: "posts/**/index.qmd"
   sort: "date desc"
   type: default
@@ -10,14 +12,14 @@ listing:
   feed: true
 ---
 
-::: {#blog-listing}
+::: {#talks-listing}
 :::
 
 ```{=html}
 <p class="small border rounded-2 px-3 py-2 bg-light mt-3">
   <strong>RSS.</strong> Follow new posts in a feed reader: click the
-  <a href="./blog.xml" title="Open RSS feed"><i class="bi bi-rss" aria-hidden="true"></i><span class="visually-hidden"> RSS </span></a>
+  <a href="./talks.xml" title="Open RSS feed"><i class="bi bi-rss" aria-hidden="true"></i><span class="visually-hidden"> RSS </span></a>
   icon in the site header, or subscribe with this URL:
-  <a href="https://www.carecodeconnect.io/blog.xml"><code>https://www.carecodeconnect.io/blog.xml</code></a>
+  <a href="https://www.carecodeconnect.io/talks.xml"><code>https://www.carecodeconnect.io/talks.xml</code></a>
 </p>
 ```
