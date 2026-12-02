@@ -11,7 +11,7 @@ The talk SHALL run: title, Overview, Dartmouth, imitation game, Passing, Turing'
 
 #### Scenario: Stepping through
 - **WHEN** the speaker steps from the title to the end
-- **THEN** the sections appear in this order, with only Resources after Next Steps
+- **THEN** the sections appear in this order, with only Resources and the backup recording after Next Steps
 
 ### Requirement: Length
 The talk SHALL fit 30 minutes including demos.

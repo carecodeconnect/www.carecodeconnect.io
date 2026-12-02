@@ -15,7 +15,7 @@ onmessage = function (e) { send(e.data); setTimeout(function () { send(''); }, 5
   try {
     postMessage({ status: 'Starting CTSS' });
     var names = ['DISK1', 'DISK2', 'DRUM1', 'DRUM2', 'DRUM3'], bufs = await Promise.all(names.map(disk));
-    var cmd = new Uint8Array(await (await get('cmd.bin')).arrayBuffer()), run = await (await get('run.txt')).text();
+    var cmd = new Uint8Array(await (await get('cmd.bin')).arrayBuffer()), run = await (await get('run.bin')).text();
     await S709(M); M.FS.mkdir('/d');
     names.forEach(function (n, i) { M.FS.writeFile('/d/' + n + '.BIN', new Uint8Array(bufs[i]), { canOwn: true }); }); bufs = null;
     M.FS.writeFile('/cmd.cbn', cmd); M.FS.writeFile('/run.cmd', run);

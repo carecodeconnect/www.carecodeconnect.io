@@ -45,10 +45,10 @@ body,.reveal,.reveal-viewport{background:#000!important;color:#fff}
 .reveal #eliza-demo>p{font-size:30px}
 .reveal :is(#dartmouth,#weizenbaum-eliza) p{font-size:18px;text-align:center;margin:.3em 0}
 .reveal :is(#dartmouth,#weizenbaum-eliza) img{margin:0 auto;display:block}
-.ctss{width:1000px;margin:0 auto;text-align:left}
-.reveal .ctss pre{all:unset;display:block;height:520px;overflow:auto;white-space:pre-wrap;font:19.5px/1.5 'Courier Prime',monospace;background:var(--paper);color:var(--ink);padding:14px 20px;box-sizing:border-box}
-.ctss input{width:100%;box-sizing:border-box;font:22px 'Courier Prime',monospace;background:#000;color:#fff;border:1px solid #777;padding:8px 20px}
-.ctss input:focus-visible{outline:2px solid #fff}
+.ctss{width:1040px;margin:0 auto;text-align:left;background-color:var(--paper);background-image:radial-gradient(circle,#000 3.2px,transparent 3.7px),radial-gradient(circle,#000 3.2px,transparent 3.7px);background-size:30px 24px;background-position:left top,right top;background-repeat:repeat-y;padding:0 36px;box-sizing:border-box;border-bottom:35px solid #26323a;border-radius:0 0 6px 6px}
+.reveal .ctss pre{all:unset;display:block;height:500px;overflow:auto;scrollbar-width:none;white-space:pre-wrap;font:19.5px/1.5 'Courier Prime',monospace;color:var(--ink);padding:14px 0 0;box-sizing:border-box}
+.ctss input{width:100%;box-sizing:border-box;font:19.5px/1.5 'Courier Prime',monospace;background:none;color:var(--ink);border:0;border-top:1px dashed #8a8d86;padding:8px 0;outline:0}
+.ctss:focus-within{box-shadow:0 0 0 2px #fff}
 .reveal .portrait p{font-size:22px;text-align:left;margin:.35em 0}
 .reveal .portrait blockquote p{font-size:24px}
 .reveal #overview p{text-align:left;font-size:32px}

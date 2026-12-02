@@ -26,7 +26,7 @@ Source PDFs are held locally, outside the repo. Literature review page numbers a
 | 8 | ELIZA's aims, 1966 | 3 | "Striking form of Turing's test" after the Turing slides and before the ELIZA introduction; other quotations |
 | 9 | "World's first chatbot"? | 2 | Phrase, then qualification |
 | 10 | Carl Rogers | 1 | Portrait |
-| 11 | ELIZA DEMO | 3 | 1965 photo, MAD-SLIP and research quotation, terminal |
+| 11 | ELIZA DEMO | 3 | 1965 photo, MAD-SLIP and research quotation, live ELIZA |
 | 12 | The name: Weizenbaum, Pygmalion, My Fair Lady | 2 | Quotations, trailer |
 | 13 | THE ELIZA EFFECT | 2 | Turkle, secretary, Wizard of Oz, con man |
 | 14 | Computer Power and Human Reason, 1976 | 3 | Cover, criticisms, judgment and calculation, artificial intelligentsia |
@@ -87,7 +87,7 @@ Copeland and Proudfoot (p. 19) say the man-imitates-woman game is "frequently mi
 ## Risks / Trade-offs
 
 - The retrospective McCarthy quotation explains the term "artificial intelligence", not the aim of AI. Keep them separate.
-- Live ELIZA needs about 550 MB of memory and keeps a core busy; test on the talk laptop. The recorded terminal is the fallback.
+- Live ELIZA needs about 550 MB of memory and keeps a core busy; test on the talk laptop. The recorded terminal is the fallback, after Resources.
 - Twelve sections in 30 minutes is tight. Cut the BASIC opening first.
 - White scans on a black deck will glare. Try dimming or inverting before altering the scans.
 - Licence details are as listed by Commons; scan reuse of Dartmouth and Princeton pages has not been cleared.

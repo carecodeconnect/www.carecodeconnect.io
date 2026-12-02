@@ -263,6 +263,174 @@ This is the Compatible Time-Sharing System at MIT, the system ELIZA ran on, rebu
 The lowercase is a person. The capitals are the machine. There was no screen: both used the same typewriter [@weizenbaum1966eliza].
 :::
 
+## {#eliza-live}
+
+```{=html}
+<div class="ctss" role="region" aria-label="Live MAD-SLIP ELIZA on CTSS"><pre aria-live="polite"></pre><input maxlength="70" autocomplete="off" spellcheck="false" disabled placeholder="starting" aria-label="Type to ELIZA and press Enter"></div>
+<script>
+window.addEventListener('load', function () {
+  var box = document.querySelector('.ctss'), pre = box.querySelector('pre'), inp = box.querySelector('input'), w, shown = '';
+  function draw(s) { shown += s.replace(/\r/g, '').replace(/[^\n -~]/g, ''); pre.textContent = shown; pre.scrollTop = pre.scrollHeight; }
+  function start() {
+    if (w || new URLSearchParams(location.search).has('receiver')) return; // not in speaker-view previews
+    w = new Worker('ctss/worker.js');
+    w.onerror = function (e) { pre.textContent = 'CTSS did not start: ' + e.message; };
+    w.onmessage = function (e) { var d = e.data;
+      if (d.status) pre.textContent = d.status + ' ...';
+      if (d.text) draw(d.text);
+      if (d.ready) { inp.disabled = false; inp.placeholder = 'type here, then Enter'; if (Reveal.getCurrentSlide().id === 'eliza-live') inp.focus({ preventScroll: true }); }
+      if (d.error) pre.textContent = 'CTSS stopped: ' + d.error; };
+  }
+  inp.addEventListener('keydown', function (e) {
+    if (/^Page/.test(e.key)) { e.preventDefault(); e.stopPropagation(); inp.blur(); e.key === 'PageDown' ? Reveal.next() : Reveal.prev(); return; }
+    e.stopPropagation(); if (e.key !== 'Enter') return; e.preventDefault();
+    var t = inp.value.replace(/[\u2018\u2019]/g, "'").replace(/[^ -~]/g, '').trim(); if (!t) return;
+    inp.value = ''; w.postMessage(t);
+  });
+  function at(s) { if (/^(weizenbaum-eliza|eliza-demo|eliza-live)$/.test(s.id)) start(); if (s.id === 'eliza-live' && !inp.disabled) inp.focus({ preventScroll: true }); }
+  Reveal.on('slidechanged', function (e) { at(e.currentSlide); }); Reveal.on('ready', function (e) { at(e.currentSlide); });
+  if (Reveal.isReady()) at(Reveal.getCurrentSlide());
+});
+</script>
+```
+
+::: {.notes}
+:::
+
+## WHY "ELIZA"? {#eliza-name .quotes}
+
+> "Its name was chosen to emphasize that it may be incrementally improved by its users, since its language abilities may be continually improved by a 'teacher'. Like the Eliza of Pygmalion fame, it can be made to appear even more civilized, the relation of appearance to reality, however, remaining in the domain of the playwright."
+>
+> Weizenbaum [-@weizenbaum1966eliza, p. 36]
+
+::: {.notes}
+:::
+
+## ELIZA DOOLITTLE {#eliza-doolittle .quotes}
+
+> "You see this creature with her kerbstone English: the English that will keep her in the gutter to the end of her days. Well, sir, in three months I could pass that girl off as a duchess at an ambassador's garden party."
+>
+> Higgins, in Shaw, *Pygmalion* [-@shaw1913pygmalion, Act I]
+
+::: {.notes}
+:::
+
+## {#my-fair-lady-trailer}
+
+```{=html}
+<iframe data-src="https://www.youtube-nocookie.com/embed/ZJBM6qs22sE?rel=0" width="1000" height="563" style="border:0;display:block;margin:0 auto" title="My Fair Lady trailer" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+```
+
+::: {.notes}
+:::
+
+## THE ELIZA EFFECT {#eliza-effect .quotes}
+
+> "our more general tendency to treat responsive computer programs as more intelligent than they really are. Very small amounts of interactivity cause us to project our own complexity onto the undeserving object."
+>
+> Turkle, *Life on the Screen* [-@turkle1995life, p. 101]
+
+::: {.notes}
+:::
+
+## {#secretary .quotes}
+
+> "Once my secretary, who had watched me work on the program for many months and therefore surely knew it to be merely a computer program, started conversing with it. After only a few interchanges with it, she asked me to leave the room."
+>
+> Weizenbaum, *Computer Power and Human Reason* [-@weizenbaum1976computer, p. 6]
+
+::: {.notes}
+:::
+
+## {#wizard-of-oz .quotes}
+
+> "experimental participants are given the impression that they are interacting with a program that understands English as well as another human would... The experimenter, acting as 'Wizard', surreptitiously intercepts communications between participant and program, supplying answers and new inputs as needed"
+>
+> Kelley [-@kelley1983empirical, p. 193], quoted in Pelikan et al. [-@pelikan2025people]
+
+::: {.notes}
+:::
+
+## THE CON MAN {#con-man .quotes}
+
+> "So the consistent theme here is that I'm fundamentally a con man."
+>
+> Weizenbaum to McCorduck, quoted in *Inventing ELIZA* [-@ciston2026inventing, p. 48]
+
+> "Weizenbaum the innovator was also a bit of a trickster with computers"
+>
+> *Inventing ELIZA* [-@ciston2026inventing, p. 45]
+
+::: {.notes}
+:::
+
+## {#computer-power .quotes}
+
+::: {.columns}
+::: {.column width="36%"}
+![](images/computer-power-cover.png){alt="Cover of Joseph Weizenbaum, Computer Power and Human Reason: From Judgment to Calculation" height="560"}
+:::
+::: {.column width="64%"}
+> "they can explain the computer's intellectual feats only by bringing to bear the single analogy available to them, that is, their model of their own capacity to think." [@weizenbaum1976computer, p. 10; see @ciston2026inventing, p. 55]
+
+> "extremely short exposures to a relatively simple computer program could induce powerful delusional thinking in quite normal people." [@weizenbaum1976computer, p. 7; see @ciston2026inventing, p. 51]
+
+> "deceptive software design turns a potentially mutually transformative communicative encounter between humans and computers into an alienating one." *Inventing ELIZA* [@ciston2026inventing, p. 54]
+:::
+:::
+
+::: {.notes}
+:::
+
+## JUDGMENT AND CALCULATION {#judgment .quotes}
+
+> "his vision of rationality tragically twisted so as to equate it with logicality."
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 13]
+
+> "since we do not now have any ways of making computers wise, we ought not now to give computers tasks that demand wisdom."
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 227]
+
+::: {.notes}
+:::
+
+## THE ARTIFICIAL INTELLIGENTSIA {#intelligentsia .quotes}
+
+> "there is nothing at all which humans know that cannot, at least in principle, be somehow made accessible to computers."
+>
+> The proposition Weizenbaum attributes to them [-@weizenbaum1976computer, p. 207]
+
+> "life is what is computable and only that."
+>
+> The theories that "have hypnotized the artificial intelligentsia" [@weizenbaum1976computer, p. 200]
+
+::: {.notes}
+:::
+
+## NEXT STEPS {#next-steps .quotes}
+
+> "the relevant issues are neither technological nor even mathematical; they are ethical. They cannot be settled by asking questions beginning with 'can.' The limits of the applicability of computers are ultimately statable only in terms of oughts."
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 227]
+
+::: {.notes}
+:::
+
+## RESOURCES {#resources}
+
+
+Session output: [rupertl/eliza-ctss](https://github.com/rupertl/eliza-ctss), Weizenbaum's code released under CC0. The login and the conversation come from two separate recorded runs.
+
+BASIC listing: [elizagen.org archive](https://github.com/jeffshrager/elizagen.org), Jeff Shrager, edited by Steve North. The BBC Micro screen is a reconstruction. Commas are left out of the input, because BASIC treats them as separators.
+
+Live ELIZA: the same code, running on CTSS on the s709 IBM 7094 emulator (MIT licence), compiled to WebAssembly. [Source and changes](ctss/README.txt).
+
+BASIC interpreter: [Matrix Brandy BASIC VI](https://github.com/stardot/MatrixBrandy) 1.23.6, a BBC BASIC interpreter (GPL v2), compiled to WebAssembly with [Emscripten](https://emscripten.org/) 3.1.64. [Licence, source and changes](basic/README.txt).
+
+::: {#refs}
+:::
+
 ## {#eliza-terminal .terminal}
 
 ```{=html}
@@ -429,172 +597,4 @@ Not quite the famous conversation. The published ELIZA said I AM SORRY TO HEAR Y
 The faint reversed text was the back of the paper. There, script 200, adapted from the 1966 article, is holding the same conversation.
 
 DID YOUR PARENTS AM AFRAID OF YOU. The mistake is in the recorded output, and it stays.
-:::
-
-## {#eliza-live}
-
-```{=html}
-<div class="ctss" role="region" aria-label="Live MAD-SLIP ELIZA on CTSS"><pre aria-live="polite"></pre><input maxlength="70" autocomplete="off" spellcheck="false" disabled aria-label="Type to ELIZA and press Enter"></div>
-<script>
-window.addEventListener('load', function () {
-  var box = document.querySelector('.ctss'), pre = box.querySelector('pre'), inp = box.querySelector('input'), w, shown = '';
-  function draw(s) { shown += s.replace(/\r/g, '').replace(/[^\n -~]/g, ''); pre.textContent = shown; pre.scrollTop = pre.scrollHeight; }
-  function start() {
-    if (w || new URLSearchParams(location.search).has('receiver')) return; // not in speaker-view previews
-    w = new Worker('ctss/worker.js');
-    w.onerror = function (e) { pre.textContent = 'CTSS did not start: ' + e.message; };
-    w.onmessage = function (e) { var d = e.data;
-      if (d.status) pre.textContent = d.status + ' ...';
-      if (d.text) draw(d.text);
-      if (d.ready) { inp.disabled = false; if (Reveal.getCurrentSlide().id === 'eliza-live') inp.focus({ preventScroll: true }); }
-      if (d.error) pre.textContent = 'CTSS stopped: ' + d.error; };
-  }
-  inp.addEventListener('keydown', function (e) {
-    if (/^Page/.test(e.key)) { e.preventDefault(); e.stopPropagation(); inp.blur(); e.key === 'PageDown' ? Reveal.next() : Reveal.prev(); return; }
-    e.stopPropagation(); if (e.key !== 'Enter') return; e.preventDefault();
-    var t = inp.value.replace(/[\u2018\u2019]/g, "'").replace(/[^ -~]/g, '').trim(); if (!t) return;
-    inp.value = ''; w.postMessage(t);
-  });
-  function at(s) { if (/^(eliza-demo|eliza-terminal|eliza-live)$/.test(s.id)) start(); if (s.id === 'eliza-live' && !inp.disabled) inp.focus({ preventScroll: true }); }
-  Reveal.on('slidechanged', function (e) { at(e.currentSlide); }); Reveal.on('ready', function (e) { at(e.currentSlide); });
-  if (Reveal.isReady()) at(Reveal.getCurrentSlide());
-});
-</script>
-```
-
-::: {.notes}
-:::
-
-## WHY "ELIZA"? {#eliza-name .quotes}
-
-> "Its name was chosen to emphasize that it may be incrementally improved by its users, since its language abilities may be continually improved by a 'teacher'. Like the Eliza of Pygmalion fame, it can be made to appear even more civilized, the relation of appearance to reality, however, remaining in the domain of the playwright."
->
-> Weizenbaum [-@weizenbaum1966eliza, p. 36]
-
-::: {.notes}
-:::
-
-## ELIZA DOOLITTLE {#eliza-doolittle .quotes}
-
-> "You see this creature with her kerbstone English: the English that will keep her in the gutter to the end of her days. Well, sir, in three months I could pass that girl off as a duchess at an ambassador's garden party."
->
-> Higgins, in Shaw, *Pygmalion* [-@shaw1913pygmalion, Act I]
-
-::: {.notes}
-:::
-
-## {#my-fair-lady-trailer}
-
-```{=html}
-<iframe data-src="https://www.youtube-nocookie.com/embed/ZJBM6qs22sE?rel=0" width="1000" height="563" style="border:0;display:block;margin:0 auto" title="My Fair Lady trailer" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-```
-
-::: {.notes}
-:::
-
-## THE ELIZA EFFECT {#eliza-effect .quotes}
-
-> "our more general tendency to treat responsive computer programs as more intelligent than they really are. Very small amounts of interactivity cause us to project our own complexity onto the undeserving object."
->
-> Turkle, *Life on the Screen* [-@turkle1995life, p. 101]
-
-::: {.notes}
-:::
-
-## {#secretary .quotes}
-
-> "Once my secretary, who had watched me work on the program for many months and therefore surely knew it to be merely a computer program, started conversing with it. After only a few interchanges with it, she asked me to leave the room."
->
-> Weizenbaum, *Computer Power and Human Reason* [-@weizenbaum1976computer, p. 6]
-
-::: {.notes}
-:::
-
-## {#wizard-of-oz .quotes}
-
-> "experimental participants are given the impression that they are interacting with a program that understands English as well as another human would... The experimenter, acting as 'Wizard', surreptitiously intercepts communications between participant and program, supplying answers and new inputs as needed"
->
-> Kelley [-@kelley1983empirical, p. 193], quoted in Pelikan et al. [-@pelikan2025people]
-
-::: {.notes}
-:::
-
-## THE CON MAN {#con-man .quotes}
-
-> "So the consistent theme here is that I'm fundamentally a con man."
->
-> Weizenbaum to McCorduck, quoted in *Inventing ELIZA* [-@ciston2026inventing, p. 48]
-
-> "Weizenbaum the innovator was also a bit of a trickster with computers"
->
-> *Inventing ELIZA* [-@ciston2026inventing, p. 45]
-
-::: {.notes}
-:::
-
-## {#computer-power .quotes}
-
-::: {.columns}
-::: {.column width="36%"}
-![](images/computer-power-cover.png){alt="Cover of Joseph Weizenbaum, Computer Power and Human Reason: From Judgment to Calculation" height="560"}
-:::
-::: {.column width="64%"}
-> "they can explain the computer's intellectual feats only by bringing to bear the single analogy available to them, that is, their model of their own capacity to think." [@weizenbaum1976computer, p. 10; see @ciston2026inventing, p. 55]
-
-> "extremely short exposures to a relatively simple computer program could induce powerful delusional thinking in quite normal people." [@weizenbaum1976computer, p. 7; see @ciston2026inventing, p. 51]
-
-> "deceptive software design turns a potentially mutually transformative communicative encounter between humans and computers into an alienating one." *Inventing ELIZA* [@ciston2026inventing, p. 54]
-:::
-:::
-
-::: {.notes}
-:::
-
-## JUDGMENT AND CALCULATION {#judgment .quotes}
-
-> "his vision of rationality tragically twisted so as to equate it with logicality."
->
-> Weizenbaum [-@weizenbaum1976computer, p. 13]
-
-> "since we do not now have any ways of making computers wise, we ought not now to give computers tasks that demand wisdom."
->
-> Weizenbaum [-@weizenbaum1976computer, p. 227]
-
-::: {.notes}
-:::
-
-## THE ARTIFICIAL INTELLIGENTSIA {#intelligentsia .quotes}
-
-> "there is nothing at all which humans know that cannot, at least in principle, be somehow made accessible to computers."
->
-> The proposition Weizenbaum attributes to them [-@weizenbaum1976computer, p. 207]
-
-> "life is what is computable and only that."
->
-> The theories that "have hypnotized the artificial intelligentsia" [@weizenbaum1976computer, p. 200]
-
-::: {.notes}
-:::
-
-## NEXT STEPS {#next-steps .quotes}
-
-> "the relevant issues are neither technological nor even mathematical; they are ethical. They cannot be settled by asking questions beginning with 'can.' The limits of the applicability of computers are ultimately statable only in terms of oughts."
->
-> Weizenbaum [-@weizenbaum1976computer, p. 227]
-
-::: {.notes}
-:::
-
-## RESOURCES {#resources}
-
-
-Session output: [rupertl/eliza-ctss](https://github.com/rupertl/eliza-ctss), Weizenbaum's code released under CC0. The login and the conversation come from two separate recorded runs.
-
-BASIC listing: [elizagen.org archive](https://github.com/jeffshrager/elizagen.org), Jeff Shrager, edited by Steve North. The BBC Micro screen is a reconstruction. Commas are left out of the input, because BASIC treats them as separators.
-
-Live ELIZA: the same code, running on CTSS on the s709 IBM 7094 emulator (MIT licence), compiled to WebAssembly. [Source and changes](ctss/README.txt).
-
-BASIC interpreter: [Matrix Brandy BASIC VI](https://github.com/stardot/MatrixBrandy) 1.23.6, a BBC BASIC interpreter (GPL v2), compiled to WebAssembly with [Emscripten](https://emscripten.org/) 3.1.64. [Licence, source and changes](basic/README.txt).
-
-::: {#refs}
 :::
