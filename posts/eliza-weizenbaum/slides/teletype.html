@@ -37,7 +37,7 @@ if (bbc) try {
   var rep = await BasicEliza.run([]);
   pr.textContent = lead + rows(rep[0]).concat('?').join('\n');
     bbc.dataset.live = '1';
-} catch (e) { bbc.closest('.run').classList.add('recorded'); console.warn('BASIC not available, showing the recorded run.', e); }
+} catch (e) { bbc.querySelector('.print').append('ELIZA did not load.\nOpen this page through a web server.'); console.warn('BASIC not available.', e); }
 document.querySelectorAll('.run').forEach(function (run) {
   var tty = run.querySelector('.tty');
   var pre = tty.querySelector('.print'), roll = tty.querySelector('.paper-feed'), win = tty.querySelector('.window'), ball = tty.querySelector('.ball');

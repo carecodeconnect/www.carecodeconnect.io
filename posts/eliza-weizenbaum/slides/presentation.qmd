@@ -34,58 +34,14 @@ This talk is an homage to Joseph Weizenbaum.
 ## {#basic-eliza .terminal}
 
 ```{=html}
-<div class="run" id="opening"><div class="tty bbc" role="region" aria-label="BASIC ELIZA on a BBC Micro screen"><div class="window"><div class="paper-feed"><pre class="print" data-input="MEN ARE ALL ALIKE.|THEY'RE ALWAYS BUGGING US ABOUT SOMETHING OR OTHER.|WELL MY BOYFRIEND MADE ME COME HERE.|HE SAYS I'M DEPRESSED MUCH OF THE TIME.|IT'S TRUE. I AM UNHAPPY.|I NEED SOME HELP THAT MUCH SEEMS CERTAIN.|PERHAPS I COULD LEARN TO GET ALONG WITH MY MOTHER.|MY MOTHER TAKES CARE OF ME.|MY FATHER.|YOU ARE LIKE MY FATHER IN SOME WAYS.|YOU ARE NOT VERY AGGRESSIVE BUT I THINK YOU DON'T WANT ME TO NOTICE THAT.|YOU DON'T ARGUE WITH ME.|YOU ARE AFRAID OF ME.|MY FATHER IS AFRAID OF EVERYBODY.|BULLIES.">BBC Computer 32K
+<div class="run" id="opening"><div class="tty bbc" role="region" aria-label="BASIC ELIZA on a BBC Micro screen"><div class="window"><div class="paper-feed"><pre class="print">BBC Computer 32K
 &#8203;
 Acorn DFS
 &#8203;
 BASIC
 &#8203;
 &gt;RUN
-HI! I'M ELIZA. WHAT'S YOUR PROBLEM?
-?MEN ARE ALL ALIKE.
-IN WHAT WAY?
-?THEY'RE ALWAYS BUGGING US ABOUT SOMETHI
-NG OR OTHER.
-HOW DO YOU DO .,. PLEASE STATE YOUR PROB
-LEM.
-?WELL MY BOYFRIEND MADE ME COME HERE.
-WHY DO YOU BRING UP THE TOPIC OF FRIENDS
-?
-?HE SAYS I'M DEPRESSED MUCH OF THE TIME.
-DID YOU COME TO ME BECAUSE YOU ARE DEPRE
-SSED MUCH OF THE TIME.
-?IT'S TRUE. I AM UNHAPPY.
-DID YOU COME TO ME BECAUSE YOU ARE UNHAP
-PY.
-?I NEED SOME HELP THAT MUCH SEEMS CERTAI
-N.
-SAY, DO YOU HAVE ANY PSYCHOLOGICAL PROBL
-EMS?
-?PERHAPS I COULD LEARN TO GET ALONG WITH
- MY MOTHER.
-WHAT DOES THAT SUGGEST TO YOU?
-?MY MOTHER TAKES CARE OF ME.
-I SEE.
-?MY FATHER.
-I'M NOT SURE I UNDERSTAND YOU FULLY.
-?YOU ARE LIKE MY FATHER IN SOME WAYS.
-WHAT MAKES YOU THINK I AM LIKE YOUR FATH
-ER IN SOME WAYS.
-?YOU ARE NOT VERY AGGRESSIVE BUT I THINK
- YOU DON'T WANT ME TO NOTICE THAT.
-DOES IT PLEASE YOU TO BELIEVE I AM NOT V
-ERY AGGRESSIVE BUT YOU THINK I DONT WANT
- ME TO NOTICE THAT.
-?YOU DON'T ARGUE WITH ME.
-WE WERE DISCUSSING YOU-- NOT ME.
-?YOU ARE AFRAID OF ME.
-PERHAPS YOU WOULD LIKE TO BE AFRAID OF M
-E.
-?MY FATHER IS AFRAID OF EVERYBODY.
-COME COME ELUCIDATE YOUR THOUGHTS.
-?BULLIES.
-CAN YOU ELABORATE ON THAT?
-?</pre></div></div><div class="platen"><span class="ball"></span></div></div></div>
+</pre></div></div><div class="platen"><span class="ball"></span></div></div></div>
 ```
 
 ::: {.notes}
@@ -107,7 +63,7 @@ Jeff Shrager wrote this BASIC ELIZA in 1973. *Creative Computing* published it i
 14. My father is afraid of everybody.
 15. Bullies.
 
-**Segue:** That was a later version of ELIZA, written in BASIC. This talk is about the original program and the person who wrote it.
+**Segue:** That was a later version of ELIZA, written in BASIC by Jeff Shrager in 1973 and published in *Creative Computing* in 1977. This talk is about the original program and the person who wrote it.
 :::
 
 ## OVERVIEW {#overview}
@@ -117,6 +73,7 @@ Jeff Shrager wrote this BASIC ELIZA in 1973. *Creative Computing* published it i
 <li><a href="#/dartmouth">Artificial intelligence and “passing”</a></li>
 <li><a href="#/weizenbaum">Weizenbaum and ELIZA</a></li>
 <li><a href="#/eliza-live">ELIZA demo</a></li>
+<li><a href="#/platform">ELIZA as a research platform</a></li>
 <li><a href="#/eliza-name">Pygmalion and the ELIZA effect</a></li>
 <li><a href="#/mavis-beacon">From builder to critic</a></li>
 <li><a href="#/eliza-effect-now">The ELIZA effect now</a></li>
@@ -236,7 +193,7 @@ Alan Turing, 1951. Elliott & Fry
 :::
 
 ::: {.notes}
-**FIfF:** Forum InformatikerInnen für Frieden und gesellschaftliche Verantwortung, the Forum of Computer Professionals for Peace and Social Responsibility. A German association of people in computing who examine the social effects of their work, including its military uses.
+**FIfF** Forum InformatikerInnen für Frieden und gesellschaftliche Verantwortung (Forum of Computer Professionals for Peace and Social Responsibility). A German association of people in computing who examine the social effects of their work, including its military uses.
 
 **Segue:** ELIZA came three years after Weizenbaum joined Project MAC at MIT. These are the aims set out in the 1966 paper.
 :::
@@ -348,6 +305,8 @@ The lowercase is a person. The capitals are the machine. There was no screen: bo
 - **Context** "The script defines, so to speak, a global context" [@weizenbaum1967contextual, p. 478]
 
 - **Retrieval** "a system which already has access to a store of information ... and which ... can reveal both what it knows, i.e., behave as an information retrieval system, and where its knowledge ends" [@weizenbaum1966eliza, p. 43]
+
+- **Misunderstanding** "The present script is designed to reveal, as opposed to conceal, lack of understanding and misunderstanding." [@weizenbaum1967contextual, p. 479]
 
 ::: {.notes}
 The ports, like the BASIC one, keep DOCTOR and lose the rest. The 1967 ELIZA could "fetch new scripts from among an unlimited supply stored on a disk storage unit", compute, and store results (Weizenbaum 1967, p. 478).
@@ -496,7 +455,7 @@ Retrieval was a goal for an augmented ELIZA. Calling it RAG-like is a comparison
 
 ## THE CON MAN {#forerunner .quotes}
 
-> "in a way, that was a forerunner to my later ELIZA, to establish my status as a charlatan or con man. But the other side of the coin is that I freely stated it. The idea was to create the powerful illusion that the computer was intelligent. I went to considerable trouble in the chapter to explain that there wasn't much behind the scenes, that the machine wasn't thinking. I explained the strategy well enough that anybody could write that program, which is the same thing I did with ELIZA." [@crevier1993ai, p. 133]
+> "in a way, that was a forerunner to my later ELIZA, to establish my status as a charlatan or con man. But the other side of the coin is that I freely stated it. The idea was to create the powerful illusion that the computer was intelligent. I went to considerable trouble in the chapter to explain that there wasn't much behind the scenes, that the machine wasn't thinking. I explained the strategy well enough that anybody could write that program, which is the same thing I did with ELIZA." [@crevier1993ai, p. 133; quoted in @ciston2026inventing, p. 47]
 
 ::: {.notes}
 **Source:** Weizenbaum, in Crevier's book, p. 133, as quoted in *Inventing ELIZA*, p. 47. "That" is the article "How to Make a Computer Appear Intelligent", about a five-in-a-row game.
@@ -625,20 +584,24 @@ A chatbot app for mental health, based on cognitive behavioural therapy.
 >
 > Hannah Arendt on Pentagon policymakers, quoted in Weizenbaum [-@weizenbaum1976computer, p. 14]
 
-> "The alternative to the kind of rationality that sees the solution to world problems in psychotechnology is not mindlessness. It is reason restored to human dignity, to authenticity, to self-esteem, and to individual autonomy."
->
-> Weizenbaum [-@weizenbaum1976computer, p. 255]
-
 > "I combat the imperialism of instrumental reason, not reason."
 >
 > Weizenbaum [-@weizenbaum1976computer, p. 256]
 
+> "The alternative to the kind of rationality that sees the solution to world problems in psychotechnology is not mindlessness. It is reason restored to human dignity, to authenticity, to self-esteem, and to individual autonomy."
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 255]
+
 ::: {.notes}
 **Arendt:** Weizenbaum quotes Hannah Arendt, *Crises of the Republic* (1972), on people who made and carried out policy in the Pentagon.
 
-**Reason restored:** Weizenbaum is answering the psychologist Kenneth B. Clark, who proposed giving tranquillisers to world leaders, and who said the only alternative to rational thinking is mindlessness. "Psychotechnology" refers to proposals of this kind (pp. 254--255).
+**Instrumental reason:** Reasoning about how to reach an end without asking whether the end is right. Weizenbaum draws on Max Horkheimer (pp. 252--254). It can decide, but it cannot choose (p. 259).
+
+**Psychotechnology:** The psychologist Kenneth B. Clark's word, from the title of a 1971 article. Clark proposed giving tranquillisers to world leaders, and said the only alternative to rational thinking is mindlessness. Weizenbaum is answering Clark (pp. 254--255).
 
 **Rationality and logicality:** Weizenbaum's own phrase is the "rationality-logicality equation" (p. 16): people have come to take rationality to be the same as logic (p. 13). Human dilemmas, and even wars, then look like problems to be solved. Weizenbaum does not credit this phrase to Arendt. *Inventing ELIZA* says Arendt's critique of rationality as calculation influenced Weizenbaum's thinking (p. 287).
+
+**Segue:** Weizenbaum wants reason that includes judgement. The next slides say what judgement involves, and which decisions should stay with people.
 :::
 
 ## JUDGEMENT AND CALCULATION {#choosing .quotes .tight}
@@ -751,6 +714,10 @@ A chatbot app for mental health, based on cognitive behavioural therapy.
 :::
 
 ## HOW TO BUILD {#how-to-build .quotes .tight}
+
+> "I urge the introduction of ethical thought into science planning."
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 256]
 
 > "What do I actually do? What is the final application and use of the products of my work?" and ultimately, "am I content or ashamed to have contributed to this use?"
 >

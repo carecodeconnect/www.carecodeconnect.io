@@ -7,11 +7,11 @@ Defines what the audience of the 30-minute talk sees, in what order, and how its
 ## ADDED Requirements
 
 ### Requirement: Order
-The talk SHALL run: title, Overview, Dartmouth, imitation game, Passing, Turing's life, Weizenbaum, ELIZA's aims, the chatbot question, demo, ELIZA's name, the ELIZA effect, judgment and calculation, Next Steps. The BASIC opening SHALL follow the title.
+The talk SHALL run: title, Overview, Dartmouth, imitation game, Passing, Turing's life, CAPTCHA, Weizenbaum, ELIZA, demo, ELIZA as a form of Turing's test, the chatbot question, ELIZA's name, the ELIZA effect, the ELIZA effect as accomplishment, Wizard of Oz, the con man, after ELIZA (Mavis Beacon, Colby and PARRY, Woebot), from builder to critic, judgement and calculation, the artificial intelligentsia, critical technical practice, the ELIZA effect now, how to build, Next Steps. The BASIC opening SHALL follow the title.
 
 #### Scenario: Stepping through
 - **WHEN** the speaker steps from the title to the end
-- **THEN** the sections appear in this order, with only Resources and the backup recording after Next Steps
+- **THEN** the sections appear in this order, with only Resources after Next Steps
 
 ### Requirement: Length
 The talk SHALL fit 30 minutes including demos.
@@ -46,7 +46,7 @@ The talk SHALL present "world's first chatbot" as a common description, then qua
 
 #### Scenario: Qualification
 - **WHEN** the description is shown
-- **THEN** the talk says ELIZA running DOCTOR simulates a specific institutional interaction with a Rogerian therapist
+- **THEN** the talk says ELIZA running DOCTOR was a platform that ran scripts, of which DOCTOR, a psychiatric interview, is one
 
 ### Requirement: Verified sources
 Every quotation SHALL be checked against its source and cited with a printed page where one exists; unchecked claims SHALL be marked.

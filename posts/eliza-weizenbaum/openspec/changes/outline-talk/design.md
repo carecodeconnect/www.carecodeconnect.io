@@ -23,13 +23,17 @@ Source PDFs are held locally, outside the repo. Literature review page numbers a
 | 5 | PASSING | 2 | Goffman, Garfinkel |
 | 6 | Turing's life | 2 | Portrait, Hodges |
 | 7 | Weizenbaum | 2 | Portrait |
-| 8 | ELIZA's aims, 1966 | 3 | "Striking form of Turing's test" after the Turing slides and before the ELIZA introduction; other quotations |
-| 9 | "World's first chatbot"? | 2 | Phrase, then qualification |
-| 11 | ELIZA DEMO | 3 | 1965 photo, MAD-SLIP and research quotation, live ELIZA |
-| 12 | The name: Weizenbaum, Pygmalion, My Fair Lady | 2 | Quotations, trailer |
-| 13 | THE ELIZA EFFECT | 2 | Secretary, 1976 cover and quotations, Turkle, Wizard of Oz, con man |
-| 14 | Judgment, 1976 | 3 | Judgment and calculation, artificial intelligentsia |
-| 15 | Next Steps | 1 | Can and ought (1976, p. 227) |
+| 8 | ELIZA, 1966 | 1 | 1965 photo, aim |
+| 9 | ELIZA DEMO | 3 | Live MAD-SLIP on CTSS |
+| 10 | Turing test; "world's first chatbot"? | 2 | "Striking form", then ELIZA as platform |
+| 11 | The name: Weizenbaum, Pygmalion, My Fair Lady | 2 | Quotations, trailer |
+| 12 | THE ELIZA EFFECT | 3 | Credibility, secretary, 1976 book, Turkle, Garfinkel, Wizard of Oz, con man |
+| 13 | After ELIZA | 2 | Mavis Beacon, Colby and PARRY, Woebot |
+| 14 | From builder to critic | 3 | Shift, judgement and calculation, artificial intelligentsia, Agre |
+| 15 | The ELIZA effect now; how to build | 2 | So et al. diagram, Weizenbaum |
+| 16 | Next Steps | 1 | Inventing ELIZA lessons; can and ought (1976, p. 227) |
+
+The minutes now total 32, over the 30 available; the author is to cut and confirm (task 1.2).
 
 The order is thematic: Turing (1950) comes after Dartmouth (1955). The notes should say so.
 
@@ -40,7 +44,7 @@ Proposed thread; interpretation, for the author to confirm:
 - Dartmouth: to "simulate" intelligence. What would make the simulation credible?
 - Imitation game: passing as a test. Turing's life: passing as a condition of being accepted.
 - ELIZA: plausibility comes partly from the person. Weizenbaum 1967, p. 1 of the PDF (unchecked): "The human speaker will contribute much to clothe ELIZA's responses in vestments of plausibility."
-- Rogerian interview: an institutional role that makes knowing almost nothing credible.
+- Psychiatric interview: an institutional role that makes knowing almost nothing credible.
 - Next Steps: what this asks of trust in generative AI.
 
 ### Quotations
@@ -74,6 +78,10 @@ Checked against the PDF in this planning pass:
 - Book slide: the three passages are quoted from the 1976 original (pp. 2, 7, 10, checked against the scan OCR), chosen because *Inventing ELIZA* quotes them (pp. 55, 51, 55).
 - *Inventing ELIZA*, printed pp. 54-55 (PDF 56-57): criticisms. "single analogy" is also in the 1976 epub; its p. 10 is from their note 61. "delusional thinking" (p. 51, PDF 53) is also in the epub. Not used on the book slide: "What we have to fear" (p. 55), absent from the epub, and "no human is any longer responsible" (p. 54), from a paper, "On the Impact of the Computer on Society" (their note 58).
 
+Added and checked in the PDFs held:
+
+- Weizenbaum 1976: p. 14 (Arendt), pp. 179 and 229 (artificial intelligentsia), p. 255 (reason restored), p. 256 (ethical thought). *Inventing ELIZA* pp. 47, 52, 249, 286-292. Garfinkel 1967, pp. 118-122, 137, 180, 285-287 (OCR). Eisenmann et al. 2024, pp. 2716, 2718, 2724. Agre 1997 chapter p. 155 (scan); Agre, *Computation and Human Experience*, pp. xii, 20, 24. RFC 439. Crevier p. 133 through *Inventing ELIZA* only.
+
 Taken from the literature reviews, unchecked:
 
 - McCarthy, retrospective slides: "The term was chosen to nail the flag to the mast, because I (at least) was disappointed at how few of the papers in Automata Studies dealt with making machines behave intelligently."
@@ -88,13 +96,12 @@ Copeland and Proudfoot (p. 19) say the man-imitates-woman game is "frequently mi
 
 - Dartmouth: PDF page 2 of the AI Magazine reprint, which photographs typescript p. 1 (embedded scan is 991x1280). Crop out the magazine page. A Stanford copy, if it has a better scan, may be sharper.
 - Weizenbaum: `File:Weizenbaum_1982.jpg`, Commons, public domain, RIT, 692x1017.
-- Rogers: `File:Carl_Ransom_Rogers.jpg`, Wikipedia's lead image, CC BY 2.5, 527x689.
 - Turing: `File:Alan_Turing_(1951).jpg`, Commons, public domain, Elliott & Fry, 800x1067.
 
 ## Risks / Trade-offs
 
 - The retrospective McCarthy quotation explains the term "artificial intelligence", not the aim of AI. Keep them separate.
-- Live ELIZA needs about 550 MB of memory and keeps a core busy; test on the talk laptop. The recorded terminal is the fallback, after Resources.
-- Twelve sections in 30 minutes is tight. Cut the BASIC opening first.
+- Live ELIZA needs about 550 MB of memory and keeps a core busy; test on the talk laptop. There is no recorded fallback in the deck; the recording is in git history.
+- Sixteen sections in 30 minutes is tight. Cut the BASIC opening first.
 - White scans on a black deck will glare. Try dimming or inverting before altering the scans.
 - Licence details are as listed by Commons; scan reuse of Dartmouth and Princeton pages has not been cleared.
