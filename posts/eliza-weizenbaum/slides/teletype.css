@@ -90,3 +90,5 @@ body,.reveal,.reveal-viewport{background:#000!important;color:#fff}
 .reveal #passing>p{font-size:26px;text-align:left;line-height:1.35}
 .reveal #critical-practice .column img{max-height:420px;width:auto;margin:0}
 .reveal #critical-practice .column p{font-size:22px;text-align:left;line-height:1.35;margin:.45em 0}
+.reveal #computer-power .column:last-child>p{font-size:22px;text-align:left}
+.reveal #credibility>p{font-size:25px;text-align:left}
