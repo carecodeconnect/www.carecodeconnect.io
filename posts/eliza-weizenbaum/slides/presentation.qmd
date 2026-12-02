@@ -266,7 +266,7 @@ The lowercase is a person. The capitals are the machine. There was no screen: bo
 ## {#eliza-live}
 
 ```{=html}
-<div class="ctss" role="region" aria-label="Live MAD-SLIP ELIZA on CTSS"><pre aria-live="polite"></pre><input maxlength="70" autocomplete="off" spellcheck="false" disabled placeholder="starting" aria-label="Type to ELIZA and press Enter"></div>
+<div class="ctss" role="region" aria-label="Live MAD-SLIP ELIZA on CTSS"><pre aria-live="polite"></pre><input maxlength="70" autocomplete="off" spellcheck="false" readonly placeholder="starting" aria-label="Type to ELIZA and press Enter"></div>
 <script>
 window.addEventListener('load', function () {
   var box = document.querySelector('.ctss'), pre = box.querySelector('pre'), inp = box.querySelector('input'), w, shown = '';
@@ -278,16 +278,23 @@ window.addEventListener('load', function () {
     w.onmessage = function (e) { var d = e.data;
       if (d.status) pre.textContent = d.status + ' ...';
       if (d.text) draw(d.text);
-      if (d.ready) { inp.disabled = false; inp.placeholder = 'type here, then Enter'; if (Reveal.getCurrentSlide().id === 'eliza-live') inp.focus({ preventScroll: true }); }
+      if (d.restart) { inp.readOnly = true; inp.placeholder = 'starting ELIZA again'; shown = ''; pre.textContent = ''; }
+      if (d.ready) { inp.readOnly = false; inp.placeholder = 'type here, then Enter'; if (Reveal.getCurrentSlide().id === 'eliza-live') inp.focus({ preventScroll: true }); }
       if (d.error) pre.textContent = 'CTSS stopped: ' + d.error; };
   }
   inp.addEventListener('keydown', function (e) {
     if (/^Page/.test(e.key)) { e.preventDefault(); e.stopPropagation(); inp.blur(); e.key === 'PageDown' ? Reveal.next() : Reveal.prev(); return; }
-    e.stopPropagation(); if (e.key !== 'Enter') return; e.preventDefault();
-    var t = inp.value.replace(/[\u2018\u2019]/g, "'").replace(/[^ -~]/g, '').trim(); if (!t) return;
+    e.stopPropagation(); if (e.key !== 'Enter') return; e.preventDefault(); if (inp.readOnly) return;
+    var t = inp.value.replace(/[\u2018\u2019]/g, "'");
+    // On CTSS ? deletes the line and " a character; an empty line ends ELIZA and prints the script.
+    // A leading + or * edits the script, brackets are SLIP lists, and numbers can crash ELIZA.
+    if (/\d/.test(t)) { inp.value = ''; inp.placeholder = 'numbers can crash ELIZA: use words'; return; }
+    t = t.replace(/[?"()]/g, '').replace(/[^ -~]/g, '').replace(/^[\s+*]+/, '').trim(); if (!/[a-z]/i.test(t)) return;
+    inp.placeholder = '';
     inp.value = ''; w.postMessage(t);
   });
-  function at(s) { if (/^(weizenbaum-eliza|eliza-demo|eliza-live)$/.test(s.id)) start(); if (s.id === 'eliza-live' && !inp.disabled) inp.focus({ preventScroll: true }); }
+  Reveal.configure({ keyboard: { 69: null } }); // E would switch to print view
+  function at(s) { if (/^(weizenbaum-eliza|eliza-demo|eliza-live)$/.test(s.id)) start(); if (s.id === 'eliza-live') inp.focus({ preventScroll: true }); }
   Reveal.on('slidechanged', function (e) { at(e.currentSlide); }); Reveal.on('ready', function (e) { at(e.currentSlide); });
   if (Reveal.isReady()) at(Reveal.getCurrentSlide());
 });

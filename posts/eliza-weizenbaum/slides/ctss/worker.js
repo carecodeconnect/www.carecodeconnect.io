@@ -10,7 +10,7 @@ function wait(p, t) { return new Promise(function (ok, no) { var end = Date.now(
 M = { ttyOut: function (p, n) { var s = ''; for (var i = 0; i < n; i++) s += String.fromCharCode(M.HEAPU8[p + i] & 127); out = (out + s).slice(-4000); if (live) postMessage({ text: s }); },
   ttyIn: function () { if (!q.length) return -1; last = q.shift(); return last; }, ttyMore: function () { return q.length > 0 && last !== 13; }, ttyReady: function () { return q.length > 0; }, print: function () {}, printErr: function () {},
   locateFile: function (f) { return f; } };
-onmessage = function (e) { send(e.data); setTimeout(function () { send(''); }, 500); };
+onmessage = function (e) { if (!live) return; send(e.data); setTimeout(function () { if (live) send(''); }, 500); };
 (async function () {
   try {
     postMessage({ status: 'Starting CTSS' });
@@ -22,7 +22,11 @@ onmessage = function (e) { send(e.data); setTimeout(function () { send(''); }, 5
     M.callMain(['-C8', '-mCTSS', '-c/run.cmd', 'r=/cmd.cbn', 'p=/print', 'a3=/ctss.bcd', 'a9=/trace.bin', 'cd00=/d/DISK1.BIN', 'cn01=/d/DRUM1.BIN', 'cd42=/d/DISK2.BIN', 'ec32=7094', 'gh00=/d/DRUM2.BIN', 'gh01=/d/DRUM3.BIN']);
     await wait('READY', 120); await sleep(1); postMessage({ status: 'Logging in' });
     send('login eliza'); await wait('assword', 60); await sleep(1); send('eliza'); await wait('CTSS BEING USED', 60); await sleep(2);
-    live = true; send('r eliza'); await wait('WISH TO PLAY', 90); await sleep(1); send('100'); await wait('INPUT', 90);
-    postMessage({ ready: true });
+    for (;;) { // when ELIZA ends, CTSS prints its ready line (R n.nnn+n.nnn): start ELIZA again
+      live = true; out = ''; send('r eliza'); await wait('WISH TO PLAY', 90); await sleep(1); send('100'); await wait('INPUT', 90);
+      out = ''; postMessage({ ready: true });
+      while (!/\nR\s+\d*\.\d+\+\d*\.\d+/.test(out.replace(/\r/g, ''))) await sleep(.25);
+      live = false; q.length = 0; postMessage({ restart: true }); await sleep(1);
+    }
   } catch (err) { postMessage({ error: String(err) }); }
 })();
