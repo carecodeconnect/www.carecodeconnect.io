@@ -11,6 +11,8 @@ The deck has a title, two ELIZA demos and resources, but no argument joining the
 - Add the imitation game, the man/woman game, and Turing's life as an imitation game.
 - Add a short Weizenbaum biography, then his own statements of ELIZA's aims, 60 years on (1966-2026).
 - Question "world's first chatbot": ELIZA simulates a specific institutional interaction, the Rogerian interview. Briefly introduce Carl Rogers.
+- Add PASSING beside the imitation game, THE ELIZA EFFECT, and Weizenbaum's 1976 criticisms with the book cover.
+- Say on ELIZA DEMO that it is MAD-SLIP and a research tool.
 - Place the two existing demos in this sequence.
 
 **Key theme:** trust, passing and the credibility of AI.

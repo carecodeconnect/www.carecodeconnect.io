@@ -106,7 +106,26 @@ Jeff Shrager wrote this BASIC ELIZA in 1973. *Creative Computing* published it i
 15. Bullies.
 :::
 
+## PASSING {#passing .quotes}
+
+> "the management of undisclosed discrediting information about self ... in brief, 'passing.'"
+>
+> Goffman, *Stigma* [-@new_goffman, p. 42]
+
+> "It would be less accurate to say of her that she has passed than that she was continually engaged in the work of passing."
+>
+> Garfinkel, *Studies in Ethnomethodology* [-@new_garfinkel, pp. 136--137]
+
+::: {.notes}
+:::
+
 ## ELIZA DEMO {#eliza-demo}
+
+MAD-SLIP on CTSS, 1966
+
+A research tool for studying how people interact with machines
+
+> "The whole issue of the credibility (to humans) of machine output demands investigation." [@weizenbaum1966eliza, p. 42]
 
 ::: {.notes}
 This is the Compatible Time-Sharing System at MIT, the system ELIZA ran on, rebuilt and running on an emulated IBM 7094 [@arxiv_2501_06707v1]. Scroll, and it types.
@@ -282,6 +301,33 @@ Not quite the famous conversation. The published ELIZA said I AM SORRY TO HEAR Y
 The faint reversed text was the back of the paper. There, script 200, adapted from the 1966 article, is holding the same conversation.
 
 DID YOUR PARENTS AM AFRAID OF YOU. The mistake is in the recorded output, and it stays.
+:::
+
+## THE ELIZA EFFECT {#eliza-effect .quotes}
+
+> "our more general tendency to treat responsive computer programs as more intelligent than they really are. Very small amounts of interactivity cause us to project our own complexity onto the undeserving object."
+>
+> Turkle, *Life on the Screen* [-@turkle1995life, p. 101]
+
+::: {.notes}
+:::
+
+## {#computer-power .quotes}
+
+::: {.columns}
+::: {.column width="36%"}
+![](images/computer-power-cover.png){alt="Cover of Joseph Weizenbaum, Computer Power and Human Reason: From Judgment to Calculation" height="560"}
+:::
+::: {.column width="64%"}
+> "they can explain the computer's intellectual feats only by bringing to bear the single analogy available to them, that is, their model of their own capacity to think." [@weizenbaum1976computer, p. 10; see @ciston2026inventing, p. 55]
+
+> "extremely short exposures to a relatively simple computer program could induce powerful delusional thinking in quite normal people." [@weizenbaum1976computer, p. 7; see @ciston2026inventing, p. 51]
+
+> "deceptive software design turns a potentially mutually transformative communicative encounter between humans and computers into an alienating one." *Inventing ELIZA* [@ciston2026inventing, p. 54]
+:::
+:::
+
+::: {.notes}
 :::
 
 ## RESOURCES {#resources}

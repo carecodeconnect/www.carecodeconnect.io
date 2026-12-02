@@ -8,7 +8,7 @@ Source PDFs are held locally, outside the repo. Literature review page numbers a
 
 **Goals:** a running order with sourced quotations and images.
 
-**Non-Goals:** writing the script (the author does that), new demos, sections on Weizenbaum's later critique.
+**Non-Goals:** writing the script (the author does that), new demos.
 
 ## Decisions
 
@@ -16,18 +16,21 @@ Source PDFs are held locally, outside the repo. Literature review page numbers a
 
 | # | Section | Min | On screen |
 |---|---|---|---|
-| 1 | Title and BASIC opening (existing) | 3 | Live BASIC |
-| 2 | Overview | 2 | Aim of the talk |
-| 3 | Dartmouth, 1955 | 3 | Typescript page |
-| 4 | Automata Studies, 1956 | 2 | Title page |
+| 1 | Title and BASIC opening (existing) | 2 | Live BASIC |
+| 2 | Overview | 1 | Aim of the talk |
+| 3 | Dartmouth, 1955 | 2 | Typescript page |
+| 4 | Automata Studies, 1956 | 1 | Title page |
 | 5 | Imitation game, 1950 | 3 | Turing quotations |
-| 6 | Turing's life | 2 | Portrait, Hodges quotation |
-| 7 | Weizenbaum | 2 | Portrait |
-| 8 | ELIZA's aims, 1966 | 4 | Quotations |
-| 9 | "World's first chatbot"? | 2 | The phrase, then the qualification |
-| 10 | Carl Rogers | 1 | Portrait |
-| 11 | Demo (existing) | 4 | MAD-SLIP ELIZA |
-| 12 | Next Steps | 2 | To be written |
+| 6 | PASSING | 2 | Goffman, Garfinkel |
+| 7 | Turing's life | 2 | Portrait, Hodges |
+| 8 | Weizenbaum | 2 | Portrait |
+| 9 | ELIZA's aims, 1966 | 3 | Quotations |
+| 10 | "World's first chatbot"? | 2 | Phrase, then qualification |
+| 11 | Carl Rogers | 1 | Portrait |
+| 12 | ELIZA DEMO | 3 | MAD-SLIP, research purpose, then terminal |
+| 13 | THE ELIZA EFFECT | 2 | Turkle |
+| 14 | Computer Power and Human Reason, 1976 | 3 | Cover, criticisms |
+| 15 | Next Steps | 1 | To be written |
 
 The order is thematic: Turing (1950) comes after Dartmouth (1955). The notes should say so.
 
@@ -53,6 +56,13 @@ Checked against the PDF in this planning pass:
 - Weizenbaum 1966, p. 42: "the psychiatric interview is one of the few examples of categorized dyadic natural language communication in which one of the participating pair is free to assume the pose of knowing almost nothing of the real world." Main evidence for section 9. OCR errors corrected; compare with the scan.
 - Weizenbaum 1976 (epub, printed page to find): ELIZA was to "play (I should really say parody) the role of a Rogerian psychotherapist engaged in an initial interview with a patient."
 - Shrager 2024, abstract: Weizenbaum "did not intend to invent the chatbot, but rather to build a platform for research into human-machine conversation."
+
+- Weizenbaum 1966, pp. 42-43 (scan): "ELIZA shows, if nothing else, how easy it is to create and maintain the illusion of understanding, hence perhaps of judgment deserving of credibility. A certain danger lurks there." Also p. 42: "The human speaker will, as has been said, contribute much to clothe ELIZA'S responses in vestments of plausibility."
+- Weizenbaum 1966, p. 42, on experiments: "Some subjects have been very hard to convince that ELIZA (with its present script) is not human. This is a striking form of Turing's test."
+- Goffman 1963, p. 42 (PDF 51); Garfinkel 1967, pp. 136-137 (PDF 76, scan read by eye).
+- Turkle 1995, printed p. 101 (PDF 103; the literature review gives the PDF page).
+- *Inventing ELIZA*, printed p. 23 (PDF 25): Project MAC reports "emphasize ELIZA's original conception as an educational and research tool rather than merely a conversational chatbot."
+- *Inventing ELIZA*, printed pp. 54-55 (PDF 56-57): criticisms on the book slide. "single analogy" is also in the 1976 epub; its p. 10 is from their note 61. "delusional thinking" (p. 51, PDF 53) is also in the epub. Not used on the book slide: "What we have to fear" (p. 55), absent from the epub, and "no human is any longer responsible" (p. 54), from a paper, "On the Impact of the Computer on Society" (their note 58).
 
 Taken from the literature reviews, unchecked:
 

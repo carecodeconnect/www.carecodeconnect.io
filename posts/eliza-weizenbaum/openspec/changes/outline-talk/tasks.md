@@ -24,6 +24,7 @@
 - [ ] 4.2 Dartmouth and Automata Studies
 - [ ] 4.3 Imitation game and Turing's life
 - [ ] 4.4 Weizenbaum, ELIZA's aims, chatbot question, Rogers
+- [x] 4.4a PASSING, THE ELIZA EFFECT, book slide, ELIZA DEMO text (script notes empty)
 - [ ] 4.5 Place the demos and add Next Steps
 - [ ] 4.6 Empty notes block on each new slide for the author's script
 

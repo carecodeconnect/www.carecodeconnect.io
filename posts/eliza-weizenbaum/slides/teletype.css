@@ -39,3 +39,7 @@ body,.reveal,.reveal-viewport{background:#000!important;color:#fff}
 .tty ::selection{background:#fff;color:#000}
 /* never let reveal.js hover effects touch the screens */
 .reveal .tty .window span{transform:none!important;background:none}
+
+.reveal blockquote{width:auto;margin:.6em 0;padding:0 0 0 .8em;background:none;box-shadow:none;border-left:2px solid #777;font-style:normal;text-align:left;font-size:28px;line-height:1.35}
+.reveal #computer-power blockquote{font-size:22px}
+.reveal #eliza-demo>p{font-size:30px}
