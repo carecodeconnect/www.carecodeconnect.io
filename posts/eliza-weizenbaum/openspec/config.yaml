@@ -1,0 +1,17 @@
+schema: spec-driven
+
+# Constraints for planning the talk. Keep facts an agent can read from the files out of here.
+context: |
+  This project is a talk, not software: "ELIZA's Warning: Joseph Weizenbaum's lessons for
+  the age of generative AI". A "change" is a section, slide or demo of the talk.
+  It is given live, fullscreen, with notes on a second screen. It is not a blog post; the
+  blog page (index.qmd) only links to it.
+  Slides move up and down, never left to right: a typewriter and terminal feel.
+  White text on black. Slides stay sparse; the script goes in ::: {.notes} blocks and is
+  read in Quarto's own reveal.js speaker view. Do not build a custom notes view.
+  Hauntological: past meets present.
+  Demos match their originals: Shrager's BASIC ELIZA (live) and the reanimated MAD-SLIP
+  ELIZA on CTSS. No Lisp or Emacs versions. Never invent program output.
+  The author writes the script, and does all merges and pushes. The agent commits as it goes
+  on the talk branch. Nothing is pushed until there is a first draft.
+  Sources are cited from ../eliza-literature-review/refs.bib. Unchecked claims are marked.

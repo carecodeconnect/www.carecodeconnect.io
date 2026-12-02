@@ -1,0 +1,56 @@
+# Spec Delta
+
+## Purpose
+
+Defines what the audience of the 30-minute talk sees, in what order, and how its claims and images are sourced.
+
+## ADDED Requirements
+
+### Requirement: Order
+The talk SHALL run: title, Overview, Dartmouth, Automata Studies, imitation game, Turing's life, Weizenbaum, ELIZA's aims, the chatbot question, Carl Rogers, demo, Next Steps. The BASIC opening SHALL follow the title.
+
+#### Scenario: Stepping through
+- **WHEN** the speaker steps from the title to the end
+- **THEN** the sections appear in this order, with only Resources after Next Steps
+
+### Requirement: Length
+The talk SHALL fit 30 minutes including demos.
+
+#### Scenario: Timed rehearsal
+- **WHEN** the speaker rehearses from title to Next Steps
+- **THEN** the run takes no more than 30 minutes
+
+### Requirement: Conversational interface
+The talk SHALL argue that ELIZA aimed to change the interface with the machine to conversational interaction.
+
+#### Scenario: Framing and return
+- **WHEN** Overview and the ELIZA aims section are shown
+- **THEN** both state this aim, the latter in Weizenbaum's words
+
+### Requirement: Original pages
+Dartmouth SHALL be shown as an image of the original typescript page and Automata Studies as an image of its title page.
+
+#### Scenario: Reading Dartmouth from the room
+- **WHEN** the Dartmouth slide is shown fullscreen
+- **THEN** the conjecture and the sentence on making machines use language are legible in the scan
+
+### Requirement: Chatbot qualification
+The talk SHALL present "world's first chatbot" as a common description, then qualify it.
+
+#### Scenario: Qualification
+- **WHEN** the description is shown
+- **THEN** the talk says ELIZA running DOCTOR simulates a specific institutional interaction with a Rogerian therapist
+
+### Requirement: Verified sources
+Every quotation SHALL be checked against its source and cited with a printed page where one exists; unchecked claims SHALL be marked.
+
+#### Scenario: Unchecked quotation
+- **WHEN** a quotation has not been checked
+- **THEN** it is marked unchecked and is not presented as verified
+
+### Requirement: Open portraits
+Portraits SHALL be public domain or openly licensed and credited.
+
+#### Scenario: Portrait credit
+- **WHEN** a portrait is used
+- **THEN** its author, licence and source appear on the slide or in Resources
