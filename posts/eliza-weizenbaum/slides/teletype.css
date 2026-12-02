@@ -59,8 +59,6 @@ body,.reveal,.reveal-viewport{background:#000!important;color:#fff}
 .reveal .tight>p{font-size:25px;text-align:left;line-height:1.35}
 .reveal #weizenbaum .column p{font-size:20px;margin:.22em 0}
 .reveal #platform p{font-size:23px;margin:.45em 0}
-.reveal #impact .column p{font-size:18px}
-.reveal #impact .column{padding-right:20px;box-sizing:border-box}
 .reveal #weizenbaum .bio-source{margin:28px 0 0}
 .reveal #weizenbaum .bio-source p{margin-left:0}
 .reveal #platform ul{display:block;width:100%;margin:0;padding-left:1.2em;box-sizing:border-box;text-align:left}
@@ -69,5 +67,24 @@ body,.reveal,.reveal-viewport{background:#000!important;color:#fff}
 .reveal #eliza-aims .column:first-child{padding-right:20px;box-sizing:border-box}
 .reveal #eliza-aims .column:first-child p{font-size:18px}
 .reveal #eliza-aims .column img{width:100%;height:auto;margin:0}
-.reveal #impact .column img{margin:0 6px 0 0;vertical-align:bottom;max-width:none}
-.reveal #impact .column img{margin-bottom:6px}
+.reveal .after .column{padding-right:24px;box-sizing:border-box}
+.reveal .after .column img{width:100%;height:auto;margin:0}
+.reveal .after .column p{font-size:22px}
+.reveal #eliza-effect-now img{width:100%;height:auto;margin:0;display:block;background:#fff}
+.reveal .steps-list ul{display:block;width:100%;margin:0;padding-left:1.2em;box-sizing:border-box;text-align:left}
+.reveal .steps-list li{font-size:24px;line-height:1.35}
+.reveal .steps-list li p{font-size:24px;line-height:1.3;margin:.35em 0}
+.reveal .parry-talk{border:2px solid #777;border-radius:12px;padding:14px 18px;font-size:23px;line-height:1.35;text-align:left}
+.reveal .parry-talk .line-block{white-space:normal}
+.reveal #mavis-beacon .column:first-child p{display:block;margin:0 0 8px}
+.reveal .after .column img.mavis-cover{width:auto;height:290px}
+.reveal .after .column img.mavis-screen{width:auto;height:180px}
+.reveal .after .column img.woebot-gif{width:375px;height:330px;object-fit:contain;display:block}
+.reveal .after .column .woebot-hi{width:375px;box-sizing:border-box;margin:0;padding:8px 16px 2px;background:#fff;color:#000;font:700 32px/1.2 'Courier Prime',monospace;text-align:left;min-height:48px}
+.woebot-hi span::after{content:"|";font-weight:400;animation:woebot-cursor 1s steps(1) infinite}
+@keyframes woebot-cursor{50%{opacity:0}}
+.reveal #woebot .column:first-child p:has(img){margin:0}
+.reveal .after .column img.woebot-gif{background:#fff}
+.reveal .after .column .woebot-strap{position:relative;top:-1px;width:375px;box-sizing:border-box;margin:0;padding:0 16px 14px;background:#fff;color:#000;font-size:19px;line-height:1.3;text-align:left}
+.reveal #garfinkel-eliza>p{font-size:24px;text-align:left}
+.reveal #passing>p{font-size:26px;text-align:left;line-height:1.35}
