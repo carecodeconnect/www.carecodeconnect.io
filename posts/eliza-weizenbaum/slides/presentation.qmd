@@ -483,17 +483,6 @@ window.addEventListener('load', function () {
 ::: {.notes}
 :::
 
-## MY FAIR LADY {#my-fair-lady}
-
-<!-- Before (flower girl) still to come from the author; put it to the left of this image. -->
-
-![](images/hepburn-after.jpg){alt="Audrey Hepburn as Eliza Doolittle the lady, in My Fair Lady, 1964" height="500"}
-
-Audrey Hepburn, 1964. *Movie Pictorial*, January 1965
-
-::: {.notes}
-:::
-
 ## {#my-fair-lady-trailer}
 
 ```{=html}

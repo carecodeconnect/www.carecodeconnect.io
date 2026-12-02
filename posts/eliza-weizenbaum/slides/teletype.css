@@ -43,8 +43,8 @@ body,.reveal,.reveal-viewport{background:#000!important;color:#fff}
 .reveal blockquote{width:auto;margin:.6em 0;padding:0 0 0 .8em;background:none;box-shadow:none;border-left:2px solid #777;font-style:normal;text-align:left;font-size:28px;line-height:1.35}
 .reveal #computer-power blockquote{font-size:22px}
 .reveal #eliza-demo>p{font-size:30px}
-.reveal :is(#dartmouth,#weizenbaum-eliza,#my-fair-lady) p{font-size:18px;text-align:center;margin:.3em 0}
-.reveal :is(#dartmouth,#weizenbaum-eliza,#my-fair-lady) img{margin:0 auto;display:block}
+.reveal :is(#dartmouth,#weizenbaum-eliza) p{font-size:18px;text-align:center;margin:.3em 0}
+.reveal :is(#dartmouth,#weizenbaum-eliza) img{margin:0 auto;display:block}
 .ctss{width:1000px;margin:0 auto;text-align:left}
 .reveal .ctss pre{all:unset;display:block;height:520px;overflow:auto;white-space:pre-wrap;font:19.5px/1.5 'Courier Prime',monospace;background:var(--paper);color:var(--ink);padding:14px 20px;box-sizing:border-box}
 .ctss input{width:100%;box-sizing:border-box;font:22px 'Courier Prime',monospace;background:#000;color:#fff;border:1px solid #777;padding:8px 20px}

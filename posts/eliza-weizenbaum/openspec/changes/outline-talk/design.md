@@ -27,7 +27,7 @@ Source PDFs are held locally, outside the repo. Literature review page numbers a
 | 9 | "World's first chatbot"? | 2 | Phrase, then qualification |
 | 10 | Carl Rogers | 1 | Portrait |
 | 11 | ELIZA DEMO | 3 | 1965 photo, MAD-SLIP and research quotation, terminal |
-| 12 | The name: Weizenbaum, Pygmalion, My Fair Lady | 2 | Quotations, before/after images |
+| 12 | The name: Weizenbaum, Pygmalion, My Fair Lady | 2 | Quotations, trailer |
 | 13 | THE ELIZA EFFECT | 2 | Turkle, secretary, Wizard of Oz, con man |
 | 14 | Computer Power and Human Reason, 1976 | 3 | Cover, criticisms, judgment and calculation, artificial intelligentsia |
 | 15 | Next Steps | 1 | Can and ought (1976, p. 227) |

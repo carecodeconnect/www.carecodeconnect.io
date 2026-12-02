@@ -27,7 +27,7 @@
 - [x] 4.4 Weizenbaum, ELIZA's aims, chatbot question, Rogers
 - [x] 4.4a PASSING, THE ELIZA EFFECT, book slide, ELIZA DEMO text (script notes empty)
 - [x] 4.4b ELIZA name and Pygmalion slides
-- [ ] 4.4c My Fair Lady: after image placed; before image needed; rights disputed on Commons
+- [x] 4.4c My Fair Lady before/after: shown by the trailer; still removed
 - [x] 4.4d Secretary and Wizard of Oz slides
 - [x] 4.4e Con man, judgment/calculation, artificial intelligentsia slides
 - [x] 4.4f Live MAD-SLIP ELIZA slide (CTSS on s709 in WebAssembly); recorded demo kept as fallback
