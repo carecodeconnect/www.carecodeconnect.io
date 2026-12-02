@@ -28,7 +28,7 @@ Source PDFs are held locally, outside the repo. Literature review page numbers a
 | 10 | Carl Rogers | 1 | Portrait |
 | 11 | ELIZA DEMO | 3 | 1965 photo, MAD-SLIP and research quotation, terminal |
 | 12 | The name: Weizenbaum, Pygmalion, My Fair Lady | 2 | Quotations, before/after images |
-| 13 | THE ELIZA EFFECT | 2 | Turkle |
+| 13 | THE ELIZA EFFECT | 2 | Turkle, Weizenbaum's secretary, Wizard of Oz |
 | 14 | Computer Power and Human Reason, 1976 | 3 | Cover, criticisms |
 | 15 | Next Steps | 1 | To be written |
 
@@ -57,6 +57,8 @@ Checked against the PDF in this planning pass:
 - Weizenbaum 1966, pp. 42-43 (scan): "ELIZA shows, if nothing else, how easy it is to create and maintain the illusion of understanding, hence perhaps of judgment deserving of credibility. A certain danger lurks there." Also p. 42: "The human speaker will, as has been said, contribute much to clothe ELIZA'S responses in vestments of plausibility."
 - Weizenbaum 1966, p. 42, on experiments: "Some subjects have been very hard to convince that ELIZA (with its present script) is not human. This is a striking form of Turing's test."
 - Weizenbaum 1966, p. 36 (scan), on the name; *Pygmalion* Act I (PDF 94), "pass that girl off".
+- Weizenbaum 1976, secretary: checked in the epub; p. 6 is from *Inventing ELIZA*'s endnote 30 (its pp. 127-128 question the anecdote; Roach calls her the "missing secretary").
+- Kelley 1983, p. 193: checked only as quoted in Pelikan, Bu and Ju 2025; the 1983 paper is not held. Pelikan et al. say the technique appears earlier, in 1970s work.
 - Goffman 1963, p. 42 (PDF 51); Garfinkel 1967, pp. 136-137 (PDF 76, scan read by eye).
 - Turkle 1995, printed p. 101 (PDF 103; the literature review gives the PDF page).
 - *Inventing ELIZA*, printed p. 23 (PDF 25): Project MAC reports "emphasize ELIZA's original conception as an educational and research tool rather than merely a conversational chatbot."

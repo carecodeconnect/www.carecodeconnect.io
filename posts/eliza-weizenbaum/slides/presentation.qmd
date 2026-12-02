@@ -368,6 +368,24 @@ DID YOUR PARENTS AM AFRAID OF YOU. The mistake is in the recorded output, and it
 ::: {.notes}
 :::
 
+## {#secretary .quotes}
+
+> "Once my secretary, who had watched me work on the program for many months and therefore surely knew it to be merely a computer program, started conversing with it. After only a few interchanges with it, she asked me to leave the room."
+>
+> Weizenbaum, *Computer Power and Human Reason* [-@weizenbaum1976computer, p. 6]
+
+::: {.notes}
+:::
+
+## {#wizard-of-oz .quotes}
+
+> "experimental participants are given the impression that they are interacting with a program that understands English as well as another human would... The experimenter, acting as 'Wizard', surreptitiously intercepts communications between participant and program, supplying answers and new inputs as needed"
+>
+> Kelley [-@kelley1983empirical, p. 193], quoted in Pelikan et al. [-@pelikan2025people]
+
+::: {.notes}
+:::
+
 ## {#computer-power .quotes}
 
 ::: {.columns}
