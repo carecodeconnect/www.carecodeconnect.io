@@ -1,0 +1,488 @@
+diff --color -ruN s709x/s709-2.4.4/commdev.c wsrc/commdev.c
+--- s709x/s709-2.4.4/commdev.c	2025-05-20 20:25:54.000000000 +0200
++++ wsrc/commdev.c	2026-12-02 11:27:28.976676155 +0100
+@@ -41,8 +41,11 @@
+ #include <netinet/in.h>
+ #include <netinet/tcp.h>
+ #include <arpa/inet.h>
+-#include <arpa/telnet.h>
+-#include <pthread.h>
++#define IAC 255
++#define WILL 251
++#define TELOPT_SGA 3
++#define TELOPT_ECHO 1
++#include <emscripten.h>
+ #endif
+ 
+ #define EXTERN extern
+@@ -91,7 +94,7 @@
+       }
+       else
+       {
+-	 wcnt = send (fd, buf, count, 0);
++	 EM_ASM({ Module.ttyOut($0, $1); }, buf, count); wcnt = count;
+       }
+       if (wcnt < 0)
+       {
+@@ -122,7 +125,7 @@
+    }
+    else
+    {
+-      cnt = recv (fd, buf, count, 0);
++      { int c = EM_ASM_INT({ return Module.ttyIn(); }); if (c < 0) cnt = 0; else { buf[0] = c; cnt = 1; } }
+ #ifdef DEBUGCOMMTASK
+       if (cnt < 0) PERROR ("Nread");
+ #endif
+@@ -238,97 +241,18 @@
+ * commwork - COMM worker task
+ ***********************************************************************/
+ 
+-static void
+-commwork (void *vline)
++static COMM_t *wline; static int wdev = -1, wsent = 0;
++void
++wasm_commpoll (void)
+ {
+-   COMM_t *line;
+-   int fd;
+-   int ch;
+-   int maxfd;
+-   int low_latency = 1;
+-   int sent_dialup;
+-   struct timeval tv;
+-   fd_set readfds;
+-   char banner[256];
+-   uint8 msg[82];
++   COMM_t *line = wline;
++   int fd, ch, maxfd;
+    uint8 buf[3];
+-   uint8 will[] = { IAC, WILL, '%', 'c', 0 };
+-
+-   line = (COMM_t *)vline;
+-   fd = line->fd;
+-   ch = line->ch;
+-   channel[ch].cmodstart++;
+-
+-#ifdef DEBUGCOMMTASK
+-   fprintf (stderr, "commwork: starting: ch = %c, fd = %d, who = %s\n",
+-	    ch+'A', fd, line->who);
+-#endif
+-
+-   /*
+-   ** Turn off piggybacking for low latency
+-   */
+-
+-   if (setsockopt (fd, IPPROTO_TCP, TCP_NODELAY,
+-                   (char *) &low_latency, sizeof(low_latency)) < 0)
+-   {
+-#ifdef DEBUGCOMMTASK
+-      fprintf (stderr, "commwork: setsockopt(), fd = %d, who = %s\n",
+-               fd, line->who);
+-#endif
+-      goto WORK_EXIT;
+-   }
+-
+-   /*
+-   ** Tell the telnet client we're doing the work
+-   */
+-
+-   sprintf ((char *)msg, (char *)will, TELOPT_SGA);
+-   Nwrite (fd, msg, 3);
+-   sprintf ((char *)msg, (char *)will, TELOPT_ECHO);
+-   Nwrite (fd, msg, 3);
+-
+-   /*
+-   ** Display the introduction banner
+-   */
+-
+-   sprintf (banner, "s709 %s COMM tty%d (%s) from %s\r\n",
+-   	    VERSION, line->tty, comm_data[line->model-1].model, line->who);
+-   Nwrite (fd, (uint8 *)banner, strlen(banner));
+-
+-   sent_dialup = senddialup (line, ch);
+-
+-   while (TRUE)
+-   {
+-
+-      /*
+-      ** If told to hangup, disconnect
+-      */
+-
+-      if (line->hangup)
+-         break;
+-
+-      /*
+-      ** Await user input or timeout
+-      */
+-
+-      FD_ZERO (&readfds);
+-      FD_SET (fd, &readfds);
+-
+-      tv.tv_sec = 0;
+-      tv.tv_usec = 10000;
+-      if ((maxfd = select (fd+1, &readfds, NULL, NULL, &tv)) < 0)
+-      {
+-	 if (ERRNO != EINTR && ERRNO != EAGAIN)
+-	 {
+-	    PERROR ("commwork: select failed");
+-	    break;
+-	 }
+-      }
+-
+-      /*
+-      ** If input data, process it
+-      */
+-
++   if (!line || line->hangup) return;
++   fd = line->fd; ch = line->ch;
++   if (!wsent) wsent = senddialup (line, ch);
++   maxfd = wsent && EM_ASM_INT({ return Module.ttyReady() ? 1 : 0; });
++#define sent_dialup wsent
+       if (maxfd > 0)
+       {
+ #ifdef DEBUGCOMMTASK
+@@ -432,7 +356,7 @@
+ 	       }
+ 	    }
+ 	 }
+-	 else break;
++	 
+       }
+ 
+       /*
+@@ -459,166 +383,29 @@
+ 	    line->complete = TRUE;
+ 	 }
+       }
+-   }
+-
+-WORK_EXIT:
+-#ifdef DEBUGCOMMTASK
+-   fprintf (stderr, "commwork: terminate: fd = %d, who = %s\n",
+-	    fd, line->who);
+-#endif
+-
+-   if (!line->hangup)
+-      sendhangup (line, ch);
+-
+-   CLOSE (fd);
+-   channel[ch].cmodstart--;
+-   line->fd = 0;
+-   line->hangup = FALSE;
+-   line->noecho = FALSE;
+-   line->inescape = FALSE;
+-   line->idlecnt = -1;
+-   strcpy (line->who, "LISTEN");
+-#if defined(UNIX)
+-    pthread_exit (0);
+-#endif /* UNIX */
++   
++#undef sent_dialup
+ }
+ 
+-/***********************************************************************
+-* commstart - Start connection task
+-***********************************************************************/
+-
+ void
+-commstart (void *vdev)
++commattach (int dev)
+ {
+-   COMM_t *line;
+-   int dev;
+-   int ch;
+-   int sfd;
+-   int fd;
+-   int i;
+-   int fromlen;
+-   struct sockaddr_in peer;
+-   struct sockaddr_in frominet;
+-   uint8 msg[82];
+-#if defined(UNIX)
+-   pthread_t thread_handle;
+-#endif
+-
+-   dev = (int)((long)vdev & 0xFFFFFFFF);
+-   ch = (dev - COMMOFFSET) / 10;
+-   sfd = sysio[dev].iocyls;
+-
+-#ifdef DEBUGCOMMTASK
+-   fprintf (stderr, "commstart: starting: dev = %d, ch = %c\n", dev, 'A' + ch);
+-#endif
+-
++   COMM_t *line; int i, ch = (dev - COMMOFFSET) / 10;
+    for (i = 0; i < sysio[dev].iomodend; i++)
+    {
+       line = &channel[ch].devices.comlines[i];
+-      if (i < FIRSTTTY)
+-      {
+-	 line->model = COM_2741;
+-	 strcpy (line->who, "OFFLINE");
+-      }
+-      else
+-      {
+-	 line->model = sysio[dev].iomodel;
+-	 strcpy (line->who, "LISTEN");
+-      }
++      line->model = (i < FIRSTTTY) ? COM_2741 : sysio[dev].iomodel;
++      strcpy (line->who, (i < FIRSTTTY) ? "OFFLINE" : "LISTEN");
+    }
+    channel[ch].cmodstart = sysio[dev].iomodend << 16;
+-
+    line = &channel[ch].devices.comlines[35];
+-   line->fd = 1;
+-   line->ch = ch;
+-   line->tty = 35 - sysio[dev].iomodstart;
+-
+-SERVER_LOOP:
+-
+-   /*
+-   ** Accept user connection
+-   */
+-
+-   fromlen = sizeof(struct sockaddr_in);
+-   if ((fd = accept (sfd, (struct sockaddr *)&frominet, (void *)&fromlen)) < 0)
+-   {
+-      if (ERRNO == EAGAIN || ERRNO == EINTR)
+-      {
+-	 goto SERVER_LOOP;
+-      }
+-      PERROR ("commstart: accept");
+-      return;
+-   }
+-#ifdef DEBUGCOMMTASK
+-   fprintf (stderr, "commstart: accepting: fd = %d\n", fd);
+-#endif
+-
+-   i = sizeof(peer);
+-
+-   if (getpeername (fd, (struct sockaddr *)&peer, (void *)&i) < 0)
+-   {
+-      PERROR ("commstart: getpeername");
+-      CLOSE (fd);
+-      goto SERVER_LOOP;
+-   }
+-
+-#ifdef DEBUGCOMMTASK
+-   fprintf (stderr, "commstart: from %s\n", inet_ntoa (peer.sin_addr));
+-#endif
+-   
+-   /*
+-   ** Locate a line to use.
+-   */
+-   line = NULL;
+-   for (i = sysio[dev].iomodstart; i < sysio[dev].iomodend; i++)
+-   {
+-      if (channel[ch].devices.comlines[i].fd == 0)
+-      {
+-	 line = &channel[ch].devices.comlines[i];
+-         line->fd = fd;
+-	 line->ch = ch;
+-	 line->hangup = FALSE;
+-	 line->noecho = FALSE;
+-	 line->inescape = FALSE;
+-	 line->complete = FALSE;
+-	 line->idlecnt = -1;
+-	 line->tty = i - sysio[dev].iomodstart;
+-	 break;
+-      }
+-   }
+-   if (line == NULL)
+-   {
+-      sprintf ((char *)msg, "All lines are in use, terminating.\n");
+-      Nwrite (fd, msg, strlen((char *)msg));
+-#ifdef DEBUGCOMMTASK
+-      fprintf (stderr, "commstart: All lines are in use.\n");
+-#endif
+-      CLOSE (fd);
+-      goto SERVER_LOOP;
+-   }
+-
+-   strcpy (line->who, inet_ntoa (peer.sin_addr));
+-
+-   /*
+-   ** Process connection by giving to the worker.
+-   */
+-
+-#if defined(UNIX)
+-   if (pthread_create (&thread_handle, NULL, (void *(*)(void *)) commwork,
+-		       (void *)line) < 0)
+-#endif
+-#if defined(WIN32)
+-   if (_beginthread (commwork, 0, (void *)line) < 0)
+-#endif
+-   {
+-      sprintf (errview[0], "commstart: thread create failed: %s",
+-	       strerror (ERRNO));
+-#ifdef DEBUGCOMMTASK
+-      fprintf (stderr, "%s\n", errview[0]);
+-#endif
+-   }
+-
+-   goto SERVER_LOOP;
++   line->fd = 1; line->ch = ch; line->tty = 35 - sysio[dev].iomodstart;
++   line = &channel[ch].devices.comlines[sysio[dev].iomodstart];
++   line->fd = 99; line->ch = ch; line->hangup = FALSE; line->noecho = FALSE;
++   line->inescape = FALSE; line->complete = FALSE; line->idlecnt = -1; line->tty = 0;
++   strcpy (line->who, "WASM");
++   channel[ch].cmodstart++;
++   wline = line;
+ }
+ 
+ /***********************************************************************
+@@ -1039,7 +826,6 @@
+    WSADATA nt_data;
+ #endif /* WIN32 */
+ #if defined(UNIX)
+-   pthread_t thread_handle;
+ #endif
+ 
+ 
+@@ -1094,61 +880,11 @@
+    sinme.sin_port = htons (port);
+    sinme.sin_family = AF_INET;
+ 
+-   if ((sfd = socket (AF_INET, SOCK_STREAM, 0)) < 0)
+-   {
+-      sprintf (errview[0], "commopen: socket failed: %s\n",
+-	       strerror (ERRNO));
+-      sprintf (errview[1], "socket: %s\n", bp);
+-#ifdef DEBUGCOMMTASK
+-      fprintf (stderr, "%s", errview[0]);
+-      fprintf (stderr, "%s", errview[1]);
+-#endif
+-      return (-1);
+-   }
+-
+-   if (bind (sfd, (struct sockaddr *)&sinme, sizeof(sinme)) < 0)
+-   {
+-      sprintf (errview[0], "commopen: bind failed: %s\n",
+-	       strerror (ERRNO));
+-      sprintf (errview[1], "socket: %s\n", bp);
+-#ifdef DEBUGCOMMTASK
+-      fprintf (stderr, "%s", errview[0]);
+-      fprintf (stderr, "%s", errview[1]);
+-#endif
+-      return (-1);
+-   }
+-
+-   if (listen (sfd, DEPTH) < 0)
+-   {
+-      sprintf (errview[0], "commopen: listen failed: %s\n",
+-	       strerror (ERRNO));
+-      sprintf (errview[1], "socket: %s\n", bp);
+-#ifdef DEBUGCOMMTASK
+-      fprintf (stderr, "%s", errview[0]);
+-      fprintf (stderr, "%s", errview[1]);
+-#endif
+-      return (-1);
+-   }
+-
++   sfd = 98;
+    sysio[dev].iofd = IO_COMMFD;
+    sysio[dev].iocyls = sfd;
+    sprintf (sysio[dev].iostr, "PORT: %d", port);
+ 
+-#if defined(UNIX)
+-   if (pthread_create (&thread_handle, NULL, (void *(*)(void *)) commstart,
+-		       (void *)((long)dev)) < 0)
+-#endif
+-#if defined(WIN32)
+-   if (_beginthread (commstart, 0, (void *)dev) < 0)
+-#endif
+-   {
+-      sprintf (errview[0], "commopen: thread create failed: %s\n",
+-	       strerror (ERRNO));
+-#ifdef DEBUGCOMMTASK
+-      fprintf (stderr, "%s", errview[0]);
+-#endif
+-      return (-1);
+-   }
+-
++   commattach (dev);
+    return (0);
+ }
+diff --color -ruN s709x/s709-2.4.4/s709.c wsrc/s709.c
+--- s709x/s709-2.4.4/s709.c	2015-03-19 20:52:05.000000000 +0100
++++ wsrc/s709.c	2026-12-02 11:30:51.859236545 +0100
+@@ -45,7 +45,7 @@
+ #include <unistd.h>
+ #include <errno.h>
+ #endif
+-#include <pthread.h>
++#include <emscripten.h>
+ #endif
+ #if defined(USS)
+ #include <sys/time.h>
+@@ -662,48 +662,23 @@
+ * startclk - Start clock.
+ ***********************************************************************/
+ 
++extern void wasm_commpoll (void);
++static double wlast, wpoll; static int wcount;
++static void startclk (void) { interval_clk = 0; wlast = wpoll = emscripten_get_now (); }
+ static void
+-startclk (void)
++wasm_tick (void)
+ {
+-#if defined(UNIX)
+-   pthread_t thread_handle;
+-#if 0
+-   struct sched_param thread_param;
+-   int thread_policy;
+-#endif
+-#endif
+-
+-   interval_clk = 0;
+-#if defined(UNIX)
+-   if (pthread_create (&thread_handle,
+-		       NULL,
+-		       (void *(*)(void *)) clock_thread,
+-		       NULL) < 0)
+-#endif
+-#if defined(WIN32)
+-   if (_beginthread (clock_thread,
+-		     NULL,
+-		     NULL) < 0)
+-#endif
+-      perror ("startclk: Can't start clock thread");
+-#if 0
+-#if defined(UNIX)
+-   if (pthread_getschedparam (thread_handle,
+-			      &thread_policy,
+-			      &thread_param) != 0)
+-      perror ("startclk: Can't get sched policy on clock thread");
+-#ifdef DEBUGCLOCK
+-   fprintf (stderr, "startclk: thread_policy = %d\n", thread_policy);
+-   fprintf (stderr, "startclk: sched_priority = %d\n",
+-	    thread_param.__sched_priority);
+-#endif
+-      
+-   thread_param.__sched_priority = 20;
+-   if (pthread_setschedparam (thread_handle, SCHED_FIFO, &thread_param) != 0)
+-      perror ("startclk: Can't alter sched policy on clock thread");
+-#endif
+-#endif
+-
++   double now = emscripten_get_now ();
++   int n = 0;
++   while (now - wlast >= 16.666 && n++ < 4)
++   {
++      t_uint64 clock = (mem[CLOCK] + 1) & MAGMASK;
++      wlast += 16.666;
++      mem[CLOCK] = clock;
++      if (clock == 0) interval_clk = 1;
++   }
++   if (now - wlast > 100) wlast = now;
++   if (now - wpoll >= 10) { int k = 0; do wasm_commpoll (); while (++k < 80 && EM_ASM_INT({ return Module.ttyMore() ? 1 : 0; })); emscripten_sleep (1); wpoll = emscripten_get_now (); }
+ }
+ 
+ /***********************************************************************
+@@ -1078,6 +1053,7 @@
+ 
+    for (;;)
+    {
++      if (++wcount >= 2000) { wcount = 0; wasm_tick (); }
+       if (((cpuflags & CPU_PROGSTOP) && (chan_in_op == 0)) ||
+            (addrstop && (ic|bcoreinst) == stopic))
+       {

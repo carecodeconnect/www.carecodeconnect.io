@@ -1,0 +1,2 @@
+cp -r /emsdk/upstream/emscripten/cache /tmp/emc; export EM_CACHE=/tmp/emc; cd /w/wsrc
+emcc -O2 -w -DUSE64 -DUNIX -DLINUX -DANSICRT -Iinclude arith.c binloader.c chan7607.c chan7909.c console.c io.c lights.c negop.c parity.c posop.c s709.c screen.c sense.c commdev.c -o /w/s709.js -sMODULARIZE=1 -sEXPORT_NAME=S709 -sINITIAL_MEMORY=64MB -sALLOW_MEMORY_GROWTH=1 -sMAXIMUM_MEMORY=2GB -sFORCE_FILESYSTEM=1 -sINVOKE_RUN=0 -sASYNCIFY -sASYNCIFY_STACK_SIZE=65536 -sSTACK_SIZE=2MB -sEXPORTED_RUNTIME_METHODS=callMain,FS,HEAPU8 -sENVIRONMENT=web,worker,node 2>&1 | head -40

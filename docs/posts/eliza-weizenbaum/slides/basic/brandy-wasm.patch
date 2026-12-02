@@ -1,0 +1,33 @@
+diff --color -ru mb/src/brandy.c wb/src/brandy.c
+--- mb/src/brandy.c	2026-12-02 09:07:24.858080347 +0100
++++ wb/src/brandy.c	2026-12-02 09:12:09.998010861 +0100
+@@ -179,11 +179,7 @@
+   }
+   videoupdatethread();
+ #else
+-  if (pthread_create(&interp_thread_id, threadattrp, &run_interpreter, NULL)) {
+-    fprintf(stderr, "Unable to create Interpreter thread\n");
+-    exit(1);
+-  }
+-  timer_thread(0);
++basicvars.maxrecdepth = 512; run_interpreter(0);
+ #endif
+   return EXIT_FAILURE;
+ }
+diff --color -ru mb/src/keyboard.c wb/src/keyboard.c
+--- mb/src/keyboard.c	2026-12-02 09:07:24.864291011 +0100
++++ wb/src/keyboard.c	2026-12-02 09:12:37.830170766 +0100
+@@ -1,3 +1,5 @@
++#include <sys/select.h>
++#include <sys/time.h>
+ /*
+ ** This file is part of the Matrix Brandy Basic VI Interpreter.
+ ** Copyright (C) 2000-2014 David Daniels
+@@ -1977,6 +1979,7 @@
+   int32 pendch=0;
+   byte oldopt;
+ 
++  basicvars.runflags.inredir = TRUE;
+   if (basicvars.runflags.inredir) {     /* There is no keyboard to read - Read from file stdin */
+     char *p;
+     p = fgets(buffer, length, stdin);   /* Get all in one go */
