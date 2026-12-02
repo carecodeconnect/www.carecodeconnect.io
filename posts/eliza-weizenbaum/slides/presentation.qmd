@@ -520,17 +520,13 @@ Retrieval was a goal for an augmented ELIZA. Calling it RAG-like is a comparison
 
 ## JUDGEMENT AND CALCULATION {#decisions .quotes .tight}
 
-> "Computers can make judicial decisions, computers can make psychiatric judgments ... The point is that they ought not be given such tasks."
->
-> Weizenbaum [-@weizenbaum1976computer, p. 227]
+> "Computers can make judicial decisions, computers can make psychiatric judgments ... The point is that they ought not be given such tasks." (p. 227)
 
-> "since we do not now have any ways of making computers wise, we ought not now to give computers tasks that demand wisdom."
->
-> Weizenbaum [-@weizenbaum1976computer, p. 227]
+> "since we do not now have any ways of making computers wise, we ought not now to give computers tasks that demand wisdom." (p. 227)
 
-> "there are some human functions for which computers ought not to be substituted ... Respect, understanding, and love are not technical problems."
->
-> Weizenbaum [-@weizenbaum1976computer, p. 270]
+> "there are some human functions for which computers ought not to be substituted ... Respect, understanding, and love are not technical problems." (p. 270)
+
+[@weizenbaum1976computer]
 
 ::: {.notes}
 **Segue:** Weizenbaum argues that some tasks ought not to be given to computers, even if computers can do them. Some colleagues in AI disagreed.
