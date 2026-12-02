@@ -678,7 +678,7 @@ A chatbot app for mental health, based on cognitive behavioural therapy.
 **Segue:** If anthropomorphism is a design variable, then designers choose how much of it to use. Weizenbaum wrote about what builders should refuse, and what they should ask themselves.
 :::
 
-## HOW TO BUILD {#what-not-to-build .quotes .tight}
+## IMPLICATIONS FOR PRACTICE: HOW TO BUILD {#what-not-to-build .quotes .tight}
 
 > "I would put all projects that propose to substitute a computer system for a human function that involves interpersonal respect, understanding, and love in the same category."
 >
@@ -695,7 +695,7 @@ A chatbot app for mental health, based on cognitive behavioural therapy.
 ::: {.notes}
 :::
 
-## HOW TO BUILD {#how-to-build .quotes .tight}
+## IMPLICATIONS FOR PRACTICE: HOW TO BUILD {#how-to-build .quotes .tight}
 
 > "I urge the introduction of ethical thought into science planning."
 >
@@ -737,7 +737,7 @@ A chatbot app for mental health, based on cognitive behavioural therapy.
 **Segue:** Agre asks builders to be critics of their own work. The authors of *Inventing ELIZA* turn Weizenbaum's questions into lessons for now.
 :::
 
-## NEXT STEPS {#next-steps-eliza .quotes .context .steps-list}
+## PRACTICAL IMPLICATIONS {#next-steps-eliza .quotes .context .steps-list}
 
 - **What not to compute** "what problems should and should not be solved computationally" (p. 287)
 
@@ -767,7 +767,7 @@ A chatbot app for mental health, based on cognitive behavioural therapy.
 **Segue:** The authors ask what should and should not be computed. Weizenbaum put that question in 1976.
 :::
 
-## NEXT STEPS {#next-steps .quotes}
+## PRACTICAL IMPLICATIONS {#next-steps .quotes}
 
 > "the relevant issues are neither technological nor even mathematical; they are ethical. They cannot be settled by asking questions beginning with 'can.' The limits of the applicability of computers are ultimately statable only in terms of oughts."
 >
