@@ -1,0 +1,6 @@
+# Local only: quarto preview FILE --profile drafts
+# Shows draft posts, and keeps them out of docs/.
+project:
+  output-dir: _drafts
+website:
+  draft-mode: visible
