@@ -10,7 +10,7 @@
 
 - [ ] 2.1 Check every unchecked quotation in design.md and find printed pages
 - [ ] 2.2 Add any missing sources (Rogers) to refs.bib
-- [ ] 2.3 Check Weizenbaum's dates and emigration against a second source
+- [x] 2.3 Weizenbaum's dates checked against the Weizenbaum Institute booklet, pp. 71-75
 
 ## 3. Images
 

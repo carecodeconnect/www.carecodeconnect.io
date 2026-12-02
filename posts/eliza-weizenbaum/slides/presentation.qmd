@@ -205,9 +205,11 @@ Alan Turing, 1951. Elliott & Fry
 
 1976 *Computer Power and Human Reason*
 
+1996 Moves back to Berlin
+
 2008 Dies in Germany
 
-[@ciston2026inventing, pp. 45--53, 320]. Photo 1982, Rochester Institute of Technology
+[@ciston2026inventing, pp. 45--56]. Photo 1982, Rochester Institute of Technology
 :::
 :::
 
@@ -324,7 +326,7 @@ window.addEventListener('load', function () {
 
 > "You see this creature with her kerbstone English: the English that will keep her in the gutter to the end of her days. Well, sir, in three months I could pass that girl off as a duchess at an ambassador's garden party."
 >
-> Higgins, in Shaw, *Pygmalion* [-@shaw1913pygmalion, Act I]
+> Henry Higgins, professor of phonetics, in Shaw, *Pygmalion* [-@shaw1913pygmalion, Act I]
 
 ::: {.notes}
 :::
@@ -338,20 +340,27 @@ window.addEventListener('load', function () {
 ::: {.notes}
 :::
 
-## THE ELIZA EFFECT {#eliza-effect .quotes}
-
-> "our more general tendency to treat responsive computer programs as more intelligent than they really are. Very small amounts of interactivity cause us to project our own complexity onto the undeserving object."
->
-> Turkle, *Life on the Screen* [-@turkle1995life, p. 101]
-
-::: {.notes}
-:::
-
 ## THE ELIZA EFFECT {#secretary .quotes}
 
 > "Once my secretary, who had watched me work on the program for many months and therefore surely knew it to be merely a computer program, started conversing with it. After only a few interchanges with it, she asked me to leave the room."
 >
 > Weizenbaum, *Computer Power and Human Reason* [-@weizenbaum1976computer, p. 6]
+
+::: {.notes}
+:::
+
+## THE ELIZA EFFECT {#eliza-effect .quotes .portrait}
+
+::: {.columns}
+::: {.column width="36%"}
+![](images/life-on-the-screen-cover.jpg){alt="Cover of Sherry Turkle, Life on the Screen: Identity in the Age of the Internet" height="500"}
+:::
+::: {.column width="64%"}
+> "our more general tendency to treat responsive computer programs as more intelligent than they really are. Very small amounts of interactivity cause us to project our own complexity onto the undeserving object."
+>
+> Turkle, *Life on the Screen* [-@turkle1995life, p. 101]
+:::
+:::
 
 ::: {.notes}
 :::
@@ -432,6 +441,8 @@ window.addEventListener('load', function () {
 :::
 
 ## RESOURCES {#resources}
+
+Weizenbaum Institute: [ELIZA exhibition](https://www.weizenbaum-institut.de/w-100/exhibition-eliza/); [digital exhibition on Joseph Weizenbaum](https://jw.weizenbaum-institut.de) (in German); [About Joseph Weizenbaum](https://www.weizenbaum-institut.de/en/institute/our-guiding-principles/about-joseph-weizenbaum/)
 
 
 Session output: [rupertl/eliza-ctss](https://github.com/rupertl/eliza-ctss), Weizenbaum's code released under CC0. The login and the conversation come from two separate recorded runs.
