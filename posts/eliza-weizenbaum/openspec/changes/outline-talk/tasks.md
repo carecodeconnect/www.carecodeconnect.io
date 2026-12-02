@@ -9,20 +9,19 @@
 ## 2. Sources
 
 - [ ] 2.1 Check every unchecked quotation in design.md and find printed pages
-- [ ] 2.2 Add any missing sources (Automata Studies, Rogers) to refs.bib
+- [ ] 2.2 Add any missing sources (Rogers) to refs.bib
 - [ ] 2.3 Check Weizenbaum's dates and emigration against a second source
 
 ## 3. Images
 
 - [x] 3.1 Crop the Dartmouth typescript page
-- [x] 3.2 Extract the Automata Studies title page
 - [x] 3.3 Author approves, then download the three portraits and record credits
 
 ## 4. Slides
 
 - [ ] 4.1 Overview
-- [x] 4.2 Dartmouth and Automata Studies
-- [x] 4.3 Imitation game, preceded by Weizenbaum's quotation
+- [x] 4.2 Dartmouth
+- [x] 4.3 Imitation game; Weizenbaum's quotation follows the Turing slides
 - [ ] 4.3a Turing's life
 - [ ] 4.3b Confirm rights to the 1965 photo, scans and cover before publishing
 - [ ] 4.4 Weizenbaum, ELIZA's aims, chatbot question, Rogers

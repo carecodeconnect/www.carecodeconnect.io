@@ -115,24 +115,6 @@ Dartmouth proposal, 31 August 1955 [@new_dartmouth1955]
 ::: {.notes}
 :::
 
-## {#automata-studies}
-
-![](images/automata-studies-title.png){alt="Title page of Automata Studies, edited by C. E. Shannon and J. McCarthy" height="600"}
-
-[@shannon1956automata]
-
-::: {.notes}
-:::
-
-## {#striking-form .quotes}
-
-> "Some subjects have been very hard to convince that ELIZA (with its present script) is *not* human. This is a striking form of Turing's test."
->
-> Weizenbaum [-@weizenbaum1966eliza, p. 42]
-
-::: {.notes}
-:::
-
 ## THE IMITATION GAME {#imitation-game .quotes}
 
 > "The object of the game for the interrogator is to determine which of the other two is the man and which is the woman."
@@ -153,6 +135,15 @@ Dartmouth proposal, 31 August 1955 [@new_dartmouth1955]
 > "It would be less accurate to say of her that she has passed than that she was continually engaged in the work of passing."
 >
 > Garfinkel, *Studies in Ethnomethodology* [-@new_garfinkel, pp. 136--137]
+
+::: {.notes}
+:::
+
+## {#striking-form .quotes}
+
+> "Some subjects have been very hard to convince that ELIZA (with its present script) is *not* human. This is a striking form of Turing's test."
+>
+> Weizenbaum [-@weizenbaum1966eliza, p. 42]
 
 ::: {.notes}
 :::

@@ -43,5 +43,5 @@ body,.reveal,.reveal-viewport{background:#000!important;color:#fff}
 .reveal blockquote{width:auto;margin:.6em 0;padding:0 0 0 .8em;background:none;box-shadow:none;border-left:2px solid #777;font-style:normal;text-align:left;font-size:28px;line-height:1.35}
 .reveal #computer-power blockquote{font-size:22px}
 .reveal #eliza-demo>p{font-size:30px}
-.reveal :is(#dartmouth,#automata-studies,#weizenbaum-eliza) p{font-size:18px;text-align:center;margin:.3em 0}
-.reveal :is(#dartmouth,#automata-studies,#weizenbaum-eliza) img{margin:0 auto;display:block}
+.reveal :is(#dartmouth,#weizenbaum-eliza) p{font-size:18px;text-align:center;margin:.3em 0}
+.reveal :is(#dartmouth,#weizenbaum-eliza) img{margin:0 auto;display:block}

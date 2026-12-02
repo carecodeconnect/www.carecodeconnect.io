@@ -7,7 +7,7 @@ Defines what the audience of the 30-minute talk sees, in what order, and how its
 ## ADDED Requirements
 
 ### Requirement: Order
-The talk SHALL run: title, Overview, Dartmouth, Automata Studies, imitation game, Passing, Turing's life, Weizenbaum, ELIZA's aims, the chatbot question, Carl Rogers, demo, the ELIZA effect, Computer Power and Human Reason, Next Steps. The BASIC opening SHALL follow the title.
+The talk SHALL run: title, Overview, Dartmouth, imitation game, Passing, Turing's life, Weizenbaum, ELIZA's aims, the chatbot question, Carl Rogers, demo, the ELIZA effect, Computer Power and Human Reason, Next Steps. The BASIC opening SHALL follow the title.
 
 #### Scenario: Stepping through
 - **WHEN** the speaker steps from the title to the end
@@ -35,7 +35,7 @@ The talk SHALL develop trust, passing and the credibility of AI as its key theme
 - **THEN** each relates its material to trust, passing or credibility
 
 ### Requirement: Original pages
-Dartmouth SHALL be shown as an image of the original typescript page and Automata Studies as an image of its title page.
+Dartmouth SHALL be shown as an image of the original typescript page.
 
 #### Scenario: Reading Dartmouth from the room
 - **WHEN** the Dartmouth slide is shown fullscreen
