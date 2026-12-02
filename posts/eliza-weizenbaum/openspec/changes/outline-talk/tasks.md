@@ -14,15 +14,17 @@
 
 ## 3. Images
 
-- [ ] 3.1 Crop the Dartmouth typescript page
-- [ ] 3.2 Extract the Automata Studies title page
+- [x] 3.1 Crop the Dartmouth typescript page
+- [x] 3.2 Extract the Automata Studies title page
 - [x] 3.3 Author approves, then download the three portraits and record credits
 
 ## 4. Slides
 
 - [ ] 4.1 Overview
-- [ ] 4.2 Dartmouth and Automata Studies
-- [ ] 4.3 Imitation game and Turing's life
+- [x] 4.2 Dartmouth and Automata Studies
+- [x] 4.3 Imitation game, preceded by Weizenbaum's quotation
+- [ ] 4.3a Turing's life
+- [ ] 4.3b Confirm rights to the 1965 photo, scans and cover before publishing
 - [ ] 4.4 Weizenbaum, ELIZA's aims, chatbot question, Rogers
 - [x] 4.4a PASSING, THE ELIZA EFFECT, book slide, ELIZA DEMO text (script notes empty)
 - [ ] 4.5 Place the demos and add Next Steps

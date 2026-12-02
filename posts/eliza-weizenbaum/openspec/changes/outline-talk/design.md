@@ -20,14 +20,14 @@ Source PDFs are held locally, outside the repo. Literature review page numbers a
 | 2 | Overview | 1 | Aim of the talk |
 | 3 | Dartmouth, 1955 | 2 | Typescript page |
 | 4 | Automata Studies, 1956 | 1 | Title page |
-| 5 | Imitation game, 1950 | 3 | Turing quotations |
+| 5 | Imitation game, 1950 | 3 | Weizenbaum's "striking form of Turing's test" first, then Turing |
 | 6 | PASSING | 2 | Goffman, Garfinkel |
 | 7 | Turing's life | 2 | Portrait, Hodges |
 | 8 | Weizenbaum | 2 | Portrait |
 | 9 | ELIZA's aims, 1966 | 3 | Quotations |
 | 10 | "World's first chatbot"? | 2 | Phrase, then qualification |
 | 11 | Carl Rogers | 1 | Portrait |
-| 12 | ELIZA DEMO | 3 | MAD-SLIP, research purpose, then terminal |
+| 12 | ELIZA DEMO | 3 | 1965 photo, MAD-SLIP, research purpose, then terminal |
 | 13 | THE ELIZA EFFECT | 2 | Turkle |
 | 14 | Computer Power and Human Reason, 1976 | 3 | Cover, criticisms |
 | 15 | Next Steps | 1 | To be written |
@@ -67,8 +67,8 @@ Checked against the PDF in this planning pass:
 Taken from the literature reviews, unchecked:
 
 - McCarthy, retrospective slides: "The term was chosen to nail the flag to the mast, because I (at least) was disappointed at how few of the papers in Automata Studies dealt with making machines behave intelligently."
-- Turing 1950: "The object of the game for the interrogator is to determine which of the other two is the man and which is the woman." and "What will happen when a machine takes the part of A in this game ?"
-- Hodges 2014, PDF p. 203-204: "Like any homosexual man, he was living an imitation game, not in the sense of conscious play-acting, but by being accepted as a person that he was not."
+- Turing 1950, both quotations: checked against a later reprint, not the *Mind* page images; pages 433-434 to confirm.
+- Hodges 2014, printed pp. 163-164 (PDF 203-204), checked: "Like any homosexual man, he was living an imitation game, not in the sense of conscious play-acting, but by being accepted as a person that he was not."
 - Weizenbaum 1966: "ELIZA is a program which makes natural language conversation with a computer possible."
 - Ciston et al. 2026, p. 47: "At the age of 13, he fled with his parents from Nazi Germany and emigrated to Detroit."
 

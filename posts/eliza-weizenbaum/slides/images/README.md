@@ -6,3 +6,6 @@ Downloaded unmodified from Wikimedia Commons on 2026-12-02. Licences are as stat
 - `carl-rogers.jpg`: drawing of Carl Rogers, uploaded by Didius (Dutch Wikipedia). [CC BY 2.5](https://creativecommons.org/licenses/by/2.5). Credit required. <https://commons.wikimedia.org/wiki/File:Carl_Ransom_Rogers.jpg>
 - `turing-1951.jpg`: Alan Turing, Elliott & Fry, 29 March 1951. Public domain. <https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg>
 - `computer-power-cover.png`: cover of Weizenbaum, *Computer Power and Human Reason* (W. H. Freeman, 1976), from the author's copy. In copyright; rights to publish not cleared.
+- `weizenbaum-eliza-1965.jpg`: Joseph Weizenbaum (center) shows ELIZA to journalist Thomas von Randow (right), 1965. From the image archive of the documentary film "Weizenbaum. Rebel at Work", as printed in *Myths and Criticism of Artificial Intelligence* (Weizenbaum Institute, p. 17). The booklet is CC BY-NC 4.0; whether that covers this archive photo is not confirmed.
+- `dartmouth-1955-p1.jpg`: page 1 of the Dartmouth proposal typescript, cropped. Photo courtesy Dartmouth College, as printed in AI Magazine 27(4), 2006, p. 13. Rights not cleared.
+- `automata-studies-title.png`: title page of *Automata Studies*, Princeton University Press, 1956. Rights not cleared.

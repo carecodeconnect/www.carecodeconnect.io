@@ -106,6 +106,44 @@ Jeff Shrager wrote this BASIC ELIZA in 1973. *Creative Computing* published it i
 15. Bullies.
 :::
 
+## {#dartmouth}
+
+![](images/dartmouth-1955-p1.jpg){alt="Typescript: A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence, page 1" height="560"}
+
+Dartmouth proposal, 31 August 1955 [@new_dartmouth1955]
+
+::: {.notes}
+:::
+
+## {#automata-studies}
+
+![](images/automata-studies-title.png){alt="Title page of Automata Studies, edited by C. E. Shannon and J. McCarthy" height="600"}
+
+[@shannon1956automata]
+
+::: {.notes}
+:::
+
+## {#striking-form .quotes}
+
+> "Some subjects have been very hard to convince that ELIZA (with its present script) is *not* human. This is a striking form of Turing's test."
+>
+> Weizenbaum [-@weizenbaum1966eliza, p. 42]
+
+::: {.notes}
+:::
+
+## THE IMITATION GAME {#imitation-game .quotes}
+
+> "The object of the game for the interrogator is to determine which of the other two is the man and which is the woman."
+
+> "We now ask the question, 'What will happen when a machine takes the part of A in this game?'"
+>
+> Turing [-@turing1950computing, pp. 433--434]
+
+::: {.notes}
+:::
+
 ## PASSING {#passing .quotes}
 
 > "the management of undisclosed discrediting information about self ... in brief, 'passing.'"
@@ -115,6 +153,15 @@ Jeff Shrager wrote this BASIC ELIZA in 1973. *Creative Computing* published it i
 > "It would be less accurate to say of her that she has passed than that she was continually engaged in the work of passing."
 >
 > Garfinkel, *Studies in Ethnomethodology* [-@new_garfinkel, pp. 136--137]
+
+::: {.notes}
+:::
+
+## {#weizenbaum-eliza}
+
+![](images/weizenbaum-eliza-1965.jpg){alt="Joseph Weizenbaum typing at a terminal while a journalist watches and a camera films" height="600"}
+
+Weizenbaum (centre) shows ELIZA to Thomas von Randow (right), 1965. Image archive of *Weizenbaum. Rebel at Work*
 
 ::: {.notes}
 :::
