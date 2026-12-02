@@ -651,18 +651,18 @@
     "text": "THE CON MAN\n\n“in a way, that was a forerunner to my later ELIZA, to establish my status as a charlatan or con man. But the other side of the coin is that I freely stated it. The idea was to create the powerful illusion that the computer was intelligent. I went to considerable trouble in the chapter to explain that there wasn’t much behind the scenes, that the machine wasn’t thinking. I explained the strategy well enough that anybody could write that program, which is the same thing I did with ELIZA.” (Crevier 1993, 133; quoted in Ciston et al. 2026, 47)\n\n\nSource: Weizenbaum, in Crevier’s book, p. 133, as quoted in Inventing ELIZA, p. 47. “That” is the article “How to Make a Computer Appear Intelligent”, about a five-in-a-row game.\nSegue: Weizenbaum wanted to explain the program so that its magic would go. The next slides explain how a builder of programs came to criticise the field."
   },
   {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#computer-power",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#computer-power",
+    "title": "carecodeconnect",
+    "section": "FROM BUILDER TO CRITIC",
+    "text": "FROM BUILDER TO CRITIC\n\n\n\n\n\n“My own shock was administered not by any important political figure espousing his philosophy of science, but by some people who insisted on misinterpreting a piece of work I had done.” (Weizenbaum 1976, 2)\n\n\n“What I had not realized is that extremely short exposures to a relatively simple computer program could induce powerful delusional thinking in quite normal people.” (Weizenbaum 1976, 7)\n\n\n“they can explain the computer’s intellectual feats only by bringing to bear the single analogy available to them, that is, their model of their own capacity to think.” (Weizenbaum 1976, 10)\n\n\n\nSegue: Weizenbaum was shocked by how people took ELIZA. Weizenbaum was also troubled by how colleagues at MIT behaved."
+  },
+  {
     "objectID": "posts/eliza-weizenbaum/slides/presentation.html#shift",
     "href": "posts/eliza-weizenbaum/slides/presentation.html#shift",
     "title": "carecodeconnect",
     "section": "FROM BUILDER TO CRITIC",
-    "text": "FROM BUILDER TO CRITIC\n\n“The knowledge of behavior of German academics during the Hitler time weighed on me very heavily. I was born in Germany, I couldn’t relax and sit by and watch [MIT] behaving in the same way.”\n\n\n“Weizenbaum marked his public declaration of independence from the ‘artificial intelligentsia,’ including his colleagues back at MIT.”\n\n(Ciston et al. 2026, 53, 55)\n\nSources: The first quotation is Weizenbaum (p. 53). The second is the authors of Inventing ELIZA (p. 55).\nSegue: Weizenbaum compared MIT with German universities under Hitler. The 1976 book begins with the shock of how people took ELIZA."
-  },
-  {
-    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#computer-power",
-    "href": "posts/eliza-weizenbaum/slides/presentation.html#computer-power",
-    "title": "carecodeconnect",
-    "section": "THE ELIZA EFFECT",
-    "text": "THE ELIZA EFFECT\n\n\n\n\n\n“My own shock was administered not by any important political figure espousing his philosophy of science, but by some people who insisted on misinterpreting a piece of work I had done.” (Weizenbaum 1976, 2)\n\n\n“What I had not realized is that extremely short exposures to a relatively simple computer program could induce powerful delusional thinking in quite normal people.” (Weizenbaum 1976, 7)\n\n\n“they can explain the computer’s intellectual feats only by bringing to bear the single analogy available to them, that is, their model of their own capacity to think.” (Weizenbaum 1976, 10)\n\n\n\nSegue: People took ELIZA as if it could think as they do. The book answers with the difference between judgement and calculation."
+    "text": "FROM BUILDER TO CRITIC\n\n“The knowledge of behavior of German academics during the Hitler time weighed on me very heavily. I was born in Germany, I couldn’t relax and sit by and watch [MIT] behaving in the same way.”\n\n\n“Weizenbaum marked his public declaration of independence from the ‘artificial intelligentsia,’ including his colleagues back at MIT.”\n\n(Ciston et al. 2026, 53, 55)\n\nSources: The first quotation is Weizenbaum (p. 53). The second is the authors of Inventing ELIZA (p. 55).\nSegue: Weizenbaum compared MIT with German universities under Hitler. The 1976 book sets out the argument, starting with the difference between judgement and calculation."
   },
   {
     "objectID": "posts/eliza-weizenbaum/slides/presentation.html#judgment",

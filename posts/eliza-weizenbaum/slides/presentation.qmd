@@ -74,7 +74,7 @@ Jeff Shrager wrote this BASIC ELIZA in 1973. *Creative Computing* published it i
 <li><a href="#/eliza-live">ELIZA demo</a></li>
 <li><a href="#/platform">ELIZA as a research platform</a></li>
 <li><a href="#/eliza-name">Pygmalion and the ELIZA effect</a></li>
-<li><a href="#/shift">From builder to critic</a></li>
+<li><a href="#/computer-power">From builder to critic</a></li>
 <li><a href="#/mavis-beacon">After ELIZA</a></li>
 <li><a href="#/eliza-effect-now">The ELIZA effect now</a></li>
 <li><a href="#/critical-practice">Critical technical practice</a></li>
@@ -446,21 +446,7 @@ Retrieval was a goal for an augmented ELIZA. Calling it RAG-like is a comparison
 **Segue:** Weizenbaum wanted to explain the program so that its magic would go. The next slides explain how a builder of programs came to criticise the field.
 :::
 
-## FROM BUILDER TO CRITIC {#shift .quotes .tight}
-
-> "The knowledge of behavior of German academics during the Hitler time weighed on me very heavily. I was born in Germany, I couldn't relax and sit by and watch [MIT] behaving in the same way."
-
-> "Weizenbaum marked his public declaration of independence from the 'artificial intelligentsia,' including his colleagues back at MIT."
-
-[@ciston2026inventing, pp. 53, 55]
-
-::: {.notes}
-**Sources:** The first quotation is Weizenbaum (p. 53). The second is the authors of *Inventing ELIZA* (p. 55).
-
-**Segue:** Weizenbaum compared MIT with German universities under Hitler. The 1976 book begins with the shock of how people took ELIZA.
-:::
-
-## THE ELIZA EFFECT {#computer-power .quotes}
+## FROM BUILDER TO CRITIC {#computer-power .quotes}
 
 ::: {.columns}
 ::: {.column width="36%"}
@@ -476,7 +462,21 @@ Retrieval was a goal for an augmented ELIZA. Calling it RAG-like is a comparison
 :::
 
 ::: {.notes}
-**Segue:** People took ELIZA as if it could think as they do. The book answers with the difference between judgement and calculation.
+**Segue:** Weizenbaum was shocked by how people took ELIZA. Weizenbaum was also troubled by how colleagues at MIT behaved.
+:::
+
+## FROM BUILDER TO CRITIC {#shift .quotes .tight}
+
+> "The knowledge of behavior of German academics during the Hitler time weighed on me very heavily. I was born in Germany, I couldn't relax and sit by and watch [MIT] behaving in the same way."
+
+> "Weizenbaum marked his public declaration of independence from the 'artificial intelligentsia,' including his colleagues back at MIT."
+
+[@ciston2026inventing, pp. 53, 55]
+
+::: {.notes}
+**Sources:** The first quotation is Weizenbaum (p. 53). The second is the authors of *Inventing ELIZA* (p. 55).
+
+**Segue:** Weizenbaum compared MIT with German universities under Hitler. The 1976 book sets out the argument, starting with the difference between judgement and calculation.
 :::
 
 ## JUDGEMENT AND CALCULATION {#judgment .quotes .tight}
