@@ -1,0 +1,8 @@
+---
+title: "ELIZA's Warning: Joseph Weizenbaum's lessons for the age of generative AI"
+date: "2026-12-01"
+categories: [ELIZA, history of AI]
+draft: true
+---
+
+You can explore the [scrolling presentation for this talk](slides/presentation.html).

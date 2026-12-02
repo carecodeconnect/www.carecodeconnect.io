@@ -1,0 +1,41 @@
+/* Selectric-type ink on tractor paper, and a BBC Micro screen, on black. Sizes are in
+   reveal.js slide units (1050 x 700). */
+:root{--paper:#e6e7e0;--ink:#22262c}
+body,.reveal,.reveal-viewport{background:#000!important;color:#fff}
+.reveal,.reveal h1,.reveal h2,.reveal p,.reveal li{font-family:'Courier Prime','Courier New',Courier,monospace;color:#fff}
+.reveal h1,.reveal h2{font-weight:400;text-transform:none;font-size:1.5em;line-height:1.2}
+.reveal .title-slide-plain h1{text-align:left;max-width:860px;margin:0 auto;text-shadow:.07em .05em 0 rgba(255,255,255,.25)}
+.reveal #eliza-demo h2{text-align:center}
+.reveal a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+.reveal section.terminal>h2{display:none}
+.tty{--w:1000px;--f:calc(var(--w)/56);width:var(--w);margin:0 auto;position:relative;text-align:left}
+.tty .window{height:540px;overflow:hidden;position:relative;margin:0 1%;background:#000}
+.tty .paper-feed{position:absolute;left:0;right:0;top:0;min-height:100%;background-color:var(--paper);will-change:transform;
+  padding:480px calc(var(--f)*3) 160px;
+  background-image:radial-gradient(circle,#000 3.2px,transparent 3.7px),radial-gradient(circle,#000 3.2px,transparent 3.7px);
+  background-size:calc(var(--f)*2.4) 24px;background-position:left top,right top;background-repeat:repeat-y}
+.reveal .tty pre{all:unset;display:block;position:relative;white-space:pre;font:400 var(--f)/1.5 'Courier Prime','Courier New',monospace;color:var(--ink)}
+.reveal .tty .print{z-index:1}
+.reveal .tty .back{position:absolute;top:480px;left:calc(var(--f)*3);right:calc(var(--f)*3);transform:scaleX(-1);opacity:.1;filter:blur(.5px)}
+.tty .unprinted{visibility:hidden}
+.tty .platen{height:35px;border-radius:6px;background:linear-gradient(#0f161a,#3c4a51 35%,#141c20);position:relative;z-index:3}
+.tty .ball{position:absolute;top:-9px;left:0;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#dfe5e6,#69757a)}
+.tty .sound{margin:10px 10px 0 0;background:none;border:1px solid;color:#fff;font:15px 'Courier Prime',monospace;padding:4px 11px}
+.tty .sound:focus-visible,.reveal a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.tty.bbc{--w:840px;--f:calc(var(--w)/17.5)}
+.tty.bbc .window{height:590px;border:2px solid #444;border-radius:18px}
+.tty.bbc .paper-feed{position:static;will-change:auto;background:none;padding:10px calc(var(--f)*.6) 16px}
+.reveal .tty.bbc pre{font:400 var(--f)/1 VT323,monospace;color:#fff}
+.tty.bbc .platen{display:none}
+.tty.bbc .head>span:first-child::after{content:"_"}
+.steps{position:absolute;width:0;height:0;overflow:hidden}
+.reveal #resources{font-size:24px;text-align:left}
+.reveal .tty.bbc pre{white-space:normal;width:40ch}
+.tty.bbc pre>div{white-space:pre-wrap;word-break:break-all;min-height:1em}
+.tty.bbc .window{cursor:text}
+.tty.bbc .ask{position:absolute;left:0;bottom:60px;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
+.tty.bbc:focus-within .window{border-color:#aaa}
+.tty.bbc .window,.tty.bbc .window *{user-select:none;-webkit-user-select:none}
+.tty ::selection{background:#fff;color:#000}
+/* never let reveal.js hover effects touch the screens */
+.reveal .tty .window span{transform:none!important;background:none}

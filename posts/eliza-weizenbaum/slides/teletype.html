@@ -1,0 +1,154 @@
+<script>
+// Shrager's ELIZA in BBC BASIC. The program is deterministic, so each turn re-runs it
+// with everything typed so far and returns the list of replies.
+var BasicEliza = (function () {
+  var mod, src;
+  function load() {
+    return new Promise(function (ok, no) {
+      var t = document.createElement('script'); t.src = 'basic/brandy.js'; t.onload = ok; t.onerror = no; document.head.append(t);
+    }).then(function () {
+      return Promise.all([fetch('basic/eliza.bas'), fetch('basic/brandy.wasm')]);
+    }).then(function (r) {
+      if (!r[0].ok || !r[1].ok) throw new Error('BASIC files missing');
+      return Promise.all([r[0].text(), r[1].arrayBuffer()]);
+    }).then(function (d) { src = d[0]; return WebAssembly.compile(d[1]); }).then(function (m) { mod = m; });
+  }
+  function run(inputs) {
+    var bytes = new TextEncoder().encode(inputs.map(function (x) { return x + '\n'; }).join('')), i = 0, out = '';
+    return Brandy({
+      stdin: function () { return i < bytes.length ? bytes[i++] : null; },
+      stdout: function (c) { out += String.fromCharCode(c & 255); }, stderr: function () {},
+      instantiateWasm: function (imports, done) { WebAssembly.instantiate(mod, imports).then(function (x) { done(x, mod); }); return {}; }
+    }).then(function (m) {
+      m.FS.writeFile('/eliza.bas', src);
+      try { m.callMain(['-nocheck', '-size', '512K', '-quit', '/eliza.bas']); } catch (e) { if (e.name !== 'ExitStatus') throw e; }
+      var p = out.replace(/\r/g, '').split(/\n\?/);
+      return p.slice(0, inputs.length + 1).map(function (x) { return x.replace(/\s+$/, ''); });
+    });
+  }
+  return { load: load, run: run };
+})();
+window.addEventListener('load', async function () {
+var bbc = document.querySelector('.bbc'), typed = [];
+function rows(t) { return t.match(/.{1,40}/g) || ['']; }
+if (bbc) try {
+  await BasicEliza.load();
+  var pr = bbc.querySelector('.print'), lead = pr.textContent.split("HI! I'M")[0];
+  var rep = await BasicEliza.run([]);
+  pr.textContent = lead + rows(rep[0]).concat('?').join('\n');
+    bbc.dataset.live = '1';
+} catch (e) { bbc.closest('.run').classList.add('recorded'); console.warn('BASIC not available, showing the recorded run.', e); }
+document.querySelectorAll('.run').forEach(function (run) {
+  var tty = run.querySelector('.tty');
+  var pre = tty.querySelector('.print'), roll = tty.querySelector('.paper-feed'), win = tty.querySelector('.window'), ball = tty.querySelector('.ball');
+  // Wrap each line; record where each data-mark falls, in characters.
+  var marks = {}, lines = [], count = 0, buf = '';
+  function end() { lines.push({ text: buf.replace('​', ''), at: count - buf.length }); count++; buf = ''; }
+  pre.childNodes.forEach(function (n) {
+    if (n.nodeType === 1) { marks[n.dataset.mark] = count; return; }
+    for (var i = 0; i < n.data.length; i++) { if (n.data[i] === '\n') end(); else { buf += n.data[i]; count++; } }
+  });
+  end();
+  pre.textContent = '';
+  lines.forEach(function (l) {
+    l.el = document.createElement('div'); l.a = document.createElement('span'); l.b = document.createElement('span');
+    l.b.className = 'unprinted'; l.b.textContent = l.text || ' '; l.n = -1; l.el.append(l.a, l.b); pre.append(l.el);
+  });
+  // Live typing at the end of the BASIC run.
+  var base = count, field = null, solo = !!tty.dataset.live, asking = false, echoed = null, wasFed = null, ask;
+  if (tty.dataset.live) {
+    field = document.createElement('input'); field.className = 'ask'; field.maxLength = 78; field.autocomplete = 'off'; field.spellcheck = false;
+    ask = field;
+    field.setAttribute('aria-label', 'Type to ELIZA and press Enter'); tty.append(field);
+    // Clicking the screen means typing.
+    win.addEventListener('mousedown', function (e) { e.preventDefault(); getSelection().removeAllRanges(); if (field) field.focus({ preventScroll: true }); });
+    var add = function (t) { var l = { text: t, at: count, n: -1 }; count += t.length + 1; lines.push(l);
+      l.el = document.createElement('div'); l.a = document.createElement('span'); l.b = document.createElement('span'); l.b.className = 'unprinted'; l.b.textContent = t || '\u00a0';
+      l.el.append(l.a, l.b); pre.append(l.el); };
+    var talk = document.createElement('button'); talk.type = 'button'; talk.className = 'sound talk'; talk.textContent = 'Start again'; tty.append(talk);
+    talk.onclick = function () {
+      BasicEliza.run([]).then(function (r) {
+        typed = []; lines.forEach(function (l) { l.el.remove(); }); lines = []; count = 0; inked = 0; shown = -1;
+        if (!field) { field = ask; tty.append(field); }
+        field.busy = false; field.value = ''; asking = false;
+        rows(r[0]).forEach(add); add('?');
+      });
+    };
+    field.addEventListener('keydown', function (e) {
+      if (/^Page/.test(e.key)) { e.preventDefault(); e.stopPropagation(); field.blur(); e.key === 'PageDown' ? Reveal.next() : Reveal.prev(); return; }
+      e.stopPropagation();
+      if (e.key !== 'Enter') return; e.preventDefault();
+      var t = field.value.toUpperCase().replace(/[",]/g, '').replace(/[^ -~]/g, '').trim(); if (!t || field.busy) return;
+      field.busy = true;
+      BasicEliza.run(typed.concat(t)).then(function (r) {
+        typed.push(t); field.value = '';
+        var q = lines.pop(); q.el.remove(); count = q.at;
+        rows('?' + t).forEach(add); inked = count;       // the person's line is already typed
+        var ended = r[typed.length] === undefined || /^SHUT UP/.test(r[typed.length]);
+        rows(r[typed.length] || 'SHUT UP...').forEach(add);
+        if (ended) { add('>'); field.remove(); field = null; } else { add('?'); field.busy = false; }
+        shown = -1;
+      }).catch(function () { field.busy = false; });
+    });
+  }
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Typing follows the slide's scroll steps (reveal.js fragments).
+  var section = run.closest('section'), steps = section.querySelectorAll('.fragment');
+  function target() {
+    if (Reveal.getCurrentSlide() !== section) return solo ? 0 : count * !!steps.length * section.querySelectorAll('.fragment.visible').length / (steps.length || 1);
+    if (solo || !steps.length) return count;
+    return count * (section.querySelectorAll('.fragment.visible').length + 1) / (steps.length + 1);
+  }
+  function lineAt(c) { var i = lines.length - 1; while (i > 0 && lines[i].at > c) i--; return i; }
+  var audio, sound = tty.querySelector('.sound:not(.talk)');
+  if (sound) sound.onclick = function () {
+    var on = sound.getAttribute('aria-pressed') !== 'true';
+    if (on) audio = audio || new AudioContext();
+    sound.setAttribute('aria-pressed', on); sound.textContent = on ? 'Turn sound off' : 'Turn sound on';
+  };
+  function click() {
+    if (!sound || sound.getAttribute('aria-pressed') !== 'true') return;
+    var b = audio.createBuffer(1, 900, audio.sampleRate), d = b.getChannelData(0), s = audio.createBufferSource();
+    for (var i = 0; i < 900; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / 130) * .25;
+    s.buffer = b; s.connect(audio.destination); s.start();
+  }
+  // Ink is permanent: scrolling back winds the paper back but never unprints it.
+  var inked = 0, feed = 0, shown = -1, last = performance.now();
+  (function tick(now) {
+    var dt = Math.min(.1, (now - last) / 1000), t = target(); last = now;
+    if (inked < t) inked = still ? t : Math.min(t, inked + dt * Math.max(14.8, (t - inked) / 1.2));
+    var k = Math.floor(inked);
+    if (k !== shown) {
+      shown = k; click();
+      lines.forEach(function (l) {
+        var n = Math.max(0, Math.min(l.text.length, k - l.at));
+        if (n !== l.n) { l.n = n; l.a.textContent = l.text.slice(0, n); l.b.textContent = l.text.slice(n) || (l.text ? '' : ' '); }
+      });
+    }
+    if (field) {
+      var ready = inked >= count && t >= count && !field.busy;
+      if (ready !== asking) { asking = ready; echoed = null; if (ready && self === top) field.focus({ preventScroll: true }); else if (t === 0) field.blur(); }
+      if (asking && field.value !== echoed) {        // what is being typed, on the screen itself
+        echoed = field.value; var q = lines[lines.length - 1]; q.a.textContent = '?' + echoed.toUpperCase(); q.b.textContent = '';
+      }
+    }
+    var li = lineAt(Math.min(inked, t)), head = lines[lineAt(k)], h = lines[0].el.offsetHeight;
+    var want = pre.offsetTop + (li + 1) * h + 16 - win.clientHeight;
+    if (tty.classList.contains('bbc')) {
+      if (tty.head !== head) { if (tty.head) tty.head.el.classList.remove('head'); head.el.classList.add('head'); tty.head = head; }
+      if (asking) want = pre.offsetTop + pre.offsetHeight + 16 - win.clientHeight;
+      want = Math.round(Math.max(0, want)); if (want !== wasFed) { wasFed = want; win.scrollTop = want; }
+    } else {
+      feed = still ? want : feed + (want - feed) * Math.min(1, dt * 16);
+      var fed = 'translateY(' + -feed.toFixed(1) + 'px)'; if (fed !== wasFed) { wasFed = fed; roll.style.transform = fed; }
+      var cw = parseFloat(getComputedStyle(pre).fontSize) * .6;
+      ball.style.left = win.offsetLeft + pre.offsetLeft + head.n * cw + 'px';
+    }
+    requestAnimationFrame(tick);
+  })(last);
+});
+});
+// The deck is one vertical stack, so let left/right (and clickers) move along it too.
+Reveal.on('ready', function () { Reveal.configure({ keyboard: { 39: 'next', 37: 'prev' } }); });
+if (Reveal.isReady()) Reveal.configure({ keyboard: { 39: 'next', 37: 'prev' } });
+</script>

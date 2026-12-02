@@ -1,0 +1,297 @@
+---
+# The # slide and every ## below it form one vertical stack; move down with the down arrow, Space or wheel. Notes blocks are for speaker view: press S.
+# #opening runs the 1977 BASIC listing live (basic/brandy.wasm). #demo is recorded emulator
+# output (rupertl/eliza-ctss, 3af426b); its .fragment steps type it as you step down.
+pagetitle: "ELIZA's Warning: Joseph Weizenbaum's lessons for the age of generative AI"
+draft: true
+resources:
+  - "basic/*"
+bibliography: ../../eliza-literature-review/refs.bib
+format:
+  revealjs:
+    theme: black
+    css: teletype.css
+    navigation-mode: vertical
+    mouse-wheel: true
+    center: true
+    controls: false
+    slide-number: false
+    transition: slide
+    include-in-header:
+      - text: |
+          <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+    include-after-body: teletype.html
+---
+
+# ELIZA's Warning:<br>Joseph Weizenbaum's lessons for the age of generative AI {.title-slide-plain}
+
+::: {.notes}
+This talk scrolls up and down, like paper feeding through a typewriter or text moving up a terminal. It does not go left to right like PowerPoint.
+:::
+
+## {#basic-eliza .terminal}
+
+```{=html}
+<div class="run" id="opening"><div class="tty bbc" role="region" aria-label="BASIC ELIZA on a BBC Micro screen"><div class="window"><div class="paper-feed"><pre class="print" data-input="MEN ARE ALL ALIKE.|THEY'RE ALWAYS BUGGING US ABOUT SOMETHING OR OTHER.|WELL MY BOYFRIEND MADE ME COME HERE.|HE SAYS I'M DEPRESSED MUCH OF THE TIME.|IT'S TRUE. I AM UNHAPPY.|I NEED SOME HELP THAT MUCH SEEMS CERTAIN.|PERHAPS I COULD LEARN TO GET ALONG WITH MY MOTHER.|MY MOTHER TAKES CARE OF ME.|MY FATHER.|YOU ARE LIKE MY FATHER IN SOME WAYS.|YOU ARE NOT VERY AGGRESSIVE BUT I THINK YOU DON'T WANT ME TO NOTICE THAT.|YOU DON'T ARGUE WITH ME.|YOU ARE AFRAID OF ME.|MY FATHER IS AFRAID OF EVERYBODY.|BULLIES.">BBC Computer 32K
+&#8203;
+Acorn DFS
+&#8203;
+BASIC
+&#8203;
+&gt;RUN
+HI! I'M ELIZA. WHAT'S YOUR PROBLEM?
+?MEN ARE ALL ALIKE.
+IN WHAT WAY?
+?THEY'RE ALWAYS BUGGING US ABOUT SOMETHI
+NG OR OTHER.
+HOW DO YOU DO .,. PLEASE STATE YOUR PROB
+LEM.
+?WELL MY BOYFRIEND MADE ME COME HERE.
+WHY DO YOU BRING UP THE TOPIC OF FRIENDS
+?
+?HE SAYS I'M DEPRESSED MUCH OF THE TIME.
+DID YOU COME TO ME BECAUSE YOU ARE DEPRE
+SSED MUCH OF THE TIME.
+?IT'S TRUE. I AM UNHAPPY.
+DID YOU COME TO ME BECAUSE YOU ARE UNHAP
+PY.
+?I NEED SOME HELP THAT MUCH SEEMS CERTAI
+N.
+SAY, DO YOU HAVE ANY PSYCHOLOGICAL PROBL
+EMS?
+?PERHAPS I COULD LEARN TO GET ALONG WITH
+ MY MOTHER.
+WHAT DOES THAT SUGGEST TO YOU?
+?MY MOTHER TAKES CARE OF ME.
+I SEE.
+?MY FATHER.
+I'M NOT SURE I UNDERSTAND YOU FULLY.
+?YOU ARE LIKE MY FATHER IN SOME WAYS.
+WHAT MAKES YOU THINK I AM LIKE YOUR FATH
+ER IN SOME WAYS.
+?YOU ARE NOT VERY AGGRESSIVE BUT I THINK
+ YOU DON'T WANT ME TO NOTICE THAT.
+DOES IT PLEASE YOU TO BELIEVE I AM NOT V
+ERY AGGRESSIVE BUT YOU THINK I DONT WANT
+ ME TO NOTICE THAT.
+?YOU DON'T ARGUE WITH ME.
+WE WERE DISCUSSING YOU-- NOT ME.
+?YOU ARE AFRAID OF ME.
+PERHAPS YOU WOULD LIKE TO BE AFRAID OF M
+E.
+?MY FATHER IS AFRAID OF EVERYBODY.
+COME COME ELUCIDATE YOUR THOUGHTS.
+?BULLIES.
+CAN YOU ELABORATE ON THAT?
+?</pre></div></div><div class="platen"><span class="ball"></span></div></div></div>
+```
+
+::: {.notes}
+Jeff Shrager wrote this BASIC ELIZA in 1973. *Creative Computing* published it in 1977. Type these lines from Weizenbaum's article [@weizenbaum1966eliza], pressing Enter after each:
+
+1. Men are all alike.
+2. They're always bugging us about something or other.
+3. Well, my boyfriend made me come here.
+4. He says I'm depressed much of the time.
+5. It's true. I am unhappy.
+6. I need some help, that much seems certain.
+7. Perhaps I could learn to get along with my mother.
+8. My mother takes care of me.
+9. My father.
+10. You are like my father in some ways.
+11. You are not very aggressive but I think you don't want me to notice that.
+12. You don't argue with me.
+13. You are afraid of me.
+14. My father is afraid of everybody.
+15. Bullies.
+:::
+
+## ELIZA DEMO {#eliza-demo}
+
+::: {.notes}
+This is the Compatible Time-Sharing System at MIT, the system ELIZA ran on, rebuilt and running on an emulated IBM 7094 [@arxiv_2501_06707v1]. Scroll, and it types.
+
+`r eliza` runs the program. Weizenbaum's MAD-SLIP code asks for a script by number. 100 is the script found with the original printout.
+
+The lowercase is a person. The capitals are the machine. There was no screen: both used the same typewriter [@weizenbaum1966eliza].
+:::
+
+## {#eliza-terminal .terminal}
+
+```{=html}
+<div class="run" id="demo"><div class="tty" role="region" aria-label="ELIZA demo"><div class="window"><div class="paper-feed"><pre class="back" aria-hidden="true">r eliza
+W 1114.9
+EXECUTION.
+WHICH SCRIPT DO YOU WISH TO PLAY
+200
+HOW DO YOU DO . PLEASE TELL ME YOUR PROBLEM
+INPUT
+Men are all alike.
+&#8203;
+IN WHAT WAY
+INPUT
+They're always bugging us about something or other.
+&#8203;
+CAN YOU THINK OF A SPECIFIC EXAMPLE
+INPUT
+Well, my boyfriend made me come here.
+&#8203;
+YOUR BOYFRIEND MADE YOU COME HERE
+INPUT
+He says I am depressed much of the time.
+&#8203;
+I AM SORRY TO HEAR YOU ARE DEPRESSED
+INPUT
+It's true. I am unhappy.
+&#8203;
+DO YOU THINK COMING HERE WILL HELP YOU NOT TO BE UNHAPPY
+INPUT
+I need some help, that much seems certain.
+&#8203;
+WHAT WOULD IT MEAN TO YOU IF YOU GOT SOME HELP
+INPUT
+Perhaps I could learn to get along with my mother.
+&#8203;
+TELL ME MORE ABOUT YOUR FAMILY
+INPUT
+My mother takes care of me.
+&#8203;
+WHO ELSE IN YOUR FAMILY TAKES CARE OF YOU
+INPUT
+My father.
+&#8203;
+YOUR FATHER
+INPUT
+You are like my father in some ways.
+&#8203;
+= DIT
+INPUT
+You are not very aggressive, but I think you don't want me to notice that.
+&#8203;
+
+WHAT MAKES YOU THINK I AM NOT VERY AGGRESSIVE
+INPUT
+You don't argue with me.
+&#8203;
+WHY DO YOU THINK I DON'T ARGUE WITH YOU
+INPUT
+You are afraid of me.
+&#8203;
+DOES IT PLEASE YOU TO BELIEVE I AM AFRAID OF YOU
+INPUT
+My father is afraid of everybody.
+&#8203;
+WHAT ELSE COMES TO MIND WHEN YOU THINK OF YOUR FATHER
+INPUT
+Bullies.
+&#8203;
+DOES THAT HAVE ANYTHING TO DO WITH THE FACT THAT YOUR BOYFRIEND MADE YOU COME HERE
+INPUT
+ QUIT,
+R 1.333+.050</pre><pre class="print">MIT8C0: 1 USER AT 10/03/26 1009.0, MAX = 30
+READY.
+&#8203;
+login eliza
+W 1009.1
+Password
+ M1416    10 LOGGED IN  10/03/26 1009.1 FROM 700000
+ LAST LOGOUT WAS  10/02/26 1446.4 FROM 700000
+ HOME FILE DIRECTORY IS M1416 ELIZA
+&#8203;
+THIS IS A RECONSTRUCTED CTSS SYSTEM.
+VERSION: 1.0.11
+BUILT: 05/20/25 1241.0
+&#8203;
+ CTSS BEING USED IS: MIT8C0
+R .050+.000
+&#8203;
+r eliza
+W 1920.5
+EXECUTION.
+WHICH SCRIPT DO YOU WISH TO PLAY
+100
+HOW DO YOU DO . I AM THE DOCTOR . PLEASE SIT DOWN AT THE TYPEWRITER AND TELL ME
+YOUR PROBLEM .
+INPUT
+Men are all alike.
+&#8203;
+DID YOU THINK THEY MIGHT NOT BE ALL ALIKE
+INPUT
+They're always bugging us about something or other.
+&#8203;
+CAN YOU THINK OF A SPECIFIC EXAMPLE
+INPUT
+Well, my boyfriend made me come here.
+&#8203;
+YOUR BOYFRIEND MADE YOU COME HERE
+INPUT
+He says I am depressed much of the time.
+&#8203;
+IS IT BECAUSE YOU ARE DEPRESSED MUCH OF THE TIME THAT YOU CAME TO ME
+INPUT
+It's true. I am unhappy.
+&#8203;
+HOW LONG HAVE YOU BEEN UNHAPPY
+INPUT
+I need some help, that much seems certain.
+&#8203;
+YOU SAY YOU NEED SOME HELP
+INPUT
+Perhaps I could learn to get along with my mother.
+&#8203;
+YOU DON'T SEEM QUITE CERTAIN
+INPUT
+My mother takes care of me.
+&#8203;
+TELL ME MORE ABOUT YOUR FAMILY
+INPUT
+My father.
+&#8203;
+WHO ELSE IN YOUR FAMILY
+INPUT
+You are like my father in some ways.
+&#8203;
+WHAT MAKES YOU THINK I AM LIKE YOUR FATHER IN SOME WAYS
+INPUT
+You are not very aggressive, but I think you don't want me to notice that.
+&#8203;
+DOES IT PLEASE YOU TO BELIEVE I AM NOT VERY AGGRESSIVE
+INPUT
+You don't argue with me.
+&#8203;
+WHY DO YOU THINK I DON'T ARGUE WITH YOU
+INPUT
+You are afraid of me.
+&#8203;
+DID YOUR PARENTS AM AFRAID OF YOU
+INPUT
+My father is afraid of everybody.
+&#8203;
+REALLY , EVERYONE
+INPUT
+Bullies.
+&#8203;
+DOES THAT HAVE ANYTHING TO DO WITH THE FACT THAT YOUR BOYFRIEND MADE YOU COME HERE
+INPUT</pre></div></div><div class="platen"><span class="ball"></span></div><button type="button" class="sound" aria-pressed="false">Turn sound on</button></div></div>
+<div class="steps"><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span><span class="fragment"></span></div>
+```
+
+::: {.notes}
+Not quite the famous conversation. The published ELIZA said I AM SORRY TO HEAR YOU ARE DEPRESSED [@weizenbaum1966eliza]. This is an earlier DOCTOR.
+
+The faint reversed text was the back of the paper. There, script 200, adapted from the 1966 article, is holding the same conversation.
+
+DID YOUR PARENTS AM AFRAID OF YOU. The mistake is in the recorded output, and it stays.
+:::
+
+## RESOURCES {#resources}
+
+
+Session output: [rupertl/eliza-ctss](https://github.com/rupertl/eliza-ctss), Weizenbaum's code released under CC0. The login and the conversation come from two separate recorded runs.
+
+BASIC listing: [elizagen.org archive](https://github.com/jeffshrager/elizagen.org), Jeff Shrager, edited by Steve North. The BBC Micro screen is a reconstruction. Commas are left out of the input, because BASIC treats them as separators.
+
+BASIC interpreter: [Matrix Brandy BASIC VI](https://github.com/stardot/MatrixBrandy) 1.23.6, a BBC BASIC interpreter (GPL v2), compiled to WebAssembly with [Emscripten](https://emscripten.org/) 3.1.64. [Licence, source and changes](basic/README.txt).
+
+::: {#refs}
+:::
