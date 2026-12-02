@@ -61,6 +61,7 @@ Checked against the PDF in this planning pass:
 - Kelley 1983, p. 193: checked only as quoted in Pelikan, Bu and Ju 2025; the 1983 paper is not held. Pelikan et al. say the technique appears earlier, in 1970s work.
 - Weizenbaum 1976, printed pages read from OCR of the scan: 3 (parody), 6 (secretary), 7 (delusional thinking), 10 (single analogy), 13 (logicality), 196 (hubris), 200 (computable), 207 (nothing at all), 227 (wisdom).
 - *Inventing ELIZA* p. 45 (trickster), p. 47 (Weizenbaum in Crevier, p. 133: "my status as a charlatan or con man. But the other side of the coin is that I freely stated it."), p. 48 (McCorduck interview, "con man"). P. 47 also calls ERMA's hidden programmer a "Wizard of Oz" technique.
+- *Inventing ELIZA* pp. 47-50 (con context): ERMA, Datamation article, yes/no trick, "tricks... in a bundle" (Crevier), checked in the PDF. The text does not say Weizenbaum hid the ERMA programmer.
 - "Artificial intelligentsia" is Louis Fein's phrase, credited by Weizenbaum.
 - Goffman 1963, p. 42 (PDF 51); Garfinkel 1967, pp. 136-137 (PDF 76, scan read by eye).
 - Turkle 1995, printed p. 101 (PDF 103; the literature review gives the PDF page).

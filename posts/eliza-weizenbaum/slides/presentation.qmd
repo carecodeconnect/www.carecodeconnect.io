@@ -401,15 +401,34 @@ window.addEventListener('load', function () {
 ::: {.notes}
 :::
 
+## THE CON MAN {#con-context .quotes .context}
+
+**ERMA** A bank computer shown to the press, with a programmer hidden in a back room (p. 47)
+
+**"How to Make a Computer Appear Intelligent"** A five-in-a-row game that only seemed to think (p. 47)
+
+**The yes/no machine** Four or five lines of MAD. A hidden backspace gave the answer (p. 48)
+
+> "I took all my tricks, put them in a bundle, and started this ELIZA business."
+>
+> Weizenbaum to Crevier, quoted in *Inventing ELIZA* [-@ciston2026inventing, p. 50]
+
+::: {.notes}
+:::
+
 ## THE CON MAN {#con-man .quotes}
 
 > "So the consistent theme here is that I'm fundamentally a con man."
 >
 > Weizenbaum to McCorduck, quoted in *Inventing ELIZA* [-@ciston2026inventing, p. 48]
 
-> "Weizenbaum the innovator was also a bit of a trickster with computers"
+> "my status as a charlatan or con man. But the other side of the coin is that I freely stated it."
 >
-> *Inventing ELIZA* [-@ciston2026inventing, p. 45]
+> Weizenbaum to Crevier, quoted in *Inventing ELIZA* [-@ciston2026inventing, p. 47]
+
+> "Weizenbaum felt compelled to reveal the trick."
+>
+> *Inventing ELIZA* [-@ciston2026inventing, p. 48]
 
 ::: {.notes}
 :::
