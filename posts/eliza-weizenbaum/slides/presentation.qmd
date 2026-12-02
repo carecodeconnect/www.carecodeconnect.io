@@ -2,7 +2,6 @@
 # The # slide and every ## below it form one vertical stack; move down with the down arrow, Space or wheel. Notes blocks are for speaker view: press S.
 # #opening runs the 1977 BASIC listing live (basic/brandy.wasm).
 pagetitle: "ELIZA's Warning: Joseph Weizenbaum's lessons for the age of generative AI"
-draft: true
 resources:
   - "basic/*"
   - "ctss/*"

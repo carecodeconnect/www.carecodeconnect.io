@@ -2,6 +2,7 @@
   {
     "listing": "/talks.html",
     "items": [
+      "/posts/eliza-weizenbaum/index.html",
       "/posts/in-praise-of-documentation/index.html"
     ]
   }

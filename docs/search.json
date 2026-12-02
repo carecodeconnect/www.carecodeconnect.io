@@ -259,13 +259,6 @@
     "text": "Writing & documentation\n\nQuarto (reproducible reports, slides, this site), pandoc, LaTeX, Jupyter, Sphinx"
   },
   {
-    "objectID": "talks.html",
-    "href": "talks.html",
-    "title": "Talks",
-    "section": "",
-    "text": "In Praise of Documentation: Tools, Tips & Techniques for Literate Programming in the AI Age\n\n\n\ndocumentation\n\ntalks\n\n\n\n\n\n\n\n\n\nMar 1, 2026\n\n\n\n\n\nNo matching items\n\n\n  RSS. Follow new posts in a feed reader: click the\n   RSS \n  icon in the site header, or subscribe with this URL:\n  https://www.carecodeconnect.io/talks.xml"
-  },
-  {
     "objectID": "posts/in-praise-of-documentation/index.html",
     "href": "posts/in-praise-of-documentation/index.html",
     "title": "In Praise of Documentation: Tools, Tips & Techniques for Literate Programming in the AI Age",
@@ -474,5 +467,306 @@
     "title": "Building a Data Science Server on Raspberry Pi",
     "section": "Develop Your Website With An Integrated Development Environment",
     "text": "Develop Your Website With An Integrated Development Environment\nBuilding a website from the command line using SSH on a local server can be a bit tricky and slow, especially if you are not used to working with the Bash shell in the terminal.\nTo more easily develop my portfolio and preview my website as I build it, I configured Visual Studio Code - a popular code editor and Integrated Development Environment for data science - on my Thinkpad to interface with the Raspberry Pi server.\nTo install Visual Studio Code on Ubuntu and set it up for remote development with a Raspberry Pi via SSH, follow these steps:\n\nInstalling Visual Studio Code on Ubuntu\n\nUpdate Package List: Open a terminal and update your package list:\nsudo apt update\nInstall VS Code: You can install VS Code from the Ubuntu Software Center or via the command line. To install via command line, use:\nsudo apt install code\nAlternatively, you can download the .deb package from the VS Code website and install it using:\nsudo dpkg -i &lt;path-to-downloaded-deb-file&gt;\n\n\n\nSetting Up Remote Development\n\nInstall Remote Development Extension in VS Code:\n\nLaunch VS Code.\nGo to the Extensions view by clicking on the square icon on the sidebar, or press Ctrl+Shift+X.\nSearch for “Remote Development” and install the extension pack by Microsoft.\n\nSetting Up SSH Keys for Raspberry Pi (if not already done):\n\nOn your Ubuntu machine, open a terminal and create an SSH key pair (skip if you already have one):\nssh-keygen -t rsa -b 4096\nCopy the public key to your Raspberry Pi:\nssh-copy-id pi@raspberry_pi_ip\nReplace pi@raspberry_pi_ip with the username and IP address of your Raspberry Pi.\n\nConnecting to Raspberry Pi via SSH in VS Code:\n\nIn VS Code, open the Command Palette (Ctrl+Shift+P).\nType “Remote-SSH: Connect to Host…” and select it.\nEnter the SSH connection command: pi@raspberry_pi_ip.\nVS Code will connect to the Raspberry Pi. You might be prompted to select the OS type (Linux).\nOnce connected, you can open folders, edit files, and use the terminal on the Raspberry Pi remotely.\n\nWorking Remotely:\n\nWith the remote connection established, you can now work on your Raspberry Pi’s file system directly from VS Code on your Ubuntu machine.\nYou can install additional extensions, run scripts, and even debug remotely.\n\n\n\n\nNotes\n\nEnsure that SSH is enabled on your Raspberry Pi and that it is accessible from your Ubuntu machine.\nThe username pi is the default for Raspberry Pi OS; replace it with the appropriate username if you are using a different OS or have changed the default username.\nKeep your Raspberry Pi’s IP address handy for remote connections. If it’s on a dynamic IP, consider setting a static IP or using a hostname.\n\nBy following these steps, you’ll be able to efficiently develop and manage projects on your Raspberry Pi directly from your Ubuntu machine using VS Code’s powerful remote development capabilities."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/index.html",
+    "href": "posts/eliza-weizenbaum/index.html",
+    "title": "ELIZA’s Warning: Joseph Weizenbaum’s lessons for the age of generative AI",
+    "section": "",
+    "text": "You can explore the scrolling presentation for this talk. Two versions of ELIZA run live in it: Jeff Shrager’s BASIC version, and Weizenbaum’s original code on an emulated IBM 7094."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/index.html#the-talk",
+    "href": "posts/eliza-weizenbaum/index.html#the-talk",
+    "title": "ELIZA’s Warning: Joseph Weizenbaum’s lessons for the age of generative AI",
+    "section": "",
+    "text": "You can explore the scrolling presentation for this talk. Two versions of ELIZA run live in it: Jeff Shrager’s BASIC version, and Weizenbaum’s original code on an emulated IBM 7094."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#basic-eliza",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#basic-eliza",
+    "title": "carecodeconnect",
+    "section": "",
+    "text": "BBC Computer 32K\n​\nAcorn DFS\n​\nBASIC\n​\n&gt;RUN\n\n\nJeff Shrager wrote this BASIC ELIZA in 1973. Creative Computing published it in 1977. Type these lines from Weizenbaum’s article (Weizenbaum 1966), pressing Enter after each:\n\nMen are all alike.\nThey’re always bugging us about something or other.\nWell, my boyfriend made me come here.\nHe says I’m depressed much of the time.\nIt’s true. I am unhappy.\nI need some help, that much seems certain.\nPerhaps I could learn to get along with my mother.\nMy mother takes care of me.\nMy father.\nYou are like my father in some ways.\nYou are not very aggressive but I think you don’t want me to notice that.\nYou don’t argue with me.\nYou are afraid of me.\nMy father is afraid of everybody.\nBullies.\n\nSegue: That was a later version of ELIZA, written in BASIC by Jeff Shrager in 1973 and published in Creative Computing in 1977. This talk is about the original program and the person who wrote it."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#overview",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#overview",
+    "title": "carecodeconnect",
+    "section": "OVERVIEW",
+    "text": "OVERVIEW\n\nArtificial intelligence and “passing”\nWeizenbaum and ELIZA\nELIZA demo\nELIZA as a research platform\nPygmalion and the ELIZA effect\nFrom builder to critic\nThe ELIZA effect now\n\n\nSegue: I start with artificial intelligence in 1955, eleven years before Weizenbaum published ELIZA."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#dartmouth",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#dartmouth",
+    "title": "carecodeconnect",
+    "section": "ARTIFICIAL INTELLIGENCE",
+    "text": "ARTIFICIAL INTELLIGENCE\n\nDartmouth proposal, 31 August 1955 (McCarthy et al. 1955)\n\nSegue: The Dartmouth proposal treats intelligence as something a machine can simulate. Five years earlier, Turing had asked how a person would judge a machine’s answers."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#imitation-game",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#imitation-game",
+    "title": "carecodeconnect",
+    "section": "THE IMITATION GAME",
+    "text": "THE IMITATION GAME\n\n\n\n\n\n“The object of the game for the interrogator is to determine which of the other two is the man and which is the woman.”\n\n\n“We now ask the question, ‘What will happen when a machine takes the part of A in this game?’”\nTuring (1950, 433–34)\n\nAlan Turing, 1951. Elliott & Fry\n\n\nSegue: In Turing’s game a man tries to be taken for a woman, and then a machine takes the man’s part. Sociologists call being taken for something in this way “passing”."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#passing",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#passing",
+    "title": "carecodeconnect",
+    "section": "“PASSING”",
+    "text": "“PASSING”\n\n“the management of undisclosed discrediting information about self … in brief, ‘passing.’”\nGoffman, Stigma (1963, 42)\n\nAgnes For Garfinkel, a nineteen-year-old typist, raised as a boy, who “vehemently insisted that she was, and was to be treated as, a natural, normal female” (pp. 119–122)\n\n“It would be less accurate to say of her that she has passed than that she was continually engaged in the work of passing.”\nGarfinkel, Studies in Ethnomethodology (1967, 136–37)\n\n\nAgnes: Garfinkel’s name for a patient who came to the Department of Psychiatry at UCLA in October 1958 (p. 118). Garfinkel says her appearance was “convincingly female” (p. 119), and that everyone took her to be a boy until she was seventeen (p. 120). He calls her a “practical methodologist” (p. 180): she had to study what others take for granted about being a woman.\nPassing: Garfinkel’s name for the work of making secure her right to live as a woman, while always having to allow for being found out (p. 137).\nLater: Doctors had diagnosed testicular feminisation syndrome and did not consider her transsexual. Garfinkel’s appendix reports that she later said she had taken Stilbestrol, a synthetic oestrogen prescribed to her mother, from the start of puberty (pp. 285–287). She is now usually described as a trans woman. Garfinkel’s words are those of 1967.\nGoffman: A sociologist who studied how people manage what others know about them."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#turing-life",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#turing-life",
+    "title": "carecodeconnect",
+    "section": "“PASSING”",
+    "text": "“PASSING”\n\n“Like any homosexual man, he was living an imitation game, not in the sense of conscious play-acting, but by being accepted as a person that he was not.”\nHodges, Alan Turing: The Enigma (2014, 163–64)\n\n\nSegue: For Goffman, Garfinkel and Hodges, passing is something people do. The next slide shows a test where people have to pass as human to a machine."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#captcha",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#captcha",
+    "title": "carecodeconnect",
+    "section": "THE TURING TEST",
+    "text": "THE TURING TEST\n\nCAPTCHA “Completely Automated Public Turing test to tell Computers and Humans Apart” (Ahn et al. 2008)\n\nSegue: A CAPTCHA asks people to prove to a machine that they are human. I turn now to Joseph Weizenbaum, whose program some people took for a human."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#weizenbaum",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#weizenbaum",
+    "title": "carecodeconnect",
+    "section": "JOSEPH WEIZENBAUM",
+    "text": "JOSEPH WEIZENBAUM\n\n\n\n\n1923 Born in Berlin to a Jewish family\n1936 Flees Nazi Germany at 13, to Detroit\n1963 MIT, Project MAC\n1966 ELIZA\n1976 Computer Power and Human Reason\n1981 Co-founds Computer Professionals for Social Responsibility\n1984 Co-founds FIfF in Germany\n1988 Emeritus at MIT. Norbert Wiener Award\n1996 Moves back to Berlin\n2001 Grand Cross of the Order of Merit\n2008 Buried in Weißensee Jewish Cemetery, Berlin\n\n(Ciston et al. 2026, 45–56; Strippel 2026, 71–75). Photo 1982, Rochester Institute of Technology\n\n\n\nFIfF Forum InformatikerInnen für Frieden und gesellschaftliche Verantwortung (Forum of Computer Professionals for Peace and Social Responsibility). A German association of people in computing who examine the social effects of their work, including its military uses.\nSegue: ELIZA came three years after Weizenbaum joined Project MAC at MIT. These are the aims set out in the 1966 paper."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#eliza-aims",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#eliza-aims",
+    "title": "carecodeconnect",
+    "section": "ELIZA",
+    "text": "ELIZA\n\n\n\nWeizenbaum (centre) shows ELIZA to Thomas von Randow (right), 1965. Image archive of Weizenbaum. Rebel at Work\n\n\n“ELIZA is a program which makes natural language conversation with a computer possible.” (Weizenbaum 1966, 36)\n\n\n\nThomas von Randow: A German mathematician and science journalist.\nELIZA is not a chatbot.\nELIZA is not an acronym. MAD-SLIP is: Michigan Algorithm Decoder, Symmetric List Processor. ELIZA is a human, female name, and the name begins the anthropomorphism.\nSegue: The paper describes a program that makes conversation possible. Next I show the original code running DOCTOR."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#eliza-live",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#eliza-live",
+    "title": "carecodeconnect",
+    "section": "ELIZA DEMO",
+    "text": "ELIZA DEMO\n\n\n\nCommands: wait for READY., click the typing line below the paper if the cursor is not there, then type each line and press Enter.\n\nlogin eliza\neliza (the password, when it prints Password)\nr eliza (when it prints a line starting with R, such as R .050+.000)\n100 (when it asks WHICH SCRIPT DO YOU WISH TO PLAY)\nMen are all alike. Then press Enter again on an empty line to send it. Do this after every line you say to ELIZA, and keep each line under 72 characters.\n\nTo stop ELIZA, press Ctrl and \\. To leave the slide, press Page Down.\nMAD-SLIP on CTSS, 1966. This is the Compatible Time-Sharing System at MIT, the system ELIZA ran on, rebuilt and running on an emulated IBM 7094 (Lane et al. 2025).\nWeizenbaum’s MAD-SLIP code asks for a script by number. 100 is the script found with the original printout.\nThe lowercase is a person. The capitals are the machine. There was no screen: both used the same typewriter (Weizenbaum 1966).\nSegue: We have just used the program. Weizenbaum reports that some people were hard to convince it was not human."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#striking-form",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#striking-form",
+    "title": "carecodeconnect",
+    "section": "THE TURING TEST",
+    "text": "THE TURING TEST\n\n“Some subjects have been very hard to convince that ELIZA (with its present script) is not human. This is a striking form of Turing’s test.”\nWeizenbaum (1966, 42)\n\n\nSegue: Weizenbaum connects ELIZA with Turing’s test. Today ELIZA is usually described in another way, as the first chatbot."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#first-chatbot",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#first-chatbot",
+    "title": "carecodeconnect",
+    "section": "“THE WORLD’S FIRST CHATBOT”",
+    "text": "“THE WORLD’S FIRST CHATBOT”\n\n“the psychiatric interview is one of the few examples of categorized dyadic natural language communication in which one of the participating pair is free to assume the pose of knowing almost nothing of the real world.” (Weizenbaum 1966, 42)\n\n\n“Weizenbaum did not intend to invent the chatbot” (Shrager 2024, 1)\n\n\nSegue: Weizenbaum chose the psychiatric interview because one speaker can seem to know almost nothing. DOCTOR, the script for that interview, is only one part of ELIZA."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#platform",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#platform",
+    "title": "carecodeconnect",
+    "section": "ELIZA IS NOT A CHATBOT",
+    "text": "ELIZA IS NOT A CHATBOT\n\nA research platform “to build a platform for research into human-machine conversation” (Shrager 2024, 1)\nMany scripts DOCTOR is one. Others: YAPYAP, SPACKS, ARITHM, FIGURE\nMemory A MEMORY rule stores what you say and brings it back later\nContext “The script defines, so to speak, a global context” (Weizenbaum 1967, 478)\nRetrieval “a system which already has access to a store of information … and which … can reveal both what it knows, i.e., behave as an information retrieval system, and where its knowledge ends” (Weizenbaum 1966, 43)\nMisunderstanding “The present script is designed to reveal, as opposed to conceal, lack of understanding and misunderstanding.” (Weizenbaum 1967, 479)\n\n\nThe ports, like the BASIC one, keep DOCTOR and lose the rest. The 1967 ELIZA could “fetch new scripts from among an unlimited supply stored on a disk storage unit”, compute, and store results (Weizenbaum 1967, p. 478).\nRetrieval was a goal for an augmented ELIZA. Calling it RAG-like is a comparison with now.\nSegue: ELIZA was a platform that ran scripts, but it has a person’s name. Weizenbaum took the name from a play."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#eliza-name",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#eliza-name",
+    "title": "carecodeconnect",
+    "section": "WHY “ELIZA”?",
+    "text": "WHY “ELIZA”?\n\n“Its name was chosen to emphasize that it may be incrementally improved by its users, since its language abilities may be continually improved by a ‘teacher’. Like the Eliza of Pygmalion fame, it can be made to appear even more civilized, the relation of appearance to reality, however, remaining in the domain of the playwright.”\nWeizenbaum (1966, 36)\n\n\nSegue: Weizenbaum names Pygmalion, and says ELIZA can be made to “appear” more civilised. In the play, Higgins says what that means for Eliza Doolittle."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#eliza-doolittle",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#eliza-doolittle",
+    "title": "carecodeconnect",
+    "section": "ELIZA DOOLITTLE",
+    "text": "ELIZA DOOLITTLE\n\n“You see this creature with her kerbstone English: the English that will keep her in the gutter to the end of her days. Well, sir, in three months I could pass that girl off as a duchess at an ambassador’s garden party.”\nHenry Higgins, professor of phonetics, in Shaw, Pygmalion (1913, Act I)"
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#my-fair-lady-trailer",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#my-fair-lady-trailer",
+    "title": "carecodeconnect",
+    "section": "ELIZA DOOLITTLE",
+    "text": "ELIZA DOOLITTLE\n\n\nSegue: Eliza Doolittle’s listeners judge her by her speech. Weizenbaum proposed experiments on when people find a machine’s words credible."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#credibility",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#credibility",
+    "title": "carecodeconnect",
+    "section": "THE ELIZA EFFECT",
+    "text": "THE ELIZA EFFECT\n\n“With ELIZA as the basic vehicle, experiments may be set up in which the subjects find it credible to believe that the responses which appear on his typewriter are generated by a human sitting at a similar instrument in another room.” (Weizenbaum 1966, 42)\n\n\n“The whole issue of the credibility (to humans) of machine output demands investigation.” (Weizenbaum 1966, 42)\n\n\n“ELIZA shows, if nothing else, how easy it is to create and maintain the illusion of understanding, hence perhaps of judgment deserving of credibility. A certain danger lurks there.” (Weizenbaum 1966, 42–43)"
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#secretary",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#secretary",
+    "title": "carecodeconnect",
+    "section": "THE ELIZA EFFECT",
+    "text": "THE ELIZA EFFECT\n\n“Once my secretary, who had watched me work on the program for many months and therefore surely knew it to be merely a computer program, started conversing with it. After only a few interchanges with it, she asked me to leave the room.”\nWeizenbaum, Computer Power and Human Reason (1976, 6)"
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#computer-power",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#computer-power",
+    "title": "carecodeconnect",
+    "section": "THE ELIZA EFFECT",
+    "text": "THE ELIZA EFFECT\n\n\n\n\n\n“My own shock was administered not by any important political figure espousing his philosophy of science, but by some people who insisted on misinterpreting a piece of work I had done.” (Weizenbaum 1976, 2)\n\n\n“What I had not realized is that extremely short exposures to a relatively simple computer program could induce powerful delusional thinking in quite normal people.” (Weizenbaum 1976, 7)\n\n\n“they can explain the computer’s intellectual feats only by bringing to bear the single analogy available to them, that is, their model of their own capacity to think.” (Weizenbaum 1976, 10)"
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#eliza-effect",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#eliza-effect",
+    "title": "carecodeconnect",
+    "section": "THE ELIZA EFFECT",
+    "text": "THE ELIZA EFFECT\n\n\n\n\n\n“our more general tendency to treat responsive computer programs as more intelligent than they really are. Very small amounts of interactivity cause us to project our own complexity onto the undeserving object.”\nTurkle, Life on the Screen (1995, 101)\n\n\n\nSegue: Turkle says people project onto the program. Garfinkel, who worked with ELIZA in 1967 and 1968, studied how people make sense of it."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#garfinkel-eliza",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#garfinkel-eliza",
+    "title": "carecodeconnect",
+    "section": "THE ELIZA EFFECT AS ACCOMPLISHMENT",
+    "text": "THE ELIZA EFFECT AS ACCOMPLISHMENT\n\n“the ELIZA effect was a human social achievement” (p. 2716)\n\n\n“what ELIZA does is to furnish what I’m calling one half of any part”\nGarfinkel, in discussion (p. 2724)\n\n\nTrust Conditions “participants treat each other as competent unless they show otherwise” (p. 2718)\n\n(Eisenmann et al. 2024)\n\nGarfinkel and ELIZA: Garfinkel worked with ELIZA in 1967 and 1968 with collaborators of Weizenbaum. The first and third quotations are the authors’ account of Garfinkel. The second is Garfinkel speaking.\nAccomplishment: ELIZA supplies one half of an exchange. The person does the work of making sense of it. Weizenbaum wrote of “delusional thinking” (1976, p. 7). Garfinkel asked how people do it.\nTrust Conditions: Each person assumes that the others follow the same rules and are competent, until trouble shows otherwise. This is not trust in a product. With ELIZA, people carry on making sense until that fails (p. 2729).\nSegue: With ELIZA, the person at the typewriter does the work of making sense. In a Wizard of Oz study, a hidden person does part of the work too."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#wizard-of-oz",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#wizard-of-oz",
+    "title": "carecodeconnect",
+    "section": "THE WIZARD OF OZ",
+    "text": "THE WIZARD OF OZ\n\n\n\n\n\n“experimental participants are given the impression that they are interacting with a program that understands English as well as another human would… The experimenter, acting as ‘Wizard’, surreptitiously intercepts communications between participant and program, supplying answers and new inputs as needed”\nKelley (1983, 193), quoted in Pelikan et al. (2025)\n\n“Exactly so! I am a humbug.” W. W. Denslow, 1900\n\n\nSegue: In a Wizard of Oz study, participants do not know that a person is supplying the answers. Weizenbaum said that ELIZA, too, was made from tricks."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#con-man",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#con-man",
+    "title": "carecodeconnect",
+    "section": "THE CON MAN",
+    "text": "THE CON MAN\n\n“I took all my tricks, put them in a bundle, and started this ELIZA business.”\n“So the consistent theme here is that I’m fundamentally a con man.” (Ciston et al. 2026, 50, 48)\n\n\n“once a particular program is unmasked, once its inner workings are explained in language sufficiently plain to induce understanding, its magic crumbles away” (Weizenbaum 1966, 36)\n\n\nSources: All three are Weizenbaum’s words. The first was said to Crevier. The second is from an interview (Weizenbaum 1975, 6). Inventing ELIZA quotes both."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#forerunner",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#forerunner",
+    "title": "carecodeconnect",
+    "section": "THE CON MAN",
+    "text": "THE CON MAN\n\n“in a way, that was a forerunner to my later ELIZA, to establish my status as a charlatan or con man. But the other side of the coin is that I freely stated it. The idea was to create the powerful illusion that the computer was intelligent. I went to considerable trouble in the chapter to explain that there wasn’t much behind the scenes, that the machine wasn’t thinking. I explained the strategy well enough that anybody could write that program, which is the same thing I did with ELIZA.” (Crevier 1993, 133; quoted in Ciston et al. 2026, 47)\n\n\nSource: Weizenbaum, in Crevier’s book, p. 133, as quoted in Inventing ELIZA, p. 47. “That” is the article “How to Make a Computer Appear Intelligent”, about a five-in-a-row game.\nSegue: Weizenbaum wanted to explain the program so that its magic would go. Others took up the idea of a program that acts as a person, in teaching and in therapy."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#mavis-beacon",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#mavis-beacon",
+    "title": "carecodeconnect",
+    "section": "AFTER ELIZA: MAVIS BEACON",
+    "text": "AFTER ELIZA: MAVIS BEACON\n\n\n\n\n\nMavis Beacon Teaches Typing, 1987\nTyping software from The Software Toolworks. The teacher, Mavis Beacon, is a fictional character, modelled by Renée L’Espérance.\n\n“makes use of the Eliza effect by personifying the interactions” (Ciston et al. 2026, 249)\n\nBox cover, via Wikipedia. Macintosh version 2.0, Internet Archive\n\n\nMavis Beacon: Les Crane came up with the character. She was named after the singer Mavis Staples, and her beacon is a guiding light. Her likeness is that of the Haitian-born model Renée L’Espérance (Ciston et al. 2026, 249).\nSegue: Mavis Beacon gives a typing program a teacher’s name. Others wanted to use programs like ELIZA in therapy itself."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#parry",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#parry",
+    "title": "carecodeconnect",
+    "section": "AFTER ELIZA: COLBY AND PARRY",
+    "text": "AFTER ELIZA: COLBY AND PARRY\n\n\n\nDOCTOR Tell me your problems.\nPARRY People get on my nerves sometimes.\nDOCTOR I am not sure I understand you fully.\nPARRY You should pay more attention.\nDOCTOR Suppose you should pay more attention.\nPARRY You’re entitled to your own opinion.\n\nPARRY meets DOCTOR, 18 September 1972 (Cerf 1973)\n\nKenneth Colby, psychiatrist, Stanford\n1966 Colby, Watt and Gilbert propose an ELIZA-like program as therapy\n1972 PARRY simulates a paranoid patient\n\n“Joe [Weizenbaum] … objected strongly to using computers for therapy.” Colby, in (Ciston et al. 2026, 52)\n\n\n\nKenneth Colby: A psychiatrist at Stanford who saw ELIZA as a possible treatment. Colby developed MAD-DOCTOR, which was influenced by ELIZA. Colby says the two had spent many hours discussing talk-therapy programs, and that Colby contributed many of ELIZA’s responses (p. 52).\nThe dispute: Colby says Weizenbaum saw the 1966 paper in 1965 and wrote its section on ELIZA, so could not have been “shocked” by it. Weizenbaum came to see this use as a misappropriation. This is Colby’s account (p. 52).\nPARRY and DOCTOR: PARRY plays the patient and a version of DOCTOR plays the therapist. The lines are the start of the session, as published by Vint Cerf in 1973. The line about ending input with a period is left out. Neither program understands the other.\nSegue: Colby wanted to automate therapy in 1966. The next program reached the public fifty years later."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#woebot",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#woebot",
+    "title": "carecodeconnect",
+    "section": "AFTER ELIZA: WOEBOT",
+    "text": "AFTER ELIZA: WOEBOT\n\n\n\nHi, I'm Woebot\nI'm ready to listen, 24/7. No couches, no meds, no childhood stuff. Just strategies to improve your mood. And the occasional dorky joke.\n\n\nWoebot, 2017–2025\nA chatbot app for mental health, based on cognitive behavioural therapy.\nWoebot website, June 2018. Internet Archive\n\n\nWoebot: A chatbot app based on cognitive behavioural therapy, founded by the psychologist Alison Darcy. The app opened in 2017 and closed in 2025. It is the kind of use Weizenbaum objected to, although it did not grow out of ELIZA’s code.\nSegue: Weizenbaum objected to using computers for therapy. The next slides explain how a builder of programs came to criticise the field."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#shift",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#shift",
+    "title": "carecodeconnect",
+    "section": "FROM BUILDER TO CRITIC",
+    "text": "FROM BUILDER TO CRITIC\n\n“The knowledge of behavior of German academics during the Hitler time weighed on me very heavily. I was born in Germany, I couldn’t relax and sit by and watch [MIT] behaving in the same way.”\n\n\n“Weizenbaum marked his public declaration of independence from the ‘artificial intelligentsia,’ including his colleagues back at MIT.”\n\n(Ciston et al. 2026, 53, 55)\n\nSources: The first quotation is Weizenbaum (p. 53). The second is the authors of Inventing ELIZA (p. 55).\nSegue: Weizenbaum compared MIT with German universities under Hitler. The 1976 book sets out the argument, starting with the difference between judgement and calculation."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#judgment",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#judgment",
+    "title": "carecodeconnect",
+    "section": "JUDGEMENT AND CALCULATION",
+    "text": "JUDGEMENT AND CALCULATION\n\n“[They] did not judge; they calculated.”\nHannah Arendt on Pentagon policymakers, quoted in Weizenbaum (1976, 14)\n\n\n“I combat the imperialism of instrumental reason, not reason.”\nWeizenbaum (1976, 256)\n\n\n“The alternative to the kind of rationality that sees the solution to world problems in psychotechnology is not mindlessness. It is reason restored to human dignity, to authenticity, to self-esteem, and to individual autonomy.”\nWeizenbaum (1976, 255)\n\n\nArendt: Weizenbaum quotes Hannah Arendt, Crises of the Republic (1972), on people who made and carried out policy in the Pentagon.\nInstrumental reason: Reasoning about how to reach an end without asking whether the end is right. Weizenbaum draws on Max Horkheimer (pp. 252–254). It can decide, but it cannot choose (p. 259).\nPsychotechnology: The psychologist Kenneth B. Clark’s word, from the title of a 1971 article. Clark proposed giving tranquillisers to world leaders, and said the only alternative to rational thinking is mindlessness. Weizenbaum is answering Clark (pp. 254–255).\nRationality and logicality: Weizenbaum’s own phrase is the “rationality-logicality equation” (p. 16): people have come to take rationality to be the same as logic (p. 13). Human dilemmas, and even wars, then look like problems to be solved. Weizenbaum does not credit this phrase to Arendt. Inventing ELIZA says Arendt’s critique of rationality as calculation influenced Weizenbaum’s thinking (p. 287).\nSegue: Weizenbaum wants reason that includes judgement. The next slides say what judgement involves, and which decisions should stay with people."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#choosing",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#choosing",
+    "title": "carecodeconnect",
+    "section": "JUDGEMENT AND CALCULATION",
+    "text": "JUDGEMENT AND CALCULATION\n\n“Instrumental reason can make decisions, but there is all the difference between deciding and choosing.”\nWeizenbaum (1976, 259)\n\n\n“the difference between a mechanical act and an authentically human one is that the latter terminates at a node whose decisive parameter is not ‘Because you told me to,’ but ‘Because I chose to.’”\nWeizenbaum (1976, 260)"
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#decisions",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#decisions",
+    "title": "carecodeconnect",
+    "section": "JUDGEMENT AND CALCULATION",
+    "text": "JUDGEMENT AND CALCULATION\n\n“Computers can make judicial decisions, computers can make psychiatric judgments … The point is that they ought not be given such tasks.”\nWeizenbaum (1976, 227)\n\n\n“since we do not now have any ways of making computers wise, we ought not now to give computers tasks that demand wisdom.”\nWeizenbaum (1976, 227)\n\n\n“there are some human functions for which computers ought not to be substituted … Respect, understanding, and love are not technical problems.”\nWeizenbaum (1976, 270)\n\n\nSegue: Weizenbaum argues that some tasks ought not to be given to computers, even if computers can do them. Some colleagues in AI disagreed."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#intelligentsia",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#intelligentsia",
+    "title": "carecodeconnect",
+    "section": "THE ARTIFICIAL INTELLIGENTSIA",
+    "text": "THE ARTIFICIAL INTELLIGENTSIA\n\n“The dream of the artificial intelligentsia—a happy phrase the world owes to Dr. Louis Fein—is, of course, to bring into the world ‘machines that think, that learn, and that create’”\nWeizenbaum (1976, 179)\n\n\n“The achievements of the artificial intelligentsia are mainly triumphs of technique.”\nWeizenbaum (1976, 229)"
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#mccarthy-review",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#mccarthy-review",
+    "title": "carecodeconnect",
+    "section": "THE ARTIFICIAL INTELLIGENTSIA",
+    "text": "THE ARTIFICIAL INTELLIGENTSIA\n\n“This moralistic and incoherent book uses computer science and technology as an illustration to support the view promoted by Lewis Mumford, Theodore Roszak, and Jacques Ellul, that science has led to an immoral view of man and the world.”\nMcCarthy, “An Unreasonable Book” (1976)\n\n\nJohn McCarthy: An AI researcher at Stanford and one of the authors of the Dartmouth proposal.\nSegue: McCarthy rejected the book. Other researchers have tried to combine technical work with criticism of it."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#critical-practice",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#critical-practice",
+    "title": "carecodeconnect",
+    "section": "CRITICAL TECHNICAL PRACTICE",
+    "text": "CRITICAL TECHNICAL PRACTICE\n\n“one foot planted in the craft work of design and the other foot planted in the reflexive work of critique” (Agre 1997b, 155)\n\n“Toward a Critical Technical Practice” (1997) Agre’s account of trying to reform AI from inside. AI’s words, such as “planning”, are precise as programs and vague as claims about people.\nComputation and Human Experience (1997) AI treats the mind as a space apart from the world. Agre starts instead from everyday interaction, and builds programs to learn from where they fail. Criticism becomes part of technical work (Agre 1997a).\n\nPhilip Agre: Trained in AI at MIT. Agre read Heidegger and Garfinkel to find words for what was wrong with AI’s methods.\nArticle: The vagueness of AI’s vocabulary is on p. 142, routine interaction instead of problem solving in the mind on p. 149, and “complex engagement, not a clean break” on p. 151.\nBook: Defines critical technical practice as one where critical reflection is part of the practice itself (p. xii). It calls the mind-apart view mentalism and the alternative interactionism (p. 24, chapter 3). Its program Pengi plays a video game by improvising. Agre says critical tools should be “not hammers but scalpels” (p. 24).\nAgre on Weizenbaum: Agre says Weizenbaum rejects AI’s idea of rationality on ethical grounds, but largely accepts that it can be built (p. 20). Agre questions it on technical grounds too.\nSegue: Agre asks builders to be critics of their own work. I now turn to the ELIZA effect in large language models."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#eliza-effect-now",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#eliza-effect-now",
+    "title": "carecodeconnect",
+    "section": "THE ELIZA EFFECT NOW",
+    "text": "THE ELIZA EFFECT NOW\n\n\n“We propose repositioning anthropomorphism as a design variable”\n\n(So et al. 2026, 1, fig. 1), CC BY 4.0\n\nUser awareness (vertical axis): How far the interface lets users see the LLM as a sociotechnical system, made from human labour, infrastructure and data. High awareness means the interface encourages users to acknowledge the system beneath it. Low awareness means the interface conceals the system’s processes. It describes what the interface shows, not how clever the user is (So et al. 2026, fig. 1).\nAnthropomorphism (horizontal axis): Low, high, then “hyper”, which is human-like enough to be uncanny. A marks current LLMs: high anthropomorphism and low awareness. B marks the wider range of metaphors the authors want, all with high awareness.\nSegue: If anthropomorphism is a design variable, then designers choose how much of it to use. Weizenbaum wrote about what builders should refuse, and what they should ask themselves."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#what-not-to-build",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#what-not-to-build",
+    "title": "carecodeconnect",
+    "section": "HOW TO BUILD",
+    "text": "HOW TO BUILD\n\n“I would put all projects that propose to substitute a computer system for a human function that involves interpersonal respect, understanding, and love in the same category.”\n“simply obscene”: Weizenbaum (1976, 268–69)\n\n\n“that which can easily be seen to have irreversible and not entirely foreseeable side effects”\nWeizenbaum (1976, 270)\n\n\n“their products are, after all, the results of human choices”\nWeizenbaum (1976, 273)"
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#how-to-build",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#how-to-build",
+    "title": "carecodeconnect",
+    "section": "HOW TO BUILD",
+    "text": "HOW TO BUILD\n\n“I urge the introduction of ethical thought into science planning.”\nWeizenbaum (1976, 256)\n\n\n“What do I actually do? What is the final application and use of the products of my work?” and ultimately, “am I content or ashamed to have contributed to this use?”\nWeizenbaum, “Not Without Us” (1986, 4)\n\n\n“We speak so spectacularly and so readily of computer systems that understand, that see, decide, make judgments”\nWeizenbaum, “Not Without Us” (1986, 4)\n\n\n“Weizenbaum is advocating to make code legible”\nInventing ELIZA (2026, 262)\n\n\nSegue: Weizenbaum asks builders what their work is finally used for. The authors of Inventing ELIZA turn this into lessons for now."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#next-steps-eliza",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#next-steps-eliza",
+    "title": "carecodeconnect",
+    "section": "NEXT STEPS",
+    "text": "NEXT STEPS\n\nWhat not to compute “what problems should and should not be solved computationally” (p. 287)\nLook for what’s missing “whose labor they invisibly incorporate” (p. 290)\nChallenge understanding “we must interrogate their underlying assumptions” (p. 290)\nImagine alternative futures “we need not accept current trajectories of AI development as inevitable” (p. 291)\nTransparency “the demand that corporations cooperate with users for more agency” (p. 292)\nLiteracy “deep, interdisciplinary literacy with the latest, largest AI systems” (p. 292)\n\n(Ciston et al. 2026)\n\nWhat not to compute: The authors turn “uncomputable” from a technical limit into an ethical choice: which tasks to keep off limits, even if they can be done (p. 287).\nLook for what’s missing: Users supply much of the meaning. Ask what systems omit, who they exclude, and whose data is used without consent (pp. 289–290).\nChallenge understanding: A program that works is not necessarily an accurate account of the world (p. 290).\nImagine alternative futures: ELIZA ran other scripts, such as poetry and mathematics. Chat need not be the only interface (p. 291).\nTransparency and literacy: Access to code is not enough. People also need to understand the systems and have agency over them (p. 292). The authors call for new methods, institutional arrangements and regulation (p. 286).\nSegue: The authors ask what should and should not be computed. Weizenbaum put that question in 1976."
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#next-steps",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#next-steps",
+    "title": "carecodeconnect",
+    "section": "NEXT STEPS",
+    "text": "NEXT STEPS\n\n“the relevant issues are neither technological nor even mathematical; they are ethical. They cannot be settled by asking questions beginning with ‘can.’ The limits of the applicability of computers are ultimately statable only in terms of oughts.”\nWeizenbaum (1976, 227)"
+  },
+  {
+    "objectID": "posts/eliza-weizenbaum/slides/presentation.html#resources",
+    "href": "posts/eliza-weizenbaum/slides/presentation.html#resources",
+    "title": "carecodeconnect",
+    "section": "RESOURCES",
+    "text": "RESOURCES\nWeizenbaum Institute: ELIZA exhibition; digital exhibition on Joseph Weizenbaum (in German); About Joseph Weizenbaum\nDocumentaries: Weizenbaum. Rebel at Work (Holzinger and Haas, 2007; trailer from the film-maker); Plug & Pray (Schanze, 2010; trailer); Seeking Mavis Beacon (Jones, 2024; trailer)\nBASIC listing: elizagen.org archive, Jeff Shrager, edited by Steve North. The BBC Micro screen is a reconstruction. Commas are left out of the input, because BASIC treats them as separators.\nLive ELIZA: rupertl/eliza-ctss, Weizenbaum’s code released under CC0, running on CTSS on the s709 IBM 7094 emulator (MIT licence), compiled to WebAssembly. Source and changes.\nBASIC interpreter: Matrix Brandy BASIC VI 1.23.6, a BBC BASIC interpreter (GPL v2), compiled to WebAssembly with Emscripten 3.1.64. Licence, source and changes.\n\n\nAgre, Philip E. 1997a. Computation and Human Experience. Cambridge University Press.\n\n\nAgre, Philip E. 1997b. “Toward a Critical Technical Practice: Lessons Learned in Trying to Reform AI.” In Social Science, Technical Systems, and Cooperative Work: Beyond the Great Divide, edited by Geoffrey C. Bowker, Susan Leigh Star, William Turner, and Les Gasser. Erlbaum.\n\n\nAhn, Luis von, Benjamin Maurer, Colin McMillen, David Abraham, and Manuel Blum. 2008. “reCAPTCHA: Human-Based Character Recognition via Web Security Measures.” Science 321 (5895): 1465–68. https://doi.org/10.1126/science.1160379.\n\n\nCerf, Vinton. 1973. PARRY Encounters the DOCTOR. {RFC} No. 439. Network Working Group. https://www.rfc-editor.org/rfc/rfc439.\n\n\nCiston, Sarah, David M. Berry, Anthony C. Hay, et al. 2026. Inventing ELIZA: How the First Chatbot Shaped the Future of AI. Software Studies. MIT Press.\n\n\nCrevier, Daniel. 1993. AI: The Tumultuous History of the Search for Artificial Intelligence. Basic Books.\n\n\nEisenmann, Clemens, Jakub Mlynář, Jason Turowetz, and Anne W. Rawls. 2024. “‘Machine down’: Making Sense of Human–Computer Interaction—Garfinkel’s Research on ELIZA and LYRIC from 1967 to 1969 and Its Contemporary Relevance.” AI & Society 39: 2715–33. https://doi.org/10.1007/s00146-023-01793-z.\n\n\nGarfinkel, Harold. 1967. Studies in Ethnomethodology. Prentice-Hall.\n\n\nGoffman, Erving. 1963. Stigma: Notes on the Management of Spoiled Identity. Prentice-Hall.\n\n\nHodges, Andrew. 2014. Alan Turing: The Enigma. Princeton University Press.\n\n\nKelley, J. F. 1983. “An Empirical Methodology for Writing User-Friendly Natural Language Computer Applications.” Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI ’83), 193–96. https://doi.org/10.1145/800045.801609.\n\n\nLane, Rupert, Anthony Hay, Arthur Schwarz, David M. Berry, and Jeff Shrager. 2025. ELIZA Reanimated: The world’s first chatbot restored on the world’s first time sharing system. http://arxiv.org/abs/2501.06707v1.\n\n\nMcCarthy, John. 1976. An Unreasonable Book. SIGART Newsletter 58 (June 1976), pp. 4–13 (item shared with Kuipers and Weizenbaum reply); also Stanford AI Lab Memo AIM-291, Nov 1976. https://www-formal.stanford.edu/jmc/reviews/weizenbaum/weizenbaum.html.\n\n\nMcCarthy, John, Marvin L. Minsky, Nathaniel Rochester, and Claude E. Shannon. 1955. A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence. http://jmc.stanford.edu/articles/dartmouth/dartmouth.pdf.\n\n\nPelikan, Hannah R. M., Fanjun Bu, and Wendy Ju. 2025. “The People Behind the Robots: How Wizards Wrangle Robots in Public Deployments.” CHI ’25. https://doi.org/10.1145/3706598.3713237.\n\n\nShaw, Bernard. 1913. Pygmalion.\n\n\nShrager, Jeff. 2024. ELIZA Reinterpreted: The World’s First Chatbot Was Not Intended as a Chatbot at All.\n\n\nSo, Jianna, Connie Cheng, and Sonia Krishna Murthy. 2026. “Beyond Anthropomorphism: A Spectrum of Interface Metaphors for LLMs.” Extended Abstracts of the 2026 CHI Conference on Human Factors in Computing Systems (CHI EA ’26). https://doi.org/10.1145/3772363.3798591.\n\n\nStrippel, Christian. 2026. Myths and Criticism of Artificial Intelligence: Joseph Weizenbaum. Weizenbaum Institute.\n\n\nTuring, Alan M. 1950. “Computing Machinery and Intelligence.” Mind LIX (236): 433–60. https://doi.org/10.1093/mind/LIX.236.433.\n\n\nTurkle, Sherry. 1995. Life on the Screen: Identity in the Age of the Internet. Simon & Schuster.\n\n\nWeizenbaum, Joseph. 1966. “ELIZA—a Computer Program for the Study of Natural Language Communication Between Man and Machine.” Communications of the ACM 9 (1): 36–45.\n\n\nWeizenbaum, Joseph. 1967. “Contextual Understanding by Computers.” Communications of the ACM 10 (8): 474–80.\n\n\nWeizenbaum, Joseph. 1975. Interview by Pamela McCorduck. Pamela McCorduck Collection, Carnegie Mellon University Archives.\n\n\nWeizenbaum, Joseph. 1976. Computer Power and Human Reason: From Judgment to Calculation. W. H. Freeman.\n\n\nWeizenbaum, Joseph. 1986. “Not Without Us.” ACM SIGCAS Computers and Society 16 (2–3): 2–7. https://doi.org/10.1145/15483.15484."
+  },
+  {
+    "objectID": "talks.html",
+    "href": "talks.html",
+    "title": "Talks",
+    "section": "",
+    "text": "ELIZA’s Warning: Joseph Weizenbaum’s lessons for the age of generative AI\n\n\n\nELIZA\n\nhistory of AI\n\ntalks\n\n\n\nIn 1966 Joseph Weizenbaum published ELIZA, a program that “makes natural language conversation with a computer possible”. This talk runs ELIZA live, shows why it was a research platform and not a chatbot, and follows Weizenbaum from builder to critic. It asks what the ELIZA effect, and Weizenbaum’s question of what computers ought not to do, mean for people who build generative AI now.\nView the scrolling presentation\n\n\n\n\n\nDec 1, 2026\n\n\n\n\n\n\n\nIn Praise of Documentation: Tools, Tips & Techniques for Literate Programming in the AI Age\n\n\n\ndocumentation\n\ntalks\n\n\n\n\n\n\n\n\n\nMar 1, 2026\n\n\n\n\n\nNo matching items\n\n\n  RSS. Follow new posts in a feed reader: click the\n   RSS \n  icon in the site header, or subscribe with this URL:\n  https://www.carecodeconnect.io/talks.xml"
   }
 ]

@@ -1,8 +1,13 @@
 ---
 title: "ELIZA's Warning: Joseph Weizenbaum's lessons for the age of generative AI"
 date: "2026-12-01"
-categories: [ELIZA, history of AI]
-draft: true
+categories: [ELIZA, history of AI, talks]
+description: |
+  In 1966 Joseph Weizenbaum published ELIZA, a program that "makes natural language conversation with a computer possible". This talk runs ELIZA live, shows why it was a research platform and not a chatbot, and follows Weizenbaum from builder to critic. It asks what the ELIZA effect, and Weizenbaum's question of what computers ought not to do, mean for people who build generative AI now.
+
+  [View the scrolling presentation](/posts/eliza-weizenbaum/slides/presentation.html)
 ---
 
-You can explore the [scrolling presentation for this talk](slides/presentation.html).
+## The talk
+
+You can explore the [scrolling presentation for this talk](slides/presentation.html). Two versions of ELIZA run live in it: Jeff Shrager's BASIC version, and Weizenbaum's original code on an emulated IBM 7094.

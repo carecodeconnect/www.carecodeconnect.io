@@ -10,6 +10,7 @@ listing:
   type: default
   fields: [title, description, date, categories]
   feed: true
+  max-description-length: 1000
 ---
 
 ::: {#talks-listing}
@@ -22,4 +23,7 @@ listing:
   icon in the site header, or subscribe with this URL:
   <a href="https://www.carecodeconnect.io/talks.xml"><code>https://www.carecodeconnect.io/talks.xml</code></a>
 </p>
+```
+```{=html}
+<style>.listing-description a[href$="presentation.html"] { text-decoration: underline !important; color: var(--bs-link-color, #198754) !important; }</style>
 ```
