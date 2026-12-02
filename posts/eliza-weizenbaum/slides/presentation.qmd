@@ -6,7 +6,7 @@ pagetitle: "ELIZA's Warning: Joseph Weizenbaum's lessons for the age of generati
 draft: true
 resources:
   - "basic/*"
-bibliography: ../../eliza-literature-review/refs.bib
+bibliography: refs.bib
 format:
   revealjs:
     theme: black

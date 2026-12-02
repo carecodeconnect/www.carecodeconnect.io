@@ -13,7 +13,7 @@ The deck has a title, two ELIZA demos and resources, but no argument joining the
 - Question "world's first chatbot": ELIZA simulates a specific institutional interaction, the Rogerian interview. Briefly introduce Carl Rogers.
 - Place the two existing demos in this sequence.
 
-**Open:** the brief ended at "key theme", so no key theme is set beyond the aim above.
+**Key theme:** trust, passing and the credibility of AI.
 
 ## Capabilities
 
@@ -27,4 +27,4 @@ None.
 
 ## Impact
 
-`slides/presentation.qmd`, a new `slides/images/`, `teletype.css` if figures need styling, and `../eliza-literature-review/refs.bib`.
+`slides/presentation.qmd`, a new `slides/images/`, `teletype.css` if figures need styling, and `slides/refs.bib`.

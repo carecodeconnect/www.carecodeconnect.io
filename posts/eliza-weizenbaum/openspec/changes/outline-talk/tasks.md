@@ -2,14 +2,14 @@
 
 ## 1. Decide
 
-- [ ] 1.1 Author: complete "key theme"
+- [x] 1.1 Author: key theme is trust, passing and the credibility of AI
 - [ ] 1.2 Author: confirm running order and minutes
 - [ ] 1.3 Author: supply Next Steps content
 
 ## 2. Sources
 
 - [ ] 2.1 Check every unchecked quotation in design.md and find printed pages
-- [ ] 2.2 Add hodges2014enigma and any missing sources (Automata Studies, Rogers) to refs.bib
+- [ ] 2.2 Add any missing sources (Automata Studies, Rogers) to refs.bib
 - [ ] 2.3 Check Weizenbaum's dates and emigration against a second source
 
 ## 3. Images

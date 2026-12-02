@@ -14,4 +14,5 @@ context: |
   ELIZA on CTSS. No Lisp or Emacs versions. Never invent program output.
   The author writes the script, and does all merges and pushes. The agent commits as it goes
   on the talk branch. Nothing is pushed until there is a first draft.
-  Sources are cited from ../eliza-literature-review/refs.bib. Unchecked claims are marked.
+  Sources are cited from slides/refs.bib. The literature reviews are working notes: never commit
+  or push them. Unchecked claims are marked.

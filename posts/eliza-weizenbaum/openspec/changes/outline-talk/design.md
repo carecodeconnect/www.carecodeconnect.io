@@ -8,7 +8,7 @@ Source PDFs are held locally, outside the repo. Literature review page numbers a
 
 **Goals:** a running order with sourced quotations and images.
 
-**Non-Goals:** writing the script (the author does that), new demos, sections on Weizenbaum's later critique until the key theme is settled.
+**Non-Goals:** writing the script (the author does that), new demos, sections on Weizenbaum's later critique.
 
 ## Decisions
 
@@ -30,6 +30,17 @@ Source PDFs are held locally, outside the repo. Literature review page numbers a
 | 12 | Next Steps | 2 | To be written |
 
 The order is thematic: Turing (1950) comes after Dartmouth (1955). The notes should say so.
+
+### Key theme: trust, passing, credibility
+
+Proposed thread; interpretation, for the author to confirm:
+
+- Dartmouth: to "simulate" intelligence. What would make the simulation credible?
+- Automata Studies: Turing's definition turns on deceiving a questioner.
+- Imitation game: passing as a test. Turing's life: passing as a condition of being accepted.
+- ELIZA: plausibility comes partly from the person. Weizenbaum 1967, p. 1 of the PDF (unchecked): "The human speaker will contribute much to clothe ELIZA's responses in vestments of plausibility."
+- Rogerian interview: an institutional role that makes knowing almost nothing credible.
+- Next Steps: what this asks of trust in generative AI.
 
 ### Quotations
 
@@ -67,4 +78,3 @@ Copeland and Proudfoot (p. 19) say the man-imitates-woman game is "frequently mi
 - Twelve sections in 30 minutes is tight. Cut the BASIC opening first.
 - White scans on a black deck will glare. Try dimming or inverting before altering the scans.
 - Licence details are as listed by Commons; scan reuse of Dartmouth and Princeton pages has not been cleared.
-- `hodges2014enigma` is not in the ELIZA `refs.bib`; it is in the Turing reviews' files.

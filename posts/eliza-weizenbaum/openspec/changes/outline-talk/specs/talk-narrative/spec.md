@@ -27,6 +27,13 @@ The talk SHALL argue that ELIZA aimed to change the interface with the machine t
 - **WHEN** Overview and the ELIZA aims section are shown
 - **THEN** both state this aim, the latter in Weizenbaum's words
 
+### Requirement: Key theme
+The talk SHALL develop trust, passing and the credibility of AI as its key theme.
+
+#### Scenario: Theme carried through
+- **WHEN** the talk moves through the imitation game, ELIZA and Next Steps
+- **THEN** each relates its material to trust, passing or credibility
+
 ### Requirement: Original pages
 Dartmouth SHALL be shown as an image of the original typescript page and Automata Studies as an image of its title page.
 
