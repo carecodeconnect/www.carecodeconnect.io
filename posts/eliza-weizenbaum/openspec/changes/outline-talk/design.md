@@ -62,6 +62,10 @@ Checked against the PDF in this planning pass:
 - Weizenbaum 1976, printed pages read from OCR of the scan: 3 (parody), 6 (secretary), 7 (delusional thinking), 10 (single analogy), 13 (logicality), 196 (hubris), 200 (computable), 207 (nothing at all), 227 (wisdom).
 - *Inventing ELIZA* p. 45 (trickster), p. 47 (Weizenbaum in Crevier, p. 133: "my status as a charlatan or con man. But the other side of the coin is that I freely stated it."), p. 48 (McCorduck interview, "con man"). P. 47 also calls ERMA's hidden programmer a "Wizard of Oz" technique.
 - *Inventing ELIZA* pp. 47-50 (con context): ERMA, Datamation article, yes/no trick, "tricks... in a bundle" (Crevier), checked in the PDF. The text does not say Weizenbaum hid the ERMA programmer.
+- Added and checked: 1966 p. 36 (magic, scan); 1976 pp. 179, 229, 255, 256, 259, 260, 270 (scan OCR); *Inventing ELIZA* pp. 53, 55, 58, 262; Agre 1997 (author's copy, PDF p. 20); Crawford p. 118; Turkle, Second Self, 2004 acknowledgments.
+- McCarthy's "moralistic and incoherent" is in the version on his Stanford site, not in the 3-page PDF held.
+- The 1975 McCorduck interview and Crevier p. 133 are cited through *Inventing ELIZA* (notes 19-21); originals not seen.
+- Agre cites Weizenbaum; no source found says Weizenbaum shaped Agre's work.
 - "Artificial intelligentsia" is Louis Fein's phrase, credited by Weizenbaum.
 - Goffman 1963, p. 42 (PDF 51); Garfinkel 1967, pp. 136-137 (PDF 76, scan read by eye).
 - Turkle 1995, printed p. 101 (PDF 103; the literature review gives the PDF page).

@@ -205,11 +205,19 @@ Alan Turing, 1951. Elliott & Fry
 
 1976 *Computer Power and Human Reason*
 
+1981 Co-founds Computer Professionals for Social Responsibility
+
+1984 Co-founds FIfF in Germany
+
+1988 Emeritus at MIT. Norbert Wiener Award
+
 1996 Moves back to Berlin
+
+2001 Grand Cross of the Order of Merit
 
 2008 Dies in Germany
 
-[@ciston2026inventing, pp. 45--56]. Photo 1982, Rochester Institute of Technology
+[@ciston2026inventing, pp. 45--56; @strippel2026myths, pp. 71--75]. Photo 1982, Rochester Institute of Technology
 :::
 :::
 
@@ -416,45 +424,135 @@ window.addEventListener('load', function () {
 ::: {.notes}
 :::
 
-## THE CON MAN {#con-man .quotes}
+## THE CON MAN {#con-man .quotes .tight}
 
 > "So the consistent theme here is that I'm fundamentally a con man."
 >
-> Weizenbaum to McCorduck, quoted in *Inventing ELIZA* [-@ciston2026inventing, p. 48]
+> Weizenbaum [-@weizenbaum1975interview, p. 6], in *Inventing ELIZA* [-@ciston2026inventing, p. 48]
 
 > "my status as a charlatan or con man. But the other side of the coin is that I freely stated it."
 >
-> Weizenbaum to Crevier, quoted in *Inventing ELIZA* [-@ciston2026inventing, p. 47]
+> Weizenbaum, in Crevier [-@crevier1993ai, p. 133]
 
-> "Weizenbaum felt compelled to reveal the trick."
+> "once a particular program is unmasked, once its inner workings are explained in language sufficiently plain to induce understanding, its magic crumbles away"
 >
-> *Inventing ELIZA* [-@ciston2026inventing, p. 48]
+> Weizenbaum [-@weizenbaum1966eliza, p. 36]
 
 ::: {.notes}
 :::
 
-## JUDGMENT AND CALCULATION {#judgment .quotes}
+## FROM BUILDER TO CRITIC {#shift .quotes .tight}
+
+> "The knowledge of behavior of German academics during the Hitler time weighed on me very heavily. I was born in Germany, I couldn't relax and sit by and watch [MIT] behaving in the same way."
+>
+> Weizenbaum, quoted in *Inventing ELIZA* [-@ciston2026inventing, p. 53]
+
+> "Weizenbaum marked his public declaration of independence from the 'artificial intelligentsia,' including his colleagues back at MIT."
+>
+> *Inventing ELIZA* [-@ciston2026inventing, p. 55]
+
+::: {.notes}
+:::
+
+## JUDGMENT AND CALCULATION {#judgment .quotes .tight}
 
 > "his vision of rationality tragically twisted so as to equate it with logicality."
 >
 > Weizenbaum [-@weizenbaum1976computer, p. 13]
 
-> "since we do not now have any ways of making computers wise, we ought not now to give computers tasks that demand wisdom."
+> "It is reason restored to human dignity, to authenticity, to self-esteem, and to individual autonomy."
 >
-> Weizenbaum [-@weizenbaum1976computer, p. 227]
+> Weizenbaum [-@weizenbaum1976computer, p. 255]
+
+> "I combat the imperialism of instrumental reason, not reason."
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 256]
 
 ::: {.notes}
 :::
 
-## THE ARTIFICIAL INTELLIGENTSIA {#intelligentsia .quotes}
+## JUDGMENT AND CALCULATION {#choosing .quotes .tight}
 
-> "there is nothing at all which humans know that cannot, at least in principle, be somehow made accessible to computers."
+> "Instrumental reason can make decisions, but there is all the difference between deciding and choosing."
 >
-> The proposition Weizenbaum attributes to them [-@weizenbaum1976computer, p. 207]
+> Weizenbaum [-@weizenbaum1976computer, p. 259]
 
-> "life is what is computable and only that."
+> "the difference between a mechanical act and an authentically human one is that the latter terminates at a node whose decisive parameter is not 'Because you told me to,' but 'Because I chose to.'"
 >
-> The theories that "have hypnotized the artificial intelligentsia" [@weizenbaum1976computer, p. 200]
+> Weizenbaum [-@weizenbaum1976computer, p. 260]
+
+::: {.notes}
+:::
+
+## JUDGMENT AND CALCULATION {#decisions .quotes .tight}
+
+> "Computers can make judicial decisions, computers can make psychiatric judgments ... The point is that they ought not be given such tasks."
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 227]
+
+> "since we do not now have any ways of making computers wise, we ought not now to give computers tasks that demand wisdom."
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 227]
+
+> "there are some human functions for which computers ought not to be substituted ... Respect, understanding, and love are not technical problems."
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 270]
+
+::: {.notes}
+:::
+
+## THE ARTIFICIAL INTELLIGENTSIA {#intelligentsia .quotes .tight}
+
+> "The dream of the artificial intelligentsia---a happy phrase the world owes to Dr. Louis Fein---is, of course, to bring into the world 'machines that think, that learn, and that create'"
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 179]
+
+> "The achievements of the artificial intelligentsia are mainly triumphs of technique."
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 229]
+
+> "What do judges know that we cannot tell a computer?"
+>
+> McCarthy, as reported by Weizenbaum [-@weizenbaum1976computer, p. 207]
+
+::: {.notes}
+:::
+
+## THE ARTIFICIAL INTELLIGENTSIA {#mccarthy-review .quotes .tight}
+
+> "This moralistic and incoherent book uses computer science and technology as an illustration to support the view promoted by Lewis Mumford, Theodore Roszak, and Jacques Ellul, that science has led to an immoral view of man and the world."
+>
+> McCarthy, ["An Unreasonable Book"](https://www-formal.stanford.edu/jmc/reviews/weizenbaum/weizenbaum.html) [-@mccarthy1976unreasonable]
+
+::: {.notes}
+:::
+
+## CRITICAL TECHNICAL PRACTICE {#critical-practice .quotes .tight}
+
+> "one foot planted in the craft work of design and the other foot planted in the reflexive work of critique"
+>
+> Agre, MIT AI Lab PhD 1988 [-@agre1997toward]
+
+**Sherry Turkle**, MIT: names Weizenbaum among "early guides to important issues" [@turkle2005second]
+
+**Kate Crawford**: "He must---it is as simple as this---think of what he is actually doing." Weizenbaum, quoted in [@crawford2021atlas, p. 118]
+
+::: {.notes}
+:::
+
+## HOW TO BUILD {#how-to-build .quotes .tight}
+
+> "The construction of reliable computer software awaits, not so much results of research in computer science, but rather a deeper theoretical understanding of the human condition."
+>
+> Weizenbaum, quoted in *Inventing ELIZA* [-@ciston2026inventing, p. 58]
+
+> "We speak so spectacularly and so readily of computer systems that understand, that see, decide, make judgments"
+>
+> Weizenbaum, on euphemism, quoted in *Inventing ELIZA* [-@ciston2026inventing, p. 58]
+
+> "Weizenbaum is advocating to make code legible"
+>
+> *Inventing ELIZA* [-@ciston2026inventing, p. 262]
 
 ::: {.notes}
 :::
