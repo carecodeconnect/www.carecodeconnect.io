@@ -5,7 +5,6 @@ body,.reveal,.reveal-viewport{background:#000!important;color:#fff}
 .reveal,.reveal h1,.reveal h2,.reveal p,.reveal li{font-family:'Courier Prime','Courier New',Courier,monospace;color:#fff}
 .reveal h1,.reveal h2{font-weight:400;text-transform:none;font-size:1.5em;line-height:1.2}
 .reveal .title-slide-plain h1{text-align:left;max-width:860px;margin:0 auto;text-shadow:.07em .05em 0 rgba(255,255,255,.25)}
-.reveal #eliza-demo h2{text-align:center}
 .reveal a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
 .reveal section.terminal>h2{display:none}
 .tty{--w:1000px;--f:calc(var(--w)/56);width:var(--w);margin:0 auto;position:relative;text-align:left}
@@ -42,16 +41,15 @@ body,.reveal,.reveal-viewport{background:#000!important;color:#fff}
 
 .reveal blockquote{width:auto;margin:.6em 0;padding:0 0 0 .8em;background:none;box-shadow:none;border-left:2px solid #777;font-style:normal;text-align:left;font-size:28px;line-height:1.35}
 .reveal #computer-power blockquote{font-size:22px}
-.reveal #eliza-demo>p{font-size:30px}
-.reveal :is(#dartmouth,#weizenbaum-eliza) p{font-size:18px;text-align:center;margin:.3em 0}
-.reveal :is(#dartmouth,#weizenbaum-eliza) img{max-height:510px;width:auto;margin:0 auto;display:block}
+.reveal #dartmouth p{font-size:18px;text-align:center;margin:.3em 0}
+.reveal #dartmouth img{max-height:510px;width:auto;margin:0 auto;display:block}
 .ctss{width:1040px;margin:0 auto;text-align:left;background-color:var(--paper);background-image:radial-gradient(circle,#000 3.2px,transparent 3.7px),radial-gradient(circle,#000 3.2px,transparent 3.7px);background-size:30px 24px;background-position:left top,right top;background-repeat:repeat-y;padding:0 36px;box-sizing:border-box;border-bottom:35px solid #26323a;border-radius:0 0 6px 6px}
 .reveal .ctss pre{all:unset;display:block;height:440px;overflow:auto;scrollbar-width:none;white-space:pre-wrap;font:19.5px/1.5 'Courier Prime',monospace;color:var(--ink);padding:14px 0 0;box-sizing:border-box}
 .ctss input{width:100%;box-sizing:border-box;font:19.5px/1.5 'Courier Prime',monospace;background:none;color:var(--ink);border:0;border-top:1px dashed #8a8d86;padding:8px 0;outline:0}
 .ctss:focus-within{box-shadow:0 0 0 2px #fff}
 .reveal .portrait p{font-size:22px;text-align:left;margin:.35em 0}
 .reveal .portrait blockquote p{font-size:24px}
-.reveal .overview-list{columns:2;break-inside:avoid;column-gap:40px;display:block;width:100%;margin:0;padding-left:2em;box-sizing:border-box;font-size:24px;line-height:1.9;text-align:left}
+.reveal .overview-list{display:block;width:fit-content;margin:0 auto;padding-left:2em;box-sizing:border-box;font-size:32px;line-height:1.9;text-align:left}
 .reveal .overview-list a{text-decoration:none}
 .reveal #computer-power h2{font-size:1.25em}
 .reveal #computer-power img{max-height:500px;width:auto}
@@ -61,5 +59,15 @@ body,.reveal,.reveal-viewport{background:#000!important;color:#fff}
 .reveal .tight>p{font-size:25px;text-align:left;line-height:1.35}
 .reveal #weizenbaum .column p{font-size:20px;margin:.22em 0}
 .reveal #platform p{font-size:23px;margin:.45em 0}
-.reveal #impact .column p{font-size:20px}
+.reveal #impact .column p{font-size:18px}
 .reveal #impact .column{padding-right:20px;box-sizing:border-box}
+.reveal #weizenbaum .bio-source{margin:28px 0 0}
+.reveal #weizenbaum .bio-source p{margin-left:0}
+.reveal #platform ul{display:block;width:100%;margin:0;padding-left:1.2em;box-sizing:border-box;text-align:left}
+.reveal #platform li{font-size:23px;line-height:1.35}
+.reveal #platform li p{line-height:1.35}
+.reveal #eliza-aims .column:first-child{padding-right:20px;box-sizing:border-box}
+.reveal #eliza-aims .column:first-child p{font-size:18px}
+.reveal #eliza-aims .column img{width:100%;height:auto;margin:0}
+.reveal #impact .column img{margin:0 6px 0 0;vertical-align:bottom;max-width:none}
+.reveal #impact .column img{margin-bottom:6px}

@@ -13,3 +13,10 @@ Downloaded unmodified from Wikimedia Commons on 2026-12-02. Licences are as stat
 - `captcha.png`: Cloudflare "Are you a robot?" check, screenshot by the author, 30 November 2026.
 - `woebot-darcy-2021.jpg`: Alison Darcy, Woebot Health, 2021. Photo Harry Murphy / Web Summit, CC BY 2.0, resized. <https://commons.wikimedia.org/wiki/File:2021_-_Centre_Stage_HM1_8059_(51650046759).jpg>
 - `mavis-jones-2024.jpg`: Jazmin Renée Jones at the premiere of *Seeking Mavis Beacon*, 2024. Photo Frank Schulenburg, CC BY-SA 4.0, resized. <https://commons.wikimedia.org/wiki/File:Sundance_Film_Festival_2024_-_Seeking_Mavis_Beacon_-_Jazmin_Ren%C3%A9e_Jones-104A2172.jpg>
+- `woebot-screenshot-2021.jpg`: Figure 1 of Darcy et al., JMIR Formative Research 5(5):e27868, 2021. CC BY 4.0. Originally published in JMIR Formative Research (https://formative.jmir.org). <https://pmc.ncbi.nlm.nih.gov/articles/PMC8150389>
+- `mavis-beacon-screenshot.jpg`: Mavis Beacon Teaches Typing, Windows version, year not stated. TechRepublic, 2012, via Wikipedia, 161x119. Non-free (fair use on Wikipedia); rights to publish not cleared. <https://en.wikipedia.org/wiki/File:Mavis-Beacon-Teaches-Typing-screenshot.jpg>
+- `woebot-sud-2021.jpg`: Figure 2 of Prochaska et al., Journal of Medical Internet Research 23(3):e24850, 2021. CC BY 4.0. <https://pmc.ncbi.nlm.nih.gov/articles/PMC8074987>
+- `mavis-beacon-atari-1987.png`: Atari ST, screen reads Copyright 1987 The Software Toolworks. Internet Archive. In copyright; rights to publish not cleared. <https://archive.org/details/atarist-hd-gemdos-gemdrive-mavbttyp>
+- `mavis-beacon-apple2.jpg`: Apple II, screen reads Copyright 1988. Internet Archive. In copyright; not cleared. <https://archive.org/details/a2woz_Mavis_Beacon_Teaches_Typing_1987_The_Software_Toolworks_Disk_1_of_4>
+- `mavis-beacon-mac.png`: Macintosh version 2.0. Internet Archive. In copyright; not cleared. <https://archive.org/details/MavisBeaconMacintosh>
+- Not used on a slide now: `woebot-darcy-2021.jpg`, `mavis-jones-2024.jpg`, `carl-rogers.jpg`.

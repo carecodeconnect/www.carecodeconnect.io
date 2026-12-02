@@ -74,6 +74,13 @@ document.querySelectorAll('.run').forEach(function (run) {
         rows(r[0]).forEach(add); add('?');
       });
     };
+    // If focus has strayed (a click on the margin, say), typing brings it back. Space and arrows still move the deck.
+    window.addEventListener('keydown', function (e) {
+      if (self !== top || !field || !asking || e.ctrlKey || e.altKey || e.metaKey || document.activeElement === field) return;
+      if (Reveal.getCurrentSlide() !== run.closest('section') || Reveal.isOverview() || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+      if (!/^[^ ]$/.test(e.key) && e.key !== 'Backspace') return;
+      field.focus({ preventScroll: true }); e.stopPropagation();   // the key's default action now types into the field
+    }, true);
     field.addEventListener('keydown', function (e) {
       if (/^Page/.test(e.key)) { e.preventDefault(); e.stopPropagation(); field.blur(); e.key === 'PageDown' ? Reveal.next() : Reveal.prev(); return; }
       e.stopPropagation();

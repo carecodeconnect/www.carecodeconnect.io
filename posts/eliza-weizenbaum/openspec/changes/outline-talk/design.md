@@ -25,7 +25,6 @@ Source PDFs are held locally, outside the repo. Literature review page numbers a
 | 7 | Weizenbaum | 2 | Portrait |
 | 8 | ELIZA's aims, 1966 | 3 | "Striking form of Turing's test" after the Turing slides and before the ELIZA introduction; other quotations |
 | 9 | "World's first chatbot"? | 2 | Phrase, then qualification |
-| 10 | Carl Rogers | 1 | Portrait |
 | 11 | ELIZA DEMO | 3 | 1965 photo, MAD-SLIP and research quotation, live ELIZA |
 | 12 | The name: Weizenbaum, Pygmalion, My Fair Lady | 2 | Quotations, trailer |
 | 13 | THE ELIZA EFFECT | 2 | Secretary, 1976 cover and quotations, Turkle, Wizard of Oz, con man |

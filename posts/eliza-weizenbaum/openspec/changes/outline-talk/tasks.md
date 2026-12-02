@@ -9,7 +9,7 @@
 ## 2. Sources
 
 - [ ] 2.1 Check every unchecked quotation in design.md and find printed pages
-- [ ] 2.2 Add any missing sources (Rogers) to refs.bib
+- [x] 2.2 Rogers source no longer needed; Carl Rogers slide removed
 - [x] 2.3 Weizenbaum's dates checked against the Weizenbaum Institute booklet, pp. 71-75
 
 ## 3. Images
@@ -24,7 +24,7 @@
 - [x] 4.3 Imitation game; Weizenbaum's quotation follows the Turing slides
 - [x] 4.3a Turing's life
 - [ ] 4.3b Confirm rights to the 1965 photo, scans and cover before publishing
-- [x] 4.4 Weizenbaum, ELIZA's aims, chatbot question, Rogers
+- [x] 4.4 Weizenbaum, ELIZA's aims, chatbot question (Rogers slide removed)
 - [x] 4.4a PASSING, THE ELIZA EFFECT, book slide, ELIZA DEMO text (script notes empty)
 - [x] 4.4b ELIZA name and Pygmalion slides
 - [x] 4.4c My Fair Lady before/after: shown by the trailer; still removed

@@ -107,27 +107,25 @@ Jeff Shrager wrote this BASIC ELIZA in 1973. *Creative Computing* published it i
 13. You are afraid of me.
 14. My father is afraid of everybody.
 15. Bullies.
+
+**Segue:** That was a later version of ELIZA, written in BASIC. This talk is about the original program and the person who wrote it.
 :::
 
 ## OVERVIEW {#overview}
 
 ```{=html}
-<ol class="overview-list"></ol>
-<script>
-// Section titles are read from the slides, so this list always matches them.
-window.addEventListener('load', function () {
-  var ol = document.querySelector('.overview-list'), seen = {}, on = false;
-  document.querySelectorAll('.reveal .slides section[id]').forEach(function (s) {
-    var h = s.querySelector(':scope > h2'); if (s.id === 'overview') { on = true; return; } if (s.id === 'resources') on = false;
-    var t = h && h.textContent.trim(); if (!on || !t || seen[t]) return; seen[t] = 1;
-    var li = document.createElement('li'), a = document.createElement('a'); a.href = '#/' + s.id; a.textContent = t; li.append(a); ol.append(li);
-  });
-  Reveal.layout();
-});
-</script>
+<ol class="overview-list">
+<li><a href="#/dartmouth">Artificial intelligence and “passing”</a></li>
+<li><a href="#/weizenbaum">Weizenbaum and ELIZA</a></li>
+<li><a href="#/eliza-live">ELIZA demo</a></li>
+<li><a href="#/eliza-name">Pygmalion and the ELIZA effect</a></li>
+<li><a href="#/impact">From builder to critic</a></li>
+<li><a href="#/eliza-effect-now">The ELIZA effect now</a></li>
+</ol>
 ```
 
 ::: {.notes}
+**Segue:** I start with artificial intelligence in 1955, eleven years before Weizenbaum published ELIZA.
 :::
 
 ## ARTIFICIAL INTELLIGENCE {#dartmouth}
@@ -137,6 +135,7 @@ window.addEventListener('load', function () {
 Dartmouth proposal, 31 August 1955 [@new_dartmouth1955]
 
 ::: {.notes}
+**Segue:** The Dartmouth proposal treats intelligence as something a machine can simulate. Five years earlier, Turing had asked how a person would judge a machine's answers.
 :::
 
 ## THE IMITATION GAME {#imitation-game .quotes .portrait}
@@ -157,9 +156,10 @@ Alan Turing, 1951. Elliott & Fry
 :::
 
 ::: {.notes}
+**Segue:** In Turing's game a man tries to be taken for a woman, and then a machine takes the man's part. Sociologists call being taken for something in this way "passing".
 :::
 
-## PASSING {#passing .quotes}
+## "PASSING" {#passing .quotes}
 
 > "the management of undisclosed discrediting information about self ... in brief, 'passing.'"
 >
@@ -170,15 +170,19 @@ Alan Turing, 1951. Elliott & Fry
 > Garfinkel, *Studies in Ethnomethodology* [-@new_garfinkel, pp. 136--137]
 
 ::: {.notes}
+**Agnes:** "Her" is Agnes, the name Garfinkel gives a young woman who came to the UCLA clinic in 1958. She was raised as a boy, lived as a woman, and sought surgery. Garfinkel studied the work she did every day to be accepted as a woman. He believed she was intersex. She later said she had taken estrogen since she was a child, and she is now usually described as a trans woman.
+
+**Goffman:** A sociologist who studied how people manage what others know about them.
 :::
 
-## PASSING {#turing-life .quotes}
+## "PASSING" {#turing-life .quotes}
 
 > "Like any homosexual man, he was living an imitation game, not in the sense of conscious play-acting, but by being accepted as a person that he was not."
 >
 > Hodges, *Alan Turing: The Enigma* [-@hodges2014enigma, pp. 163--164]
 
 ::: {.notes}
+**Segue:** For Goffman, Garfinkel and Hodges, passing is something people do. The next slide shows a test where people have to pass as human to a machine.
 :::
 
 ## THE TURING TEST {#captcha .quotes .tight}
@@ -197,6 +201,7 @@ Alan Turing, 1951. Elliott & Fry
 > Weizenbaum [-@weizenbaum1966eliza, p. 42]
 
 ::: {.notes}
+**Segue:** Weizenbaum saw that some people took ELIZA for a human. The next slides say who Weizenbaum was and what ELIZA was for.
 :::
 
 ## JOSEPH WEIZENBAUM {#weizenbaum .quotes .portrait}
@@ -226,25 +231,43 @@ Alan Turing, 1951. Elliott & Fry
 
 2001 Grand Cross of the Order of Merit
 
-2008 Dies in Germany
+2008 Buried in [Weißensee Jewish Cemetery](https://en.wikipedia.org/wiki/Wei%C3%9Fensee_Cemetery), Berlin
 
+::: {.bio-source}
 [@ciston2026inventing, pp. 45--56; @strippel2026myths, pp. 71--75]. Photo 1982, Rochester Institute of Technology
 :::
 :::
-
-::: {.notes}
 :::
 
-## ELIZA {#eliza-aims .quotes}
+::: {.notes}
+**FIfF:** Forum InformatikerInnen für Frieden und gesellschaftliche Verantwortung, the Forum of Computer Professionals for Peace and Social Responsibility. A German association of people in computing who examine the social effects of their work, including its military uses.
 
+**Segue:** ELIZA came three years after Weizenbaum joined Project MAC at MIT. These are the aims set out in the 1966 paper.
+:::
+
+## ELIZA {#eliza-aims .quotes .portrait}
+
+::: {.columns}
+::: {.column width="45%"}
+![](images/weizenbaum-eliza-1965.jpg){alt="Joseph Weizenbaum typing at a terminal while a journalist watches and a camera films"}
+
+Weizenbaum (centre) shows ELIZA to Thomas von Randow (right), 1965. Image archive of *Weizenbaum. Rebel at Work*
+:::
+::: {.column width="55%"}
 > "ELIZA is a program which makes natural language conversation with a computer possible." [@weizenbaum1966eliza, p. 36]
 
 > "ELIZA shows, if nothing else, how easy it is to create and maintain the illusion of understanding, hence perhaps of judgment deserving of credibility. A certain danger lurks there." [@weizenbaum1966eliza, pp. 42--43]
+:::
+:::
 
 ::: {.notes}
+**Thomas von Randow:** A German mathematician and science journalist.
+
 ELIZA is not a chatbot.
 
 ELIZA is not an acronym. MAD-SLIP is: Michigan Algorithm Decoder, Symmetric List Processor. ELIZA is a human, female name, and the name begins the anthropomorphism.
+
+**Segue:** The paper describes a program for conversation and warns about its credibility. Today ELIZA is usually described in another way, as the first chatbot.
 :::
 
 ## "THE WORLD'S FIRST CHATBOT" {#first-chatbot .quotes}
@@ -254,67 +277,27 @@ ELIZA is not an acronym. MAD-SLIP is: Michigan Algorithm Decoder, Symmetric List
 > "Weizenbaum did not intend to invent the chatbot" [@shrager2024eliza, p. 1]
 
 ::: {.notes}
+**Segue:** Weizenbaum chose the psychiatric interview because one speaker can seem to know almost nothing. DOCTOR, the script for that interview, is only one part of ELIZA.
 :::
 
 ## ELIZA IS NOT A CHATBOT {#platform .quotes .context}
 
-**A research platform** "to build a platform for research into human-machine conversation" [@shrager2024eliza, p. 1]
+- **A research platform** "to build a platform for research into human-machine conversation" [@shrager2024eliza, p. 1]
 
-**Many scripts** DOCTOR is one. Others: YAPYAP, SPACKS, ARITHM, FIGURE [@ciston2026inventing, pp. 23--24]
+- **Many scripts** DOCTOR is one. Others: YAPYAP, SPACKS, ARITHM, FIGURE
 
-**Memory** A MEMORY rule stores what you say and brings it back later [@ciston2026inventing, p. 69]
+- **Memory** A MEMORY rule stores what you say and brings it back later
 
-**Context** "The script defines, so to speak, a global context" [@weizenbaum1967contextual, p. 478]
+- **Context** "The script defines, so to speak, a global context" [@weizenbaum1967contextual, p. 478]
 
-**Retrieval** "a system which already has access to a store of information ... and which ... can reveal both what it knows, i.e., behave as an information retrieval system, and where its knowledge ends" [@weizenbaum1966eliza, p. 43]
+- **Retrieval** "a system which already has access to a store of information ... and which ... can reveal both what it knows, i.e., behave as an information retrieval system, and where its knowledge ends" [@weizenbaum1966eliza, p. 43]
 
 ::: {.notes}
 The ports, like the BASIC one, keep DOCTOR and lose the rest. The 1967 ELIZA could "fetch new scripts from among an unlimited supply stored on a disk storage unit", compute, and store results (Weizenbaum 1967, p. 478).
 
 Retrieval was a goal for an augmented ELIZA. Calling it RAG-like is a comparison with now.
-:::
 
-## CARL ROGERS {#rogers .quotes .portrait}
-
-::: {.columns}
-::: {.column width="36%"}
-![](images/carl-rogers.jpg){alt="Drawing of Carl Rogers" height="480"}
-:::
-::: {.column width="64%"}
-> "play (I should really say parody) the role of a Rogerian psychotherapist engaged in an initial interview with a patient."
->
-> Weizenbaum [-@weizenbaum1976computer, p. 3]
-
-Drawing uploaded by [Didius](https://commons.wikimedia.org/wiki/File:Carl_Ransom_Rogers.jpg), [CC BY 2.5](https://creativecommons.org/licenses/by/2.5)
-:::
-:::
-
-::: {.notes}
-:::
-
-## ELIZA DEMO {#weizenbaum-eliza}
-
-![](images/weizenbaum-eliza-1965.jpg){alt="Joseph Weizenbaum typing at a terminal while a journalist watches and a camera films" height="600"}
-
-Weizenbaum (centre) shows ELIZA to Thomas von Randow (right), 1965. Image archive of *Weizenbaum. Rebel at Work*
-
-::: {.notes}
-:::
-
-## ELIZA DEMO {#eliza-demo}
-
-MAD-SLIP on CTSS, 1966
-
-> "With ELIZA as the basic vehicle, experiments may be set up in which the subjects find it credible to believe that the responses which appear on his typewriter are generated by a human sitting at a similar instrument in another room." [@weizenbaum1966eliza, p. 42]
-
-> "The whole issue of the credibility (to humans) of machine output demands investigation." [@weizenbaum1966eliza, p. 42]
-
-::: {.notes}
-This is the Compatible Time-Sharing System at MIT, the system ELIZA ran on, rebuilt and running on an emulated IBM 7094 [@arxiv_2501_06707v1]. Scroll, and it types.
-
-`r eliza` runs the program. Weizenbaum's MAD-SLIP code asks for a script by number. 100 is the script found with the original printout.
-
-The lowercase is a person. The capitals are the machine. There was no screen: both used the same typewriter [@weizenbaum1966eliza].
+**Segue:** ELIZA was a platform that ran scripts. Next I show the original code running DOCTOR.
 :::
 
 ## ELIZA DEMO {#eliza-live}
@@ -343,7 +326,7 @@ window.addEventListener('load', function () {
     w.postMessage(inp.value.replace(/[\u2018\u2019]/g, "'").replace(/[^ -~]/g, '') + '\r'); inp.value = '';
   });
   Reveal.configure({ keyboard: { 69: null } }); // E would switch to print view
-  function at(s) { if (/^(weizenbaum-eliza|eliza-demo|eliza-live)$/.test(s.id)) start(); if (s.id === 'eliza-live') inp.focus({ preventScroll: true }); }
+  function at(s) { if (/^(first-chatbot|platform|eliza-live)$/.test(s.id)) start(); if (s.id === 'eliza-live') inp.focus({ preventScroll: true }); }
   Reveal.on('slidechanged', function (e) { at(e.currentSlide); }); Reveal.on('ready', function (e) { at(e.currentSlide); });
   if (Reveal.isReady()) at(Reveal.getCurrentSlide());
 });
@@ -351,6 +334,23 @@ window.addEventListener('load', function () {
 ```
 
 ::: {.notes}
+**Commands:** wait for `READY.`, click the typing line below the paper if the cursor is not there, then type each line and press Enter.
+
+1. `login eliza`
+2. `eliza` (the password, when it prints `Password`)
+3. `r eliza` (when it prints a line starting with `R`, such as `R .050+.000`)
+4. `100` (when it asks `WHICH SCRIPT DO YOU WISH TO PLAY`)
+5. `Men are all alike.` Then press Enter again on an empty line to send it. Do this after every line you say to ELIZA, and keep each line under 72 characters.
+
+To stop ELIZA, press Ctrl and \\. To leave the slide, press Page Down.
+
+MAD-SLIP on CTSS, 1966. This is the Compatible Time-Sharing System at MIT, the system ELIZA ran on, rebuilt and running on an emulated IBM 7094 [@arxiv_2501_06707v1].
+
+Weizenbaum's MAD-SLIP code asks for a script by number. 100 is the script found with the original printout.
+
+The lowercase is a person. The capitals are the machine. There was no screen: both used the same typewriter [@weizenbaum1966eliza].
+
+**Segue:** The program we have just used has a person's name. Weizenbaum took it from a play.
 :::
 
 ## WHY "ELIZA"? {#eliza-name .quotes}
@@ -360,6 +360,7 @@ window.addEventListener('load', function () {
 > Weizenbaum [-@weizenbaum1966eliza, p. 36]
 
 ::: {.notes}
+**Segue:** Weizenbaum names Pygmalion, and says ELIZA can be made to "appear" more civilized. In the play, Higgins says what that means for Eliza Doolittle.
 :::
 
 ## ELIZA DOOLITTLE {#eliza-doolittle .quotes}
@@ -376,6 +377,16 @@ window.addEventListener('load', function () {
 ```{=html}
 <iframe data-src="https://www.youtube-nocookie.com/embed/ZJBM6qs22sE?rel=0" width="1000" height="563" style="border:0;display:block;margin:0 auto" title="My Fair Lady trailer" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
 ```
+
+::: {.notes}
+**Segue:** Eliza Doolittle's listeners judge her by her speech. Weizenbaum proposed experiments on when people find a machine's words credible.
+:::
+
+## THE ELIZA EFFECT {#credibility .quotes}
+
+> "With ELIZA as the basic vehicle, experiments may be set up in which the subjects find it credible to believe that the responses which appear on his typewriter are generated by a human sitting at a similar instrument in another room." [@weizenbaum1966eliza, p. 42]
+
+> "The whole issue of the credibility (to humans) of machine output demands investigation." [@weizenbaum1966eliza, p. 42]
 
 ::: {.notes}
 :::
@@ -421,6 +432,7 @@ window.addEventListener('load', function () {
 :::
 
 ::: {.notes}
+**Segue:** Turkle describes people projecting complexity onto a program. In the next example, the complexity is real, but it belongs to a hidden person.
 :::
 
 ## THE WIZARD OF OZ {#wizard-of-oz .quotes .portrait}
@@ -439,77 +451,70 @@ window.addEventListener('load', function () {
 :::
 
 ::: {.notes}
-:::
-
-## THE CON MAN {#con-context .quotes .context}
-
-**ERMA** A bank computer shown to the press, with a programmer hidden in a back room (p. 47)
-
-**"How to Make a Computer Appear Intelligent"** A five-in-a-row game that only seemed to think (p. 47)
-
-**The yes/no machine** Four or five lines of MAD. A hidden backspace gave the answer (p. 48)
-
-> "I took all my tricks, put them in a bundle, and started this ELIZA business."
->
-> Weizenbaum to Crevier, quoted in *Inventing ELIZA* [-@ciston2026inventing, p. 50]
-
-::: {.notes}
+**Segue:** In a Wizard of Oz study, participants do not know that a person is supplying the answers. Weizenbaum said that ELIZA, too, was made from tricks.
 :::
 
 ## THE CON MAN {#con-man .quotes .tight}
 
-> "So the consistent theme here is that I'm fundamentally a con man."
+> "I took all my tricks, put them in a bundle, and started this ELIZA business."
 >
-> Weizenbaum [-@weizenbaum1975interview, p. 6], in *Inventing ELIZA* [-@ciston2026inventing, p. 48]
+> "So the consistent theme here is that I'm fundamentally a con man." [@ciston2026inventing, pp. 50, 48]
 
-> "my status as a charlatan or con man. But the other side of the coin is that I freely stated it."
->
-> Weizenbaum, in Crevier [-@crevier1993ai, p. 133]
+> "my status as a charlatan or con man. But the other side of the coin is that I freely stated it." [@crevier1993ai, p. 133]
 
-> "once a particular program is unmasked, once its inner workings are explained in language sufficiently plain to induce understanding, its magic crumbles away"
->
-> Weizenbaum [-@weizenbaum1966eliza, p. 36]
+> "once a particular program is unmasked, once its inner workings are explained in language sufficiently plain to induce understanding, its magic crumbles away" [@weizenbaum1966eliza, p. 36]
 
 ::: {.notes}
+**Sources:** All four are Weizenbaum's words. The first was said to Crevier. The second is from an interview [@weizenbaum1975interview, p. 6]. *Inventing ELIZA* quotes both. The third is in Crevier's book.
+
+**Segue:** Weizenbaum wanted to explain the program so that its magic would go. Others took up the idea of a program that acts as a person, in therapy and in teaching.
 :::
 
 ## AFTER ELIZA {#impact .quotes .portrait}
 
 ::: {.columns}
 ::: {.column width="50%"}
-![](images/woebot-darcy-2021.jpg){alt="Alison Darcy of Woebot Health speaking at Web Summit, 2021" height="250"}
+![](images/woebot-screenshot-2021.jpg){alt="Screenshot of a Woebot conversation about bereavement" height="150"} ![](images/woebot-sud-2021.jpg){alt="Screenshots of Woebot for substance use disorders" height="150"}
 
 **Automated psychotherapy** Colby, 1966, to Woebot, 2017--2025
 
 "Joe ... objected strongly to using computers for therapy." Colby, in [@ciston2026inventing, p. 52]
 
-Alison Darcy, Woebot. Harry Murphy / Web Summit, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+Screenshots: [@darcy2021evidence, fig. 1; @prochaska2021therapeutic, fig. 2], [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 :::
 ::: {.column width="50%"}
-![](images/mavis-jones-2024.jpg){alt="Jazmin Renée Jones, director of Seeking Mavis Beacon, 2024" height="250"}
+![](images/mavis-beacon-atari-1987.png){alt="Mavis Beacon Teaches Typing: Atari ST title screen, copyright 1987" height="125"} ![](images/mavis-beacon-apple2.jpg){alt="Mavis Beacon Teaches Typing: Apple II title screen" height="125"} ![](images/mavis-beacon-mac.png){alt="Mavis Beacon Teaches Typing: Macintosh version 2.0 title screen" height="125"} ![](images/mavis-beacon-screenshot.jpg){alt="Mavis Beacon Teaches Typing: Windows version typing race" height="125"}
 
 **Mavis Beacon Teaches Typing**, 1987
 
 "makes use of the Eliza effect by personifying the interactions" [@ciston2026inventing, p. 249]
 
-Jazmin Renée Jones, director of *Seeking Mavis Beacon*. Frank Schulenburg, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+Screenshots: Atari ST, Apple II and Macintosh, Internet Archive; Windows, TechRepublic, via Wikipedia
 :::
 :::
 
 ::: {.notes}
+**Kenneth Colby:** A psychiatrist at Stanford who knew Weizenbaum and wanted to use a program like ELIZA for therapy. "Joe" is Weizenbaum. In the quotation, Colby is recalling that Weizenbaum objected to this use.
+
+**Woebot:** A chatbot app based on cognitive behavioural therapy, founded by the psychologist Alison Darcy. The app opened in 2017 and closed in 2025. It is the kind of use Weizenbaum objected to, although it did not grow out of ELIZA's code.
+
+**Mavis Beacon:** The typing teacher is a fictional character. Renée L'Espérance was the model on the box.
+
+**Segue:** Weizenbaum objected to using computers for therapy. The next slides explain how a builder of programs came to criticise the field.
 :::
 
 ## FROM BUILDER TO CRITIC {#shift .quotes .tight}
 
 > "The knowledge of behavior of German academics during the Hitler time weighed on me very heavily. I was born in Germany, I couldn't relax and sit by and watch [MIT] behaving in the same way."
->
-> Weizenbaum, quoted in *Inventing ELIZA* [-@ciston2026inventing, p. 53]
 
 > "Weizenbaum marked his public declaration of independence from the 'artificial intelligentsia,' including his colleagues back at MIT."
->
-> *Inventing ELIZA* [-@ciston2026inventing, p. 55]
+
+[@ciston2026inventing, pp. 53, 55]
 
 ::: {.notes}
+**Sources:** The first quotation is Weizenbaum (p. 53). The second is the authors of *Inventing ELIZA* (p. 55).
+
+**Segue:** Weizenbaum compared MIT with German universities under Hitler. The 1976 book sets out the argument, starting with the difference between judgment and calculation.
 :::
 
 ## JUDGMENT AND CALCULATION {#judgment .quotes .tight}
@@ -557,6 +562,7 @@ Jazmin Renée Jones, director of *Seeking Mavis Beacon*. Frank Schulenburg, [CC 
 > Weizenbaum [-@weizenbaum1976computer, p. 270]
 
 ::: {.notes}
+**Segue:** Weizenbaum argues that some tasks ought not to be given to computers, even if computers can do them. Some colleagues in AI disagreed.
 :::
 
 ## THE ARTIFICIAL INTELLIGENTSIA {#intelligentsia .quotes .tight}
@@ -583,6 +589,9 @@ Jazmin Renée Jones, director of *Seeking Mavis Beacon*. Frank Schulenburg, [CC 
 > McCarthy, ["An Unreasonable Book"](https://www-formal.stanford.edu/jmc/reviews/weizenbaum/weizenbaum.html) [-@mccarthy1976unreasonable]
 
 ::: {.notes}
+**John McCarthy:** An AI researcher at Stanford and one of the authors of the Dartmouth proposal.
+
+**Segue:** McCarthy rejected the book. Other researchers have tried to combine technical work with criticism of it.
 :::
 
 ## CRITICAL TECHNICAL PRACTICE {#critical-practice .quotes .tight}
@@ -596,6 +605,9 @@ Jazmin Renée Jones, director of *Seeking Mavis Beacon*. Frank Schulenburg, [CC 
 **Kate Crawford**: "He must---it is as simple as this---think of what he is actually doing." Weizenbaum, quoted in [@crawford2021atlas, p. 118]
 
 ::: {.notes}
+**Philip Agre:** Trained in AI at MIT, then wrote about how the field's technical ideas limit what it can see.
+
+**Segue:** Agre asks builders to be critics of their own work. I now turn to the ELIZA effect in large language models.
 :::
 
 ## THE ELIZA EFFECT NOW {#eliza-effect-now .quotes .tight}
@@ -609,6 +621,7 @@ Jazmin Renée Jones, director of *Seeking Mavis Beacon*. Frank Schulenburg, [CC 
 > So, Cheng and Murthy [-@so2026beyond, p. 2]
 
 ::: {.notes}
+**Segue:** If anthropomorphism is a design variable, then designers choose how much of it to use. Weizenbaum wrote about what builders should refuse, and what they should ask themselves.
 :::
 
 ## HOW TO BUILD {#what-not-to-build .quotes .tight}
@@ -643,6 +656,7 @@ Jazmin Renée Jones, director of *Seeking Mavis Beacon*. Frank Schulenburg, [CC 
 > *Inventing ELIZA* [-@ciston2026inventing, p. 262]
 
 ::: {.notes}
+**Segue:** Weizenbaum asks builders what their work is finally used for. The last quotation says what kind of question that is.
 :::
 
 ## NEXT STEPS {#next-steps .quotes}
@@ -659,7 +673,7 @@ Jazmin Renée Jones, director of *Seeking Mavis Beacon*. Frank Schulenburg, [CC 
 Weizenbaum Institute: [ELIZA exhibition](https://www.weizenbaum-institut.de/w-100/exhibition-eliza/); [digital exhibition on Joseph Weizenbaum](https://jw.weizenbaum-institut.de) (in German); [About Joseph Weizenbaum](https://www.weizenbaum-institut.de/en/institute/our-guiding-principles/about-joseph-weizenbaum/)
 
 
-Documentaries: [*Weizenbaum. Rebel at Work*](https://www.youtube.com/watch?v=6j6Qcyu96S4) (Holzinger and Haas, 2007; trailer from the film-maker); [*Plug & Pray*](https://www.youtube.com/watch?v=X1-2e484u1A) (Schanze, 2010; trailer)
+Documentaries: [*Weizenbaum. Rebel at Work*](https://www.youtube.com/watch?v=6j6Qcyu96S4) (Holzinger and Haas, 2007; trailer from the film-maker); [*Plug & Pray*](https://www.youtube.com/watch?v=X1-2e484u1A) (Schanze, 2010; trailer); [*Seeking Mavis Beacon*](https://www.youtube.com/watch?v=pUrO0blAJOk) (Jones, 2024; trailer)
 
 Session output: [rupertl/eliza-ctss](https://github.com/rupertl/eliza-ctss), Weizenbaum's code released under CC0. The login and the conversation come from two separate recorded runs.
 
