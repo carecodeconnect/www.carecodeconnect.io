@@ -28,6 +28,8 @@ format:
 
 ::: {.notes}
 This talk scrolls up and down, like paper feeding through a typewriter or text moving up a terminal. It does not go left to right like PowerPoint.
+
+This talk is an homage to Joseph Weizenbaum.
 :::
 
 ## {#basic-eliza .terminal}
