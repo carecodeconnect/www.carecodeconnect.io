@@ -66,6 +66,7 @@ Checked against the PDF in this planning pass:
 - McCarthy's "moralistic and incoherent" is in the version on his Stanford site, not in the 3-page PDF held.
 - The 1975 McCorduck interview and Crevier p. 133 are cited through *Inventing ELIZA* (notes 19-21); originals not seen.
 - Agre cites Weizenbaum; no source found says Weizenbaum shaped Agre's work.
+- "Not Without Us": ACM PDF blocked by a bot check, so the three-questions wording is from an unofficial web transcription; translations differ. Check against the SIGCAS PDF and add the page. So et al. 2026 checked in the PDF (pp. 1-3); a design provocation, no user study. CPHR pp. 268-273 checked in scan OCR.
 - "Artificial intelligentsia" is Louis Fein's phrase, credited by Weizenbaum.
 - Goffman 1963, p. 42 (PDF 51); Garfinkel 1967, pp. 136-137 (PDF 76, scan read by eye).
 - Turkle 1995, printed p. 101 (PDF 103; the literature review gives the PDF page).

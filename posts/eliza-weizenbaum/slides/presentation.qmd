@@ -542,15 +542,45 @@ window.addEventListener('load', function () {
 ::: {.notes}
 :::
 
+## THE ELIZA EFFECT NOW {#eliza-effect-now .quotes .tight}
+
+> "We propose repositioning anthropomorphism as a design variable"
+>
+> So, Cheng and Murthy [-@so2026beyond, p. 1]
+
+> "In LLMs, the metaphor has become the message"
+>
+> So, Cheng and Murthy [-@so2026beyond, p. 2]
+
+::: {.notes}
+:::
+
+## HOW TO BUILD {#what-not-to-build .quotes .tight}
+
+> "I would put all projects that propose to substitute a computer system for a human function that involves interpersonal respect, understanding, and love in the same category."
+>
+> "simply obscene": Weizenbaum [-@weizenbaum1976computer, pp. 268--269]
+
+> "that which can easily be seen to have irreversible and not entirely foreseeable side effects"
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 270]
+
+> "their products are, after all, the results of human choices"
+>
+> Weizenbaum [-@weizenbaum1976computer, p. 273]
+
+::: {.notes}
+:::
+
 ## HOW TO BUILD {#how-to-build .quotes .tight}
 
-> "The construction of reliable computer software awaits, not so much results of research in computer science, but rather a deeper theoretical understanding of the human condition."
+> "What do I actually do? What is the final application and use of my work? Am I content or ashamed to have contributed to this use?"
 >
-> Weizenbaum, quoted in *Inventing ELIZA* [-@ciston2026inventing, p. 58]
+> Weizenbaum, "Not Without Us" [-@weizenbaum1986not]
 
 > "We speak so spectacularly and so readily of computer systems that understand, that see, decide, make judgments"
 >
-> Weizenbaum, on euphemism, quoted in *Inventing ELIZA* [-@ciston2026inventing, p. 58]
+> Weizenbaum, "Not Without Us" [-@weizenbaum1986not], as quoted in So et al. [-@so2026beyond, p. 3]
 
 > "Weizenbaum is advocating to make code legible"
 >
