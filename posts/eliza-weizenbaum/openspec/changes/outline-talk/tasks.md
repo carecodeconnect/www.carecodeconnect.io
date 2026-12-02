@@ -31,6 +31,7 @@
 - [x] 4.4d Secretary and Wizard of Oz slides
 - [x] 4.4e Con man, judgment/calculation, artificial intelligentsia slides
 - [x] 4.4f Live MAD-SLIP ELIZA slide (CTSS on s709 in WebAssembly); recorded demo kept as fallback
+- [x] 4.4g My Fair Lady trailer embedded (YouTube; needs internet)
 - [x] 4.5 Place the demos and add Next Steps
 - [x] 4.6 Empty notes block on each new slide for the author's script
 

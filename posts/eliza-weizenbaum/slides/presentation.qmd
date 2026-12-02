@@ -494,6 +494,15 @@ Audrey Hepburn, 1964. *Movie Pictorial*, January 1965
 ::: {.notes}
 :::
 
+## {#my-fair-lady-trailer}
+
+```{=html}
+<iframe data-src="https://www.youtube-nocookie.com/embed/ZJBM6qs22sE?rel=0" width="1000" height="563" style="border:0;display:block;margin:0 auto" title="My Fair Lady trailer" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+```
+
+::: {.notes}
+:::
+
 ## THE ELIZA EFFECT {#eliza-effect .quotes}
 
 > "our more general tendency to treat responsive computer programs as more intelligent than they really are. Very small amounts of interactivity cause us to project our own complexity onto the undeserving object."
