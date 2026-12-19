@@ -35,5 +35,18 @@
   "members_inference_all": "A/B experimentation, Causal inference, Classical ML, Forecasting, Product analytics, Quant finance research, R, Research, Rust / C++ / Go, Statistics, Time series",
   "members_ground": "Stakeholder communication, Mentoring / leadership, Customer-facing, Developer advocacy & technical writing",
   "members_ground_all": "Customer-facing, Developer advocacy & technical writing, Mentoring / leadership, Stakeholder communication",
+  "n_regions": 7,
+  "n_leading_titles": 4,
+  "n_regions_led_by_data_scientist": 0,
+  "leader_share_min": 26,
+  "leader_share_max": 54,
+  "centre_second_title": "Data Scientist",
+  "centre_second_title_pct": 25,
+  "inference_only_title": "Data Analyst",
+  "inference_only_title_pct": 26,
+  "data_only_title": "Data Analyst",
+  "data_only_title_pct": 44,
+  "ground_min_region": 74,
+  "ground_min_title": 62,
   "ml_home": "Classical ML clusters here; deep learning and computer vision fall in the engineering group, with LLM work."
 }

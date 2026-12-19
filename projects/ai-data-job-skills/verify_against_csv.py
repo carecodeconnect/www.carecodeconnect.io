@@ -69,7 +69,9 @@ if "seniority" in df.columns:
     chk("sen_most_senior_pct", round(byfam.iloc[-1]))
     chk("sen_least_senior_family", byfam.index[0])
     chk("sen_least_senior_pct", round(byfam.iloc[0]))
-    chk("sen_family_spread", round(byfam.iloc[-1] - byfam.iloc[0]))
+    # the page prints both ends rounded, so the spread is the difference a reader
+    # can check from them, not the rounded difference of the unrounded ends
+    chk("sen_family_spread", round(byfam.iloc[-1]) - round(byfam.iloc[0]))
     ent = df.assign(e=df["seniority"].eq("entry")).groupby("family")["e"].mean().mul(100).sort_values()
     chk("sen_most_entry_family", ent.index[-1])
     chk("sen_most_entry_pct", round(ent.iloc[-1]))

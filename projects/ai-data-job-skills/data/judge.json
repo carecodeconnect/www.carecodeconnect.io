@@ -14,5 +14,7 @@
   "pool_ads_earlier_version": 1731,
   "required_threshold": 0.6,
   "second_model": "Claude Haiku 4.5",
-  "second_model_id": "claude-haiku-4-5-20251001"
+  "second_model_id": "claude-haiku-4-5-20251001",
+  "_tokens_comment": "input_tokens_per_ad_k is the mean of job_insights.input_tokens over every judged ad, in thousands (7,266 on 2026-12-19; the page had a typed 'about 6k'). From the second query in sql/judge.sql.",
+  "input_tokens_per_ad_k": 7
 }

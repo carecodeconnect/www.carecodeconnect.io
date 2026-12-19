@@ -64,6 +64,7 @@ REQ = [c for c in COLS if c.startswith("req_")]
 VOCAB = json.loads((DATA / "skills.json").read_text())
 VARS = dict(re.findall(r'^  (\w+): "(.*)"$', (WWW / "_variables.yml").read_text(), re.M))
 N = len(ROWS)
+MENTIONS = list(csv.DictReader((DATA / "skill-mentions.csv").open(encoding="utf-8")))
 
 
 class Vocabulary(unittest.TestCase):
@@ -224,6 +225,227 @@ class PageMatchesData(unittest.TestCase):
 
 
 @unittest.skipUnless((DOCS / "index.html").exists(), "site not rendered")
+class ProseClaims(unittest.TestCase):
+    """Sentences that make a claim in words, recomputed from the published files.
+
+    Added 2026-12-19 after a read of the page against the refreshed data found
+    wording that the figures no longer supported — chiefly "one title per
+    region" (no region has a majority title bar one, and Data Scientist leads
+    none) — and several typed names that had gone stale. Each test below
+    recomputes the fact a sentence rests on, so the sentence cannot outlive it.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.circ = json.loads((DATA / "circles-2026.json").read_text())
+        by_label = {s["label"]: s["id"] for s in VOCAB}
+        cls.groups = {}
+        for g in ("eng", "data", "inference", "ground"):
+            labels = cls.circ[f"members_{g}_all"].split(", ")
+            cls.groups[g] = ["req_" + by_label[x] for x in labels]
+        cls.fam = Counter(r["family"] for r in ROWS)
+        cls.qmd = (HERE / "index.qmd").read_text()
+
+    def v(self, name):
+        self.assertIn(name, VARS, f"jobskills.{name} is not in _variables.yml")
+        return VARS[name]
+
+    def has(self, row, g):
+        return any(row[c] == "1" for c in self.groups[g])
+
+    def regions(self):
+        out = {}
+        for r in ROWS:
+            k = "".join("1" if self.has(r, g) else "0" for g in ("eng", "data", "inference"))
+            out.setdefault(k, Counter())[r["family"]] += 1
+        return out
+
+    def test_the_groups_cover_the_vocabulary_once(self):
+        cols = [c for g in self.groups.values() for c in g]
+        self.assertEqual(sorted(cols), sorted(REQ))
+
+    def test_no_region_belongs_to_one_title(self):
+        reg = {k: c for k, c in self.regions().items() if k != "000"}
+        self.assertEqual(len(reg), int(self.v("c26_n_regions")))
+        lead = {k: c.most_common(1)[0] for k, c in reg.items()}
+        share = {k: 100 * n / sum(reg[k].values()) for k, (_, n) in lead.items()}
+        self.assertEqual(round(min(share.values())), int(self.v("c26_leader_share_min")))
+        self.assertEqual(round(max(share.values())), int(self.v("c26_leader_share_max")))
+        self.assertLess(max(share.values()), 67, 'the pages say no combination "belongs to" one title')
+        leaders = [t for t, _ in lead.values()]
+        self.assertEqual(len(set(leaders)), int(self.v("c26_n_leading_titles")))
+        n_ds = leaders.count("Data Scientist")
+        self.assertEqual(n_ds, int(self.v("c26_n_regions_led_by_data_scientist")))
+        self.assertIn("none" if n_ds == 0 else str(n_ds), self.v("c26_ds_leads"))
+        (a, na), (b, nb) = reg["111"].most_common(2)
+        tot = sum(reg["111"].values())
+        self.assertEqual((a, pct(na / tot)), (self.v("c26_centre_title"), self.v("c26_centre_title_pct")))
+        self.assertEqual((b, pct(nb / tot)),
+                         (self.v("c26_centre_second_title"), self.v("c26_centre_second_title_pct")))
+        t, n = lead["011"]
+        self.assertEqual((t, pct(n / sum(reg["011"].values()))),
+                         (self.v("c26_data_inference_title"), self.v("c26_data_inference_title_pct")))
+        self.assertEqual(share["011"], max(share.values()),
+                         'the page calls data-and-inference "the nearest thing to ownership"')
+
+    def test_regions_table_is_generated_and_included(self):
+        table = (HERE / "_regions-table.qmd").read_text()
+        self.assertIn("{{< include _regions-table.qmd >}}", self.qmd)
+        for k, c in self.regions().items():
+            t, n = c.most_common(1)[0]
+            self.assertRegex(table, rf"\| {re.escape(t)} \| {pct(n / sum(c.values()))}% \|")
+
+    def test_old_wording_is_gone(self):
+        both = self.qmd + (WWW / "projects.qmd").read_text()
+        for stale in ("One title per region", "one title per region", "belongs to a different title",
+                      "advertised under a different title", "backfill from a second source",
+                      "asked the same question independently", "not asking for more tools"):
+            self.assertNotIn(stale, both)
+
+    def test_communication_is_required_in_every_region_and_title(self):
+        reg = {}
+        for r in ROWS:
+            k = "".join("1" if self.has(r, g) else "0" for g in ("eng", "data", "inference"))
+            reg.setdefault(k, []).append(self.has(r, "ground"))
+        lo = min(100 * sum(v) / len(v) for k, v in reg.items() if k != "000")
+        self.assertEqual(round(lo), int(self.v("c26_ground_min_region")))
+        self.assertGreater(lo, 50)
+        by_t = {}
+        for r in ROWS:
+            by_t.setdefault(r["family"], []).append(self.has(r, "ground"))
+        lo_t = min(100 * sum(v) / len(v) for v in by_t.values())
+        self.assertEqual(round(lo_t), int(self.v("c26_ground_min_title")))
+        self.assertGreater(lo_t, 50)
+
+    def test_family_list_is_complete_and_adds_up(self):
+        parts = dict(re.match(r"(.+) ([\d,]+)$", x).groups() for x in self.v("families_list").split(", "))
+        self.assertEqual({k: int(n.replace(",", "")) for k, n in parts.items()}, dict(self.fam))
+        self.assertEqual(sum(self.fam.values()), N)
+
+    def test_rarest_titles_exclude_the_late_admitted_one(self):
+        late = {f for f in self.fam if f"admitted_month_{key(f)}" in VARS}
+        self.assertIn("AI Automation", late)
+        order = sorted((f for f in self.fam if f not in late), key=lambda f: self.fam[f])
+        self.assertEqual(set(order[:2]), {self.v("rarest_a"), self.v("rarest_b")})
+        self.assertIn("Among the titles collected for the whole window", self.qmd)
+
+    def test_seniority_sentences(self):
+        sp = {}
+        for r in ROWS:
+            sp.setdefault(r["family"], []).append(r["seniority"] in ("senior", "staff_principal", "leadership"))
+        rate = {f: 100 * sum(v) / len(v) for f, v in sp.items()}
+        order = sorted(rate, key=rate.get)
+        self.assertEqual(int(self.v("sen_family_spread")), round(rate[order[-1]]) - round(rate[order[0]]),
+                         "the spread must be the difference of the two rounded ends printed beside it")
+        majority = [f for f in order if rate[f] >= 50]
+        self.assertEqual(len(majority), int(self.v("sen_n_majority_senior")))
+        # "the exceptions are A and B" is only the bottom two while exactly two fall short
+        self.assertEqual(len(rate) - len(majority), 2)
+        self.assertEqual(set(re.split(", | and ", self.v("sen_bottom2_families"))), set(order[:2]))
+        self.assertEqual(set(re.split(", | and ", self.v("sen_top3_families"))), set(order[-3:]))
+
+    def test_what_climbs_with_level(self):
+        lo = [r for r in ROWS if r["seniority"] == "entry"]
+        hi = [r for r in ROWS if r["seniority"] == "leadership"]
+        climb = {c: 100 * (sum(r[c] == "1" for r in hi) / len(hi) - sum(r[c] == "1" for r in lo) / len(lo))
+                 for c in REQ}
+        order = sorted(climb, key=climb.get, reverse=True)
+        self.assertEqual(order[0], "req_mentoring_leadership")
+        self.assertEqual(self.v("sen_climb_skill_cap").lower(), self.v("sen_climb_skill").lower())
+        self.assertEqual(re.findall(r"\d+", self.v("sen_climb_next")), [pct(climb[c] / 100) for c in order[1:4]])
+        self.assertLess(climb["req_python"], 0, "the page says Python falls from entry to leadership")
+
+    def test_top_skills_and_sentence_openers(self):
+        share = {c: sum(r[c] == "1" for r in ROWS) / N for c in REQ}
+        top = sorted(share, key=share.get, reverse=True)[:3]
+        self.assertEqual([pct(share[c]) for c in top],
+                         [self.v("top1_pct"), self.v("top2_pct"), self.v("top3_pct")])
+        self.assertEqual(top[0], "req_stakeholder_comms")
+        self.assertTrue(self.v("top1_skill_cap")[0].isupper())
+        # a sentence must not open on a lower-case skill name
+        for name in ("top1_skill", "sen_climb_skill"):
+            self.assertNotRegex(self.qmd, r"(\*\* |\. |^- |^)\{\{< var jobskills\.%s >\}\} (is|leads)" % name)
+
+    def test_second_pass_agreement_word_matches_kappa(self):
+        def kappa(rows):
+            a = [r["req_classical_ml"] == "1" or r["req_deep_learning"] == "1" for r in rows]
+            b = [r["names_ml_required"] == "1" for r in rows]
+            n = len(rows)
+            po = sum(x == y for x, y in zip(a, b)) / n
+            pa, pb = sum(a) / n, sum(b) / n
+            pe = pa * pb + (1 - pa) * (1 - pb)
+            return (po - pe) / (1 - pe)
+
+        def word(k):
+            return ("slight" if k <= 0.20 else "fair" if k <= 0.40 else "moderate" if k <= 0.60
+                    else "substantial" if k <= 0.80 else "almost perfect")
+        k_all = kappa(ROWS)
+        k_ds = kappa([r for r in ROWS if r["role_family"] == "data_scientist"])
+        self.assertEqual(f"{k_all:.2f}", self.v("mlcheck_kappa_all"))
+        self.assertEqual(word(k_all), self.v("mlcheck_kappa_all_word"))
+        self.assertEqual(f"{k_ds:.2f}", self.v("mlx_kappa"))
+        self.assertEqual(pct(sum(r["names_ml_required"] == "1" for r in ROWS) / N),
+                         self.v("mlcheck_all_haiku_required"))
+        self.assertEqual(pct(sum(r["names_ml"] == "1" for r in ROWS) / N), self.v("mlcheck_all_haiku_named"))
+        # the page must not call agreement "moderate" in typed words
+        self.assertNotRegex(self.qmd, r"agrees? moderately|is moderate \(")
+
+    def test_alias_examples_are_real_mappings(self):
+        m = {r["phrase"]: r["mapped_to"] for r in MENTIONS}
+        for phrase, skill, word_on_page in (("postgresql", "sql", '"PostgreSQL" to SQL'),
+                                            ("kubernetes", "containers", '"Kubernetes" to containers'),
+                                            ("rlhf", "fine_tuning", '"RLHF" to fine-tuning')):
+            self.assertEqual(m.get(phrase), skill)
+            self.assertIn(word_on_page, self.qmd)
+
+    def test_new_skill_sentences(self):
+        conv = Counter(r["family"] for r in ROWS if r["req_conversational_ai"] == "1")
+        self.assertGreater(conv["AI Engineer"], sum(conv.values()) / 2,
+                           'the page says "most of them" are AI Engineer ads')
+        adv = {f: sum(r["req_developer_advocacy"] == "1" for r in ROWS if r["family"] == f) / n
+               for f, n in self.fam.items()}
+        self.assertEqual(max(adv, key=adv.get), "Forward Deployed")
+
+    def test_distance_sentences(self):
+        d = {}
+        for k, val in VARS.items():
+            m = re.match(r"d_(\w+?)__(\w+)$", k)
+            if m:
+                d[frozenset(m.groups())] = float(val)
+        ds, ai = "data_scientist", "ai_engineer"
+        others = {x for pair in d for x in pair} - {ds, ai}
+        via = min(others, key=lambda f: d[frozenset((ds, f))] + d[frozenset((ai, f))])
+        self.assertEqual(key(self.v("ds_ai_bridge")), via)
+        self.assertGreater(d[frozenset((ds, ai))], d[frozenset((ds, "data_analyst"))])
+        self.assertGreater(d[frozenset((ai, "data_engineer"))], d[frozenset((ai, ds))])
+        pair = {"data_engineer", "analytics_engineer"}
+        for f in pair:
+            near = min(others | {ds, ai} - pair - {f}, key=lambda g: d[frozenset((f, g))] if g not in pair else 9)
+            self.assertIn(near.replace("_", " "), self.v("de_ae_outside").lower())
+
+    def test_area_sentences(self):
+        self.assertEqual(self.v("widest_area"), "Statistics & experimentation")
+        self.assertLessEqual(abs(int(self.v("area_machine_learning_data_scientist"))
+                                 - int(self.v("area_machine_learning_ai_engineer"))), 3,
+                             'the page calls machine learning "nearly even"')
+        self.assertLess(int(self.v("ds_top_modelling_pct")), int(self.v("data_scientist_model_serving")))
+
+    def test_build_or_call_sentence(self):
+        deep = (HERE / "_titles-deepdive.qmd").read_text()
+        call = [int(x) for x in re.findall(r"build or train a model, (\d+)% call one", deep)]
+        self.assertEqual(len(call), len(self.fam))
+        if "the three newest titles" in deep:
+            self.assertGreater(min(call[-3:]), max(call[:-3]))
+        self.assertNotIn("the older the title", deep)
+
+    def test_entry_level_sentence(self):
+        ent = {f: sum(r["seniority"] == "entry" for r in ROWS if r["family"] == f) for f in self.fam}
+        self.assertTrue(all(ent.values()), "the page says entry-level ads appear across every title")
+        rate = sorted((100 * ent[f] / self.fam[f], f) for f in ent)
+        self.assertEqual(rate[-1][1], self.v("sen_most_entry_family"))
+        self.assertGreater(rate[-1][0], 2 * rate[-2][0], '"the one title that advertises it at any scale"')
+
+
 class RenderedPage(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

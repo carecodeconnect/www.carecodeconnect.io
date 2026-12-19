@@ -2,7 +2,7 @@
 
 10 titles, in the approximate order each entered data and AI hiring. The dates are background — this sample runs {{< var jobskills.months >}} and can say nothing about when a title appeared — but everything after them is measured from the ads.
 
-Across the whole sample, **27%** of ads require building or training a model of some kind and **45%** require calling a model someone else trained. That split is the thread running through these sections, and it moves with the chronology: the older the title, the likelier it is to build.
+Across the whole sample, **27%** of ads require building or training a model of some kind and **45%** require calling a model someone else trained. That split is the thread running through these sections. It follows the chronology at the new end only: the three newest titles — Forward Deployed, AI Engineer and AI Automation — are the three likeliest to call a model (47%, 78%, 90%). Building does not fall steadily with a title's age: it is highest for ML Engineer, Data Scientist and Research Scientist (63%, 55%, 53%).
 
 ![](images/build-vs-call.png){fig-alt="Grouped bar chart of the job titles showing the share of each title's ads that require building or training a model versus calling one over an API"}
 
@@ -30,7 +30,7 @@ The oldest title here, and the one that got there first. Investment banks and he
 
 **In the ads' own words.** The phrases most over-represented in this title, read out of the ads by a second model that was never shown our skill list, with the share of the title's ads using each: “portfolio construction” (7%), “trading strategy development” (5%), “commodity derivatives” (5%), “derivatives pricing” (5%), “market microstructure” (7%).
 
-> 5+ years of experience with quantitative modeling and pricing
+> Strong quantitative, modelling, pricing and risk management skills
 >
 > <small>— one of **8** Quantitative Researcher job ads (11% of the title) that ask for “quantitative modeling”</small>
 
@@ -92,7 +92,7 @@ The title is far older than data science — industrial research labs have used 
 >
 > <small>— one of **40** Research Scientist job ads (19% of the title) that ask for “reinforcement learning”</small>
 
-> state-of-the-art Deep Learning and Reinforcement Learning models
+> state-of-the-art machine learning and deep learning techniques
 >
 > <small>— one of **36** Research Scientist job ads (17% of the title) that ask for “deep learning”</small>
 
@@ -117,11 +117,11 @@ Coined in 2008 by D.J. Patil and Jeff Hammerbacher, then leading data at LinkedI
 
 **In the ads' own words.** The phrases most over-represented in this title, read out of the ads by a second model that was never shown our skill list, with the share of the title's ads using each: “regression” (6%), “statistical modeling” (11%), “model validation” (6%), “causal inference” (18%), “clustering” (6%).
 
-> experimental design, causal inference and quasi-experimental methods
+> Proven experience in experimentation and causal inference
 >
 > <small>— one of **97** Data Scientist job ads (18% of the title) that ask for “causal inference”</small>
 
-> Expertise in machine learning and predictive modelling
+> Develop, validate, and deploy predictive models
 >
 > <small>— one of **46** Data Scientist job ads (8% of the title) that ask for “predictive modeling”</small>
 
@@ -171,11 +171,11 @@ Split off from the other side of the data scientist: the half concerned with get
 
 **In the ads' own words.** The phrases most over-represented in this title, read out of the ads by a second model that was never shown our skill list, with the share of the title's ads using each: “tensorrt” (6%), “kubeflow” (7%), “diffusion models” (6%), “model serving” (13%), “ray” (6%).
 
-> training and iterating on deep learning models
+> Implement and train state-of-the-art machine learning models
 >
 > <small>— one of **32** ML Engineer job ads (11% of the title) that ask for “model training”</small>
 
-> transition of machine learning models into production
+> full ML lifecycle, from data to deployment
 >
 > <small>— one of **47** ML Engineer job ads (16% of the title) that ask for “model deployment”</small>
 
@@ -227,7 +227,7 @@ A solutions-engineering lineage with a newer name. The engineer is embedded with
 
 **In the ads' own words.** The phrases most over-represented in this title, read out of the ads by a second model that was never shown our skill list, with the share of the title's ads using each: “sales engineering” (8%), “technical consulting” (6%), “solutions engineering” (12%), “solution architecture” (10%), “customer communication” (5%).
 
-> 8+ years experience in Solution Engineering role
+> experience in solutions engineering, solutions architecture
 >
 > <small>— one of **77** Forward Deployed job ads (12% of the title) that ask for “solutions engineering”</small>
 
@@ -238,7 +238,7 @@ A solutions-engineering lineage with a newer name. The engineer is embedded with
 
 *~2023 · 1,030 ads, 27% of the sample*
 
-The newest title in the sample and already the largest. It arrived with the production LLM stack — applications, retrieval, agents, evaluation — and it is the one title here defined by what it builds *with* rather than what it knows.
+The largest title in the sample, and newer than every title here but one. It arrived with the production LLM stack — applications, retrieval, agents, evaluation — and it is the one title here defined by what it builds *with* rather than what it knows.
 
 ![](images/title-ai-engineer.png){fig-alt="Bar chart of the skills AI Engineer ads require most often and the skills most over-represented in them, each against the share across all ads"}
 
@@ -252,11 +252,11 @@ The newest title in the sample and already the largest. It arrived with the prod
 
 **In the ads' own words.** The phrases most over-represented in this title, read out of the ads by a second model that was never shown our skill list, with the share of the title's ads using each: “tool calling” (6%), “langgraph” (11%), “tool use” (6%), “backend development” (7%), “prompt engineering” (21%).
 
-> using large language models, RAG, vector search
+> Strong hands-on experience with RAG (Retrieval-Augmented Generation)
 >
 > <small>— one of **208** AI Engineer job ads (20% of the title) that ask for “rag”</small>
 
-> AI application patterns (RAG, agents, tool use)
+> LLM systems in production, including agents, retrieval and evals
 >
 > <small>— one of **32** AI Engineer job ads (3% of the title) that ask for “agents”</small>
 
@@ -271,7 +271,7 @@ The newest title in the sample and already the largest. It arrived with the prod
 
 *~2024 · 71 ads, 2% of the sample*
 
-The newest family here, and the one the crawler began tracking last. The titles are AI, agentic, intelligent or workflow automation — Engineer, Specialist, Lead or Consultant — and they describe wiring an LLM into a business process rather than building a model. The QA, industrial and robotic-process senses of the word are excluded; they are a different job. **Read its share as a floor, not a measurement:** the crawler only began admitting these titles in October, part-way through this window, and only began searching sources for them the day after, so earlier months caught them only incidentally, through other search terms.
+The newest family here, and the one the crawler began tracking last. The titles are AI, agentic, intelligent or workflow automation — Engineer, Specialist, Lead or Consultant — and they describe wiring an LLM into a business process rather than building a model. The QA, industrial and robotic-process senses of the word are excluded; they are a different job. **Read its share as a floor, not a measurement:** the crawler only began admitting these titles in October, part-way through this window, and only began searching sources for them the day after, so the few ads dated earlier were either caught incidentally or collected later with an older posting date.
 
 ![](images/title-ai-automation.png){fig-alt="Bar chart of the skills AI Automation ads require most often and the skills most over-represented in them, each against the share across all ads"}
 

@@ -7,7 +7,7 @@ toc: true
 
 ![Is the job ad asking for a model, for running it, or both?](projects/ai-data-job-skills/images/model-and-ship.png)
 
-AI and data work has spread beyond the Data Scientist title. From {{< var jobskills.n_ads >}} job ads scored against a fixed vocabulary of {{< var jobskills.n_skills >}} skills by a **typed model judge** (TypeSafe's Jev, which returns probabilities rather than text) inside my job-board crawler. The skills cluster into engineering-and-deployment, data platform and inference, and each region belongs to a different title. An interactive **t-SNE skills map** with a hover card for every ad, a distance diagram between the titles, and what separates a "Data Scientist" job from an "AI Engineer" one.
+AI and data work has spread beyond the Data Scientist title. From {{< var jobskills.n_ads >}} job ads scored against a fixed vocabulary of {{< var jobskills.n_skills >}} skills by a **typed model judge** (TypeSafe's Jev, which returns probabilities rather than text) inside my job-board crawler. The skills cluster into engineering-and-deployment, data platform and inference, and no combination of them belongs to a single title. An interactive **t-SNE skills map** with a hover card for every ad, a distance diagram between the titles, and what separates a "Data Scientist" job from an "AI Engineer" one.
 
 # A Mindset for the Anthropocene
 

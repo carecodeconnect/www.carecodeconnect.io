@@ -89,9 +89,15 @@ s["pos"] = s.groupby("family", observed=True)["pct"].cumsum() - s["pct"] / 2
 # segments. The title carries the take-home, and which take-home it is still
 # follows from the data rather than from what was true the day it was written.
 SP_SHARE = s[(s["family"] == ALL) & (s["level"].isin(SENIOR_PLUS))]["pct"].sum()
-HEADLINE = ("Most of these job ads ask for senior or above, in every title"
+# "in every title" was typed into both branches and is false when any title's
+# own senior-and-above share is on the other side of half (Data Analyst and
+# Quantitative Researcher, December 2026). Counted now.
+_fam_sp = (s[(s["family"] != ALL) & (s["level"].isin(SENIOR_PLUS))].groupby("family", observed=True)["pct"].sum())
+_n_maj, _n_fam = int((_fam_sp >= 50).sum()), int(len(_fam_sp))
+_where = "in every title" if _n_maj == _n_fam else f"and in {_n_maj} of the {_n_fam} titles"
+HEADLINE = (f"Most of these job ads ask for senior or above, {_where}"
             if SP_SHARE >= 50 else
-            "These job ads are mostly pitched below senior, in every title")
+            "These job ads are mostly pitched below senior")
 
 lab = (s.assign(fam=s["family"].astype(str))
         .drop_duplicates("fam")[["fam", "total"]].set_index("fam")["total"])

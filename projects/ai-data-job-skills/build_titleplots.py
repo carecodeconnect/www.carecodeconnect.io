@@ -149,6 +149,13 @@ def build_vs_call() -> None:
     long["kind"] = pd.Categorical(long.kind, categories=["Builds or trains a model",
                                                          "Calls a model over an API"], ordered=True)
 
+    # The headline said the job "shifts from building to calling as the titles
+    # get newer". Building does not fall with a title's age; what the shares do
+    # show is that the newest titles call most. Stated only while that holds.
+    _newest = set(ORDER[-3:])
+    _head = ("The three newest titles are the likeliest to call a model someone else trained"
+             if set(w.nlargest(3, "call").family.astype(str)) == _newest else
+             "Which titles build models, and which call one someone else trained")
     p = (ggplot()
          # plain connector: an arrow head renders at the wrong angle under
          # coord_flip, and the two dots already carry the direction
@@ -160,7 +167,7 @@ def build_vs_call() -> None:
          + scale_fill_manual(values=[BLUE, VERMILLION])
          + scale_shape_manual(values=["o", "D"])
          + scale_y_continuous(limits=(0, 100), breaks=[0, 25, 50, 75, 100])
-         + labs(title="As the titles get newer, the job shifts from building models to calling them",
+         + labs(title=_head,
                 subtitle="Each line joins the share of a title's ads requiring that a model be built "
                          "or trained to the share requiring that\none be called over an API. Titles in "
                          "the approximate order each entered data and AI hiring, oldest at the top.",

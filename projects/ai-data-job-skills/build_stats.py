@@ -333,11 +333,39 @@ out["all_model_serving_pct"] = f"{100 * df['req_model_serving'].mean():.0f}"
 # nearest-neighbour edges are dashed with linkStyle instead.
 # which keeps the rule intact: no figure in the page is typed by hand.
 def nd(a: str, b: str) -> str:
-    return out[f"d_{key(a)}__{key(b)}"]
+    k = f"d_{key(a)}__{key(b)}"
+    return out[k] if k in out else out[f"d_{key(b)}__{key(a)}"]
 
 
 def node(code: str, fam: str) -> str:
     return f'    {code}["{fam}<br/>n = {out["n_" + key(fam)]}"]'
+
+
+# Edge labels are READ from the two profiles, not typed. They used to be typed
+# ("statistics, forecasting" between Quantitative Researcher and Data Scientist,
+# where statistics differs by nine points and quant research by sixty-three),
+# and nothing re-checked them when the pool moved. Each label now names the two
+# skills the left title requires most beyond the right one, then the reverse.
+SHORT = {"stakeholder_comms": "stakeholders", "customer_facing": "customer-facing",
+         "software_engineering": "software engineering", "mentoring_leadership": "mentoring",
+         "quant_research": "quant research", "systems_lang": "Rust / C++ / Go",
+         "spark_distributed": "Spark", "pipelines_etl": "pipelines", "bi_dashboards": "BI",
+         "dbt_modelling": "dbt", "llm_apps": "LLM apps", "model_evaluation": "evals",
+         "cloud": "cloud", "orchestration": "orchestration", "mlops_tooling": "MLOps",
+         "model_serving": "serving", "apis_services": "APIs", "containers": "containers",
+         "warehouse": "warehouse", "developer_advocacy": "developer advocacy",
+         "classical_ml": "classical ML", "responsible_ai": "responsible AI"}
+
+
+def _short(col: str) -> str:
+    return SHORT.get(col[4:]) or sentence(LABEL.get(col[4:], col[4:]))
+
+
+def edge(ca: str, fa: str, cb: str, fb: str, k: int = 2) -> str:
+    d = rate.loc[fa] - rate.loc[fb]
+    left = ", ".join(_short(c) for c in d.nlargest(k).index)
+    right = ", ".join(_short(c) for c in (-d).nlargest(k).index)
+    return f'    {ca} ---|"{nd(fa, fb)}<br/>{left} ↔<br/>{right}"| {cb}'
 
 
 MERMAID = f"""```{{mermaid}}
@@ -355,22 +383,24 @@ flowchart TB
 {node("RS", "Research Scientist")}
 {node("AI", "AI Engineer")}
 {node("FD", "Forward Deployed")}
-    QR ---|"{nd("Data Scientist", "Quantitative Researcher")}<br/>statistics, forecasting"| DS
-    DA ---|"{nd("Data Analyst", "Data Scientist")}<br/>SQL, BI ↔ Python, classical ML"| DS
-    AE ---|"{nd("Analytics Engineer", "Data Analyst")}<br/>dbt, pipelines ↔ BI, product analytics"| DA
-    DE ---|"{nd("Analytics Engineer", "Data Engineer")}<br/>cloud, Spark ↔ SQL, dbt"| AE
-    DS ---|"{nd("Data Scientist", "ML Engineer")}<br/>+ MLOps, serving, containers"| ML
-    RS ---|"{nd("ML Engineer", "Research Scientist")}<br/>research, experimentation ↔<br/>MLOps, serving, CI/CD"| ML
-    ML ---|"{nd("AI Engineer", "ML Engineer")}<br/>+ LLM apps, agents, NLP"| AI
+{node("AA", "AI Automation")}
+{edge("QR", "Quantitative Researcher", "DS", "Data Scientist")}
+{edge("DA", "Data Analyst", "DS", "Data Scientist")}
+{edge("AE", "Analytics Engineer", "DA", "Data Analyst")}
+{edge("DE", "Data Engineer", "AE", "Analytics Engineer")}
+{edge("DS", "Data Scientist", "ML", "ML Engineer")}
+{edge("RS", "Research Scientist", "ML", "ML Engineer")}
+{edge("ML", "ML Engineer", "AI", "AI Engineer")}
     DS ---|"{nd("AI Engineer", "Data Scientist")} direct"| AI
-    AI ---|"{nd("AI Engineer", "Forward Deployed")}<br/>LLM apps, NLP ↔<br/>customer-facing, stakeholders"| FD
+{edge("AI", "AI Engineer", "FD", "Forward Deployed")}
+{edge("AA", "AI Automation", "AI", "AI Engineer")}
     linkStyle 5,7,8 stroke-dasharray: 6 5;
     classDef inf fill:#dbe8f8,stroke:#0072B2,color:#0b0b0b;
     classDef eng fill:#fde3d8,stroke:#D55E00,color:#0b0b0b;
     classDef data fill:#e4dde9,stroke:#882255,color:#0b0b0b;
     classDef hinge fill:#0072B2,stroke:#0072B2,color:#ffffff;
     class QR,DA,DS inf;
-    class AI,FD,RS eng;
+    class AI,FD,RS,AA eng;
     class AE,DE data;
     class ML hinge;
 ```
@@ -478,9 +508,16 @@ if "names_ml" in df.columns and str(df["names_ml"].iloc[0]) != "":
                                    case=False)].nlargest(10, _col)
     PRETTY = {"predictive modeling": "predictive modelling", "mlflow": "MLflow", "pytorch": "PyTorch",
               "tensorflow": "TensorFlow"}
-    out["mlx_silent_examples"] = ", ".join(f"{PRETTY.get(r.phrase, r.phrase)} ({getattr(r, _col)} ads)" if i == 0
-                                           else f"{PRETTY.get(r.phrase, r.phrase)} ({getattr(r, _col)})"
-                                           for i, r in enumerate(ex.itertuples()))
+    # "predictive modeling" and "predictive modelling" are two phrases in the
+    # extraction and one thing on the page: the list printed it twice (9 and 4).
+    # The spellings are merged under one name and the larger count kept — the
+    # two cannot be summed, because one ad may use both.
+    _seen: dict[str, int] = {}
+    for r in ex.itertuples():
+        _nm = PRETTY.get(r.phrase, r.phrase).replace("modeling", "modelling")
+        _seen[_nm] = max(_seen.get(_nm, 0), int(getattr(r, _col)))
+    out["mlx_silent_examples"] = ", ".join(f"{k} ({v} ads)" if i == 0 else f"{k} ({v})"
+                                           for i, (k, v) in enumerate(_seen.items()))
     top_other = mp.nlargest(7, _col).phrase.tolist()
     out["mlx_silent_other_asks"] = ", ".join({"sql": "SQL", "python": "Python", "r": "R",
                                               "a/b testing": "A/B testing"}.get(x, x) for x in top_other)
@@ -508,7 +545,18 @@ if "seniority" in df.columns:
     out["sen_most_senior_pct"] = f"{byfam.iloc[-1]:.0f}"
     out["sen_least_senior_family"] = byfam.index[0]
     out["sen_least_senior_pct"] = f"{byfam.iloc[0]:.0f}"
-    out["sen_family_spread"] = f"{byfam.iloc[-1] - byfam.iloc[0]:.0f}"
+    # The spread is the difference of the two ROUNDED figures printed beside it,
+    # so a reader who subtracts them gets the number the page states (it read
+    # "41% to 77% — a spread of 37 points").
+    out["sen_family_spread"] = f"{round(byfam.iloc[-1]) - round(byfam.iloc[0])}"
+    # Which titles sit at each end, named from the data: the page said "the
+    # newer engineering titles skew senior; the analyst and researcher titles
+    # carry what junior hiring there is", which named no title and was wrong
+    # about Research Scientist.
+    _join = lambda xs: xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+    out["sen_top3_families"] = _join(list(byfam.index[::-1][:3]))
+    out["sen_bottom2_families"] = _join(list(byfam.index[:2]))
+    out["sen_n_majority_senior"] = int((byfam >= 50).sum())
     # Entry-level is the figure a reader is most likely to want on its own.
     ent = (df.assign(e=df["seniority"].eq("entry")).groupby("family")["e"].mean().mul(100)
              .sort_values())
@@ -548,6 +596,13 @@ if "seniority" in df.columns and {"Data Scientist", "AI Engineer"} <= set(df["fa
         climb = ((hi[REQ].mean() - lo[REQ].mean()) * 100).sort_values()
         top = climb.index[-1]
         out["sen_climb_skill"] = sentence(LABEL.get(top[4:], top[4:].replace("_", " ")))
+        out["sen_climb_skill_cap"] = LABEL.get(top[4:], top[4:].replace("_", " "))
+        # The runners-up, so "responsibility, not tooling" is shown, not asserted.
+        _nx = climb.iloc[-4:-1][::-1]
+        out["sen_climb_next"] = ", ".join(
+            f"{sentence(LABEL.get(c[4:], c[4:]))} ({v:.0f} points)" if i == 0
+            else f"{sentence(LABEL.get(c[4:], c[4:]))} ({v:.0f})" for i, (c, v) in enumerate(_nx.items()))
+        out["sen_climb_ratio"] = f"{climb.iloc[-1] / climb.iloc[-2]:.0f}"
         out["sen_climb_entry"] = f"{lo[top].mean() * 100:.0f}"
         out["sen_climb_leadership"] = f"{hi[top].mean() * 100:.0f}"
         out["sen_climb_points"] = f"{climb.iloc[-1]:.0f}"
@@ -616,6 +671,74 @@ for _f, _m in ADMITTED_LATE.items():
         out[f"admitted_month_{key(_f)}"] = month_name(_m)
         out[f"before_admission_pct_{key(_f)}"] = f"{100 * _b:.0f}"
         out[f"sample_before_admission_pct_{key(_f)}"] = f"{100 * _s:.0f}"
+
+# ── second December pass (2026-12-19): the prose read against the data ──────
+# Sentence starts need the label's own capital.
+out["top1_skill_cap"] = LABEL.get(overall.index[0][4:], overall.index[0][4:])
+# Every title with its count, largest first. The typed list had fallen out of
+# order and left AI Automation out, so it no longer added up to n_ads.
+out["families_list"] = ", ".join(f"{f} {n:,}" for f, n in counts.items())
+# The rarest titles among those collected for the whole window.
+_whole = counts[[f for f in counts.index if f not in ADMITTED_LATE]].sort_values()
+out["rarest_a"], out["rarest_b"] = _whole.index[1], _whole.index[0]
+out["rarest_a_pct"] = f"{100 * _whole.iloc[1] / len(df):.0f}"
+out["rarest_b_pct"] = f"{100 * _whole.iloc[0] / len(df):.0f}"
+# The machine-learning cross-check ACROSS ALL ADS. The Method sentence opens
+# "across all ads" and then quoted a kappa computed on the data-science ads
+# only; it also called 0.37 "moderate", which on the usual Landis & Koch bands
+# is "fair". Both the all-ads kappa and the word are computed now.
+def _kappa(a, b) -> float:
+    po = (a == b).mean()
+    pe = a.mean() * b.mean() + (1 - a.mean()) * (1 - b.mean())
+    return (po - pe) / (1 - pe)
+
+
+def _kappa_word(k: float) -> str:
+    return ("slight" if k <= 0.20 else "fair" if k <= 0.40 else "moderate" if k <= 0.60
+            else "substantial" if k <= 0.80 else "almost perfect")
+
+
+if "names_ml_required" in df.columns:
+    _jev = df[[c for c in ("req_classical_ml", "req_deep_learning") if c in df]].max(axis=1)
+    _k = _kappa(_jev, df.names_ml_required)
+    out["mlcheck_kappa_all"] = f"{_k:.2f}"
+    out["mlcheck_kappa_all_word"] = _kappa_word(_k)
+    out["mlcheck_all_haiku_required"] = f"{100 * df.names_ml_required.mean():.0f}"
+    out["mlx_kappa_word"] = _kappa_word(float(out["mlx_kappa"]))
+# "Data Scientist leads none of them": a phrase rather than a typed claim, so
+# it changes if a later pool gives Data Scientist a region.
+_nds = int(out.get("c26_n_regions_led_by_data_scientist", "0"))
+out["c26_ds_leads"] = ("Data Scientist is the largest title in none of them" if _nds == 0
+                       else f"Data Scientist is the largest title in {_nds} of them")
+# The title that links Data Scientist and AI Engineer by the shortest two steps.
+_via = min((dist[tuple(sorted(("Data Scientist", f)))] + dist[tuple(sorted(("AI Engineer", f)))], f)
+           for f in fams if f not in ("Data Scientist", "AI Engineer", "AI Automation"))
+out["ds_ai_bridge"] = _via[1]
+out["ds_ai_bridge_d_ds"] = out[f"d_{key(min('Data Scientist', _via[1]))}__{key(max('Data Scientist', _via[1]))}"]
+out["ds_ai_bridge_d_ai"] = out[f"d_{key(min('AI Engineer', _via[1]))}__{key(max('AI Engineer', _via[1]))}"]
+# Data Engineer and Analytics Engineer: the nearest title outside the pair.
+def _nearest_outside(f: str, pair: tuple[str, str]) -> tuple[float, str]:
+    return min((v, (a if b == f else b)) for (a, b), v in dist.items()
+               if f in (a, b) and not {a, b} <= set(pair))
+
+
+_p = ("Analytics Engineer", "Data Engineer")
+_na, _nb = _nearest_outside(_p[0], _p), _nearest_outside(_p[1], _p)
+out["de_ae_outside"] = (
+    f"For both, the nearest title outside the pair is {_na[1]} ({_na[0]:.2f} and {_nb[0]:.2f})"
+    if _na[1] == _nb[1] else
+    f"Outside the pair, Analytics Engineer is nearest {_na[1]} ({_na[0]:.2f}) and Data Engineer "
+    f"nearest {_nb[1]} ({_nb[0]:.2f})")
+# The skill area with the widest Data Scientist / AI Engineer gap, by name.
+_gaps = {a: abs(int(out[f"area_{key(a)}_data_scientist"]) - int(out[f"area_{key(a)}_ai_engineer"]))
+         for a in AREA if f"area_{key(a)}_data_scientist" in out}
+out["widest_area"] = max(_gaps, key=_gaps.get)
+# The modelling skill Data Scientist ads require most, to set beside model serving.
+_MODELLING = ["classical_ml", "deep_learning", "nlp", "computer_vision", "llm_apps", "agents", "rag",
+              "fine_tuning", "conversational_ai", "forecasting", "recsys_ranking", "time_series"]
+_dsm = rate.loc["Data Scientist", [f"req_{m}" for m in _MODELLING if f"req_{m}" in rate.columns]]
+out["ds_top_modelling_skill"] = sentence(LABEL[_dsm.idxmax()[4:]])
+out["ds_top_modelling_pct"] = f"{_dsm.max():.0f}"
 
 block = "jobskills:\n" + "".join(f"  {k}: \"{v}\"\n" for k, v in out.items())
 vp = WWW / "_variables.yml"

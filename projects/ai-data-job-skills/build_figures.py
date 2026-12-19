@@ -95,7 +95,9 @@ def demand() -> None:
     # ("Stakeholder communication and Software engineering lead; the specialist
     # skills trail far behind"). One name and a short clause fits at this width
     # whatever the ranking does, and the second name is in the subtitle anyway.
-    head = f"{lead[0]} is the most-required skill across every title"
+    # "across every title" read as "in each title", which is not so (software
+    # engineering leads among AI Engineer ads). It is the pooled ranking.
+    head = f"{lead[0]} is the most-required skill overall"
     p = (ggplot(g, aes("label", "pct")) + geom_col(width=0.7, fill=BLUE)
          + geom_text(aes(label="lab"), ha="left", nudge_y=0.8, size=7.5, color=INK)
          + coord_flip() + scale_y_continuous(labels=lambda v: [f"{x:.0f}%" for x in v], expand=(0, 0, 0.1, 0))

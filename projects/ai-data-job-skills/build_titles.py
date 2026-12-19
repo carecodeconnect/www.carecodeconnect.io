@@ -121,7 +121,7 @@ ORDER = [
      "building and adapting the product in front of them. The term escaped Palantir and spread as AI "
      "vendors discovered their product needed fitting to each buyer."),
     ("AI Engineer", "~2023",
-     "The newest title in the sample and already the largest. It arrived with the production LLM "
+     "The largest title in the sample, and newer than every title here but one. It arrived with the production LLM "
      "stack — applications, retrieval, agents, evaluation — and it is the one title here defined by "
      "what it builds *with* rather than what it knows."),
     ("AI Automation", "~2024",
@@ -131,7 +131,7 @@ ORDER = [
      "industrial and robotic-process senses of the word are excluded; they are a different job. "
      "**Read its share as a floor, not a measurement:** the crawler only began admitting these "
      "titles in October, part-way through this window, and only began searching sources for them the "
-     "day after, so earlier months caught them only incidentally, through other search terms."),
+     "day after, so the few ads dated earlier were either caught incidentally or collected later with an older posting date."),
 ]
 
 # Short evidence fragments, chosen by hand from the stored evidence sentences.
@@ -141,22 +141,29 @@ ORDER = [
 # it illustrates, so the page can state how many other ads in the same title say
 # the same thing — a quote without that frequency is just an anecdote (owner,
 # 2026-10-08).
+# Re-checked against the crawler's stored evidence on 2026-12-19: nine of the
+# sixteen fragments chosen in October were no longer in the pool (their ads had
+# been removed or re-extracted), so "one of N job ads that ask for ..." pointed
+# at an ad the sample no longer held. Those nine were re-picked from current
+# evidence for the same title and phrase; the other seven were found unchanged.
+# The published files carry no ad text, so this cannot be tested from them —
+# re-run the check against the database at each refresh.
 QUOTES = {
-    "Quantitative Researcher": [("quantitative modeling", "5+ years of experience with quantitative modeling and pricing"),
+    "Quantitative Researcher": [("quantitative modeling", "Strong quantitative, modelling, pricing and risk management skills"),
                                 ("market microstructure", "Strong understanding of market mechanics and microstructure invariants")],
     "Data Analyst": [("power bi", "data visualisation tools such as Power BI"),
                      ("a/b testing", "A/B testing that directly influence product improvements")],
     "Research Scientist": [("reinforcement learning", "Strong empirical research skills in Reinforcement Learning"),
-                           ("deep learning", "state-of-the-art Deep Learning and Reinforcement Learning models")],
-    "Data Scientist": [("causal inference", "experimental design, causal inference and quasi-experimental methods"),
-                       ("predictive modeling", "Expertise in machine learning and predictive modelling")],
+                           ("deep learning", "state-of-the-art machine learning and deep learning techniques")],
+    "Data Scientist": [("causal inference", "Proven experience in experimentation and causal inference"),
+                       ("predictive modeling", "Develop, validate, and deploy predictive models")],
     "Data Engineer": [("etl/elt", "Own the design of scalable ETL/ELT pipelines")],
-    "ML Engineer": [("model training", "training and iterating on deep learning models"),
-                    ("model deployment", "transition of machine learning models into production")],
+    "ML Engineer": [("model training", "Implement and train state-of-the-art machine learning models"),
+                    ("model deployment", "full ML lifecycle, from data to deployment")],
     "Analytics Engineer": [("dbt", "modeled in dbt and orchestrated by Airflow")],
-    "Forward Deployed": [("solutions engineering", "8+ years experience in Solution Engineering role")],
-    "AI Engineer": [("rag", "using large language models, RAG, vector search"),
-                    ("agents", "AI application patterns (RAG, agents, tool use)"),
+    "Forward Deployed": [("solutions engineering", "experience in solutions engineering, solutions architecture")],
+    "AI Engineer": [("rag", "Strong hands-on experience with RAG (Retrieval-Augmented Generation)"),
+                    ("agents", "LLM systems in production, including agents, retrieval and evals"),
                     ("fine-tuning", "Exposure to fine-tuning or continuous learning techniques")],
 }
 
@@ -191,6 +198,27 @@ cent = {f: g[REQ].mean() for f, g in df.groupby("family")}
 train_all = df[[f"req_{s}" for s in TRAIN]].sum(axis=1) > 0
 call_all = df[[f"req_{s}" for s in CALL]].sum(axis=1) > 0
 
+# How building and calling move with the chronology — stated from the figures.
+# The page said "the older the title, the likelier it is to build", which the
+# shares do not show (Data Analyst, an old title, builds least but one; ML
+# Engineer, a middle one, builds most). What they do show is at the new end.
+_bc = {f: (100 * train_all[df.family == f].mean(), 100 * call_all[df.family == f].mean())
+       for f, _, _ in ORDER if (df.family == f).any()}
+_names = [f for f, _, _ in ORDER if f in _bc]
+_by_call = sorted(_names, key=lambda f: -_bc[f][1])
+_by_build = sorted(_names, key=lambda f: -_bc[f][0])
+_newest3 = _names[-3:]
+_list = lambda xs: ", ".join(xs[:-1]) + " and " + xs[-1]
+if set(_by_call[:3]) == set(_newest3):
+    CHRONO = (f"It follows the chronology at the new end only: the three newest titles — "
+              f"{_list(_newest3)} — are the three likeliest to call a model "
+              f"({', '.join(pct(_bc[f][1] / 100) + '%' for f in _newest3)}). Building does not fall "
+              f"steadily with a title's age: it is highest for {_list(_by_build[:3])} "
+              f"({', '.join(pct(_bc[f][0] / 100) + '%' for f in _by_build[:3])}).")
+else:
+    CHRONO = (f"Calling is highest for {_list(_by_call[:3])}; building is highest for "
+              f"{_list(_by_build[:3])}. Neither follows the age of the title step by step.")
+
 lines = ["<!-- GENERATED by build_titles.py — do not edit; edit the script. -->", ""]
 add = lines.append
 
@@ -208,8 +236,7 @@ LATE_CONC = (df.assign(f=df["month"] == df["month"].max())
 add("")
 add(f"Across the whole sample, **{pct(train_all.mean())}%** of ads require building or training a "
     f"model of some kind and **{pct(call_all.mean())}%** require calling a model someone else trained. "
-    f"That split is the thread running through these sections, and it moves with the chronology: the "
-    f"older the title, the likelier it is to build.")
+    f"That split is the thread running through these sections. " + CHRONO)
 add("")
 add('![](images/build-vs-call.png){fig-alt="Grouped bar chart of the job titles showing the share '
     'of each title\'s ads that require building or training a model versus calling one over an API"}')

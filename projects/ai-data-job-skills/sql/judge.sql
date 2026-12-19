@@ -19,3 +19,7 @@ SELECT model, questions_version, count(*) AS ads_judged,
 FROM job_insights
 GROUP BY 1, 2
 ORDER BY 3 DESC;
+
+-- Mean input tokens per judged ad, for the Method section's cost line
+-- (judge.json input_tokens_per_ad_k, in thousands). Added 2026-12-19.
+SELECT round(avg(input_tokens)) AS mean_input_tokens FROM job_insights;

@@ -14,22 +14,24 @@ flowchart TB
     RS["Research Scientist<br/>n = 212"]
     AI["AI Engineer<br/>n = 1,030"]
     FD["Forward Deployed<br/>n = 620"]
-    QR ---|"1.24<br/>statistics, forecasting"| DS
-    DA ---|"1.31<br/>SQL, BI ↔ Python, classical ML"| DS
-    AE ---|"1.39<br/>dbt, pipelines ↔ BI, product analytics"| DA
-    DE ---|"0.98<br/>cloud, Spark ↔ SQL, dbt"| AE
-    DS ---|"1.16<br/>+ MLOps, serving, containers"| ML
-    RS ---|"0.98<br/>research, experimentation ↔<br/>MLOps, serving, CI/CD"| ML
-    ML ---|"1.04<br/>+ LLM apps, agents, NLP"| AI
+    AA["AI Automation<br/>n = 71"]
+    QR ---|"1.24<br/>quant research, forecasting ↔<br/>product analytics, SQL"| DS
+    DA ---|"1.31<br/>BI, data governance ↔<br/>serving, software engineering"| DS
+    AE ---|"1.39<br/>software engineering, dbt ↔<br/>statistics, A/B experimentation"| DA
+    DE ---|"0.98<br/>Spark, Python ↔<br/>dbt, product analytics"| AE
+    DS ---|"1.16<br/>statistics, SQL ↔<br/>software engineering, serving"| ML
+    RS ---|"0.98<br/>research, statistics ↔<br/>serving, MLOps"| ML
+    ML ---|"1.04<br/>deep learning, MLOps ↔<br/>agents, LLM apps"| AI
     DS ---|"1.42 direct"| AI
-    AI ---|"1.28<br/>LLM apps, NLP ↔<br/>customer-facing, stakeholders"| FD
+    AI ---|"1.28<br/>software engineering, NLP ↔<br/>customer-facing, stakeholders"| FD
+    AA ---|"0.68<br/>agents, APIs ↔<br/>software engineering, evals"| AI
     linkStyle 5,7,8 stroke-dasharray: 6 5;
     classDef inf fill:#dbe8f8,stroke:#0072B2,color:#0b0b0b;
     classDef eng fill:#fde3d8,stroke:#D55E00,color:#0b0b0b;
     classDef data fill:#e4dde9,stroke:#882255,color:#0b0b0b;
     classDef hinge fill:#0072B2,stroke:#0072B2,color:#ffffff;
     class QR,DA,DS inf;
-    class AI,FD,RS eng;
+    class AI,FD,RS,AA eng;
     class AE,DE data;
     class ML hinge;
 ```
