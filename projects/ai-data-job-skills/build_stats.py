@@ -154,8 +154,8 @@ CONWAY = {
     "maths": ["statistics", "experimentation", "causal_inference", "forecasting", "time_series",
               "quant_research", "classical_ml", "deep_learning", "nlp", "computer_vision",
               "recsys_ranking"],
-    "domain": ["stakeholder_comms", "customer_facing", "product_analytics", "research",
-               "bi_dashboards", "data_governance"],
+    "domain": ["stakeholder_comms", "customer_facing", "developer_advocacy", "product_analytics",
+               "research", "bi_dashboards", "data_governance"],
 }
 mem = {}
 for k, ids in CONWAY.items():
@@ -167,7 +167,7 @@ for label, mask in [("all_three", H & M & S), ("danger_zone", H & ~M & S),
     out[f"conway_{label}"] = f"{100 * mask.mean():.0f}"
 # the part Conway has no circle for: the GenAI stack
 GENAI = ["llm_apps", "agents", "rag", "model_evaluation", "fine_tuning", "llm_observability",
-         "responsible_ai"]
+         "responsible_ai", "conversational_ai"]
 gcols = [f"req_{g}" for g in GENAI if f"req_{g}" in df.columns]
 gen = df[gcols].sum(axis=1) > 0
 out["conway_outside_pct"] = f"{100 * gen.mean():.0f}"
@@ -187,7 +187,7 @@ OURS = {
                   "time_series", "quant_research", "classical_ml", "product_analytics",
                   "bi_dashboards"],
     "llm": ["llm_apps", "agents", "rag", "model_evaluation", "fine_tuning",
-            "llm_observability", "responsible_ai", "nlp", "deep_learning"],
+            "llm_observability", "responsible_ai", "conversational_ai", "nlp", "deep_learning"],
 }
 om = {}
 for k, ids in OURS.items():
@@ -215,7 +215,7 @@ out["v26_aieng_titled"] = f"{100 * (df.family[A & ~B & C] == 'AI Engineer').mean
 # three circles", which the data contradicts — it is named in 1 ad in 5.
 cml, dlrn = df.req_classical_ml == 1, df.req_deep_learning == 1
 ml_any = cml | dlrn
-LLMSTACK = ["llm_apps", "agents", "rag", "fine_tuning", "llm_observability"]
+LLMSTACK = ["llm_apps", "agents", "rag", "fine_tuning", "llm_observability", "conversational_ai"]
 llm_stack = df[[f"req_{i}" for i in LLMSTACK if f"req_{i}" in df.columns]].sum(axis=1) > 0
 for lab, m in [("classical", cml), ("deep", dlrn), ("any", ml_any),
                ("llmstack", llm_stack), ("llm_no_ml", llm_stack & ~ml_any),
@@ -236,7 +236,7 @@ for fam in ["Data Scientist", "AI Engineer", "ML Engineer", "Research Scientist"
 # ── building/training a model vs calling one over an API (owner, 2026-10-08) ─
 # The vocabulary calls both "AI work"; the ads do not treat them as one job.
 TRAIN_S = ["classical_ml", "deep_learning", "fine_tuning", "computer_vision", "recsys_ranking"]
-CALL_S = ["llm_apps", "agents", "rag", "llm_observability"]
+CALL_S = ["llm_apps", "agents", "rag", "llm_observability", "conversational_ai"]
 _tr = df[[f"req_{i}" for i in TRAIN_S if f"req_{i}" in df.columns]].sum(axis=1) > 0
 _ca = df[[f"req_{i}" for i in CALL_S if f"req_{i}" in df.columns]].sum(axis=1) > 0
 out["bc_train"] = f"{100 * _tr.mean():.0f}"
@@ -385,7 +385,7 @@ print(f"wrote {mp.name}")
 # WITHOUT claiming when it arrived: the sample is one year and has no baseline.
 SHIP = ["model_serving", "mlops_tooling", "containers", "cicd_testing", "cloud", "orchestration"]
 AIML = ["classical_ml", "deep_learning", "nlp", "computer_vision", "llm_apps", "agents",
-        "rag", "fine_tuning"]
+        "rag", "fine_tuning", "conversational_ai"]
 _ship = df[[f"req_{i}" for i in SHIP if f"req_{i}" in df.columns]].sum(axis=1) > 0
 _aiml = df[[f"req_{i}" for i in AIML if f"req_{i}" in df.columns]].sum(axis=1) > 0
 # Shipping is an ADDITION to modelling, not a replacement — so the measure that
@@ -572,6 +572,50 @@ out["late_families"] = (" and ".join(late) if len(late) < 3
 out["late_final_month_pct"] = f"{100 * _conc.max() * _base:.0f}" if len(late) else "0"
 out["sample_final_month_pct"] = f"{100 * _base:.0f}"
 out["sample_first_month"] = df["month"].min()
+
+# ── added at the December refresh (2026-12-19) ──────────────────────────────
+# Each replaces a sentence the refreshed figures made untrue, or one that was
+# typed where it should have been computed.
+from window import ADMITTED_LATE, before_admission, month_name  # noqa: E402
+
+# "Roughly one in six" judgements reach required — typed, and by now one in five.
+out["pct_judgements_required"] = f"{100 * df[REQ].values.mean():.0f}"
+# Ads whose region the crawler could not place: kept by its location filter,
+# published with a blank in `region`. None in the October snapshot.
+out["n_region_unstated"] = f"{int(df['region'].isna().sum()):,}"
+# The two additions to the vocabulary since the dated review, by job count.
+for _s in ("conversational_ai", "developer_advocacy"):
+    if f"req_{_s}" in df.columns:
+        out[f"n_req_{_s}"] = f"{int(df[f'req_{_s}'].sum()):,}"
+# The second- and third-closest pairs of titles. The page named "Data Engineer
+# and Analytics Engineer" as next after the closest; another pair is now nearer.
+_rank = sorted(dist.items(), key=lambda kv: kv[1])
+for _i, _nm in [(1, "second"), (2, "third")]:
+    out[f"{_nm}_pair_a"], out[f"{_nm}_pair_b"] = _rank[_i][0]
+    out[f"{_nm}_pair_d"] = f"{_rank[_i][1]:.2f}"
+# AI Engineer's nearest neighbour once the small automation family is set aside.
+_ai = sorted((v, (a if b == "AI Engineer" else b)) for (a, b), v in dist.items()
+             if "AI Engineer" in (a, b) and "AI Automation" not in (a, b))[0]
+out["near_ai_engineer_excl_automation"] = _ai[1]
+out["near_d_ai_engineer_excl_automation"] = f"{_ai[0]:.2f}"
+# What Data Scientist and AI Engineer share beyond the three-way core. The page
+# said "nothing"; whether that holds is now read from the data.
+_extra = (core["Data Scientist"] & core["AI Engineer"]) - shared
+out["core_ds_ai_beyond"] = ("have nothing in common" if not _extra else
+                            "share only " + " and ".join(sorted(sentence(LABEL.get(s, s)) for s in _extra)))
+# Python against seniority: the page said it "barely moves".
+if "seniority" in df.columns:
+    _lo, _hi = df[df["seniority"] == "entry"], df[df["seniority"] == "leadership"]
+    _dp = 100 * (_hi["req_python"].mean() - _lo["req_python"].mean())
+    out["sen_python_points"] = f"{abs(_dp):.0f}"
+    out["sen_python_direction"] = "falls" if _dp < 0 else "rises"
+# Families admitted to the crawler's title rules part-way through the window.
+for _f, _m in ADMITTED_LATE.items():
+    if _f in counts.index:
+        _b, _s = before_admission(df, _f)
+        out[f"admitted_month_{key(_f)}"] = month_name(_m)
+        out[f"before_admission_pct_{key(_f)}"] = f"{100 * _b:.0f}"
+        out[f"sample_before_admission_pct_{key(_f)}"] = f"{100 * _s:.0f}"
 
 block = "jobskills:\n" + "".join(f"  {k}: \"{v}\"\n" for k, v in out.items())
 vp = WWW / "_variables.yml"

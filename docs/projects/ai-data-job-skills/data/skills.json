@@ -102,6 +102,12 @@
   "area": "GenAI / LLM engineering"
  },
  {
+  "id": "conversational_ai",
+  "label": "Conversational AI",
+  "category": "genai",
+  "area": "GenAI / LLM engineering"
+ },
+ {
   "id": "fine_tuning",
   "label": "Fine-tuning",
   "category": "genai",
@@ -218,6 +224,12 @@
  {
   "id": "stakeholder_comms",
   "label": "Stakeholder communication",
+  "category": "soft",
+  "area": "Communication & leadership"
+ },
+ {
+  "id": "developer_advocacy",
+  "label": "Developer advocacy & technical writing",
   "category": "soft",
   "area": "Communication & leadership"
  },

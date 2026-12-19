@@ -24,7 +24,7 @@ for fam, var in [("AI Engineer","ai_engineer"),("Data Scientist","data_scientist
                  ("Data Engineer","data_engineer"),("Data Analyst","data_analyst"),
                  ("ML Engineer","ml_engineer"),("Analytics Engineer","analytics_engineer"),("AI Automation","ai_automation")]:
     g = df.family == fam
-    chk(f"n_{var}", g.sum()); chk(f"pct_{var}", round(100*g.mean()))
+    chk(f"n_{var}", f"{g.sum():,}"); chk(f"pct_{var}", round(100*g.mean()))
     chk(f"{var}_statistics", round(100*df.req_statistics[g].mean()))
 chk("all_stakeholder_comms", round(100*df.req_stakeholder_comms.mean()))
 chk("all_python", round(100*df.req_python.mean()))
@@ -45,7 +45,7 @@ chk("c26_pct_eng_inference", round(100*(E & ~D & I).mean()))
 chk("c26_pct_data_inference", round(100*(~E & D & I).mean()))
 vc = df.family[centre].value_counts()
 chk("c26_centre_title", vc.index[0]); chk("c26_centre_title_pct", round(100*vc.iloc[0]/centre.sum()))
-chk("c26_centre_not_data_scientist", 100-round(100*vc.iloc[0]/centre.sum()))
+chk("c26_centre_not_data_scientist", 100-round(100*(df.family[centre]=="Data Scientist").mean()))
 for reg, key in [((E & ~D & ~I),"eng_only"), ((E & D & ~I),"eng_data"),
                  ((E & ~D & I),"eng_inference"), ((~E & D & I),"data_inference")]:
     v = df.family[reg].value_counts()
@@ -85,4 +85,26 @@ if "seniority" in df.columns:
     chk("n_late_families", len(conc[conc >= 1.4]))
     chk("sample_final_month_pct", round(100 * base))
 
+# ── added at the December refresh (2026-12-19) ──────────────────────────────
+REQ = [c for c in df.columns if c.startswith("req_")]
+chk("months", f"{df.month.min()} to {df.month.max()}")
+chk("pct_judgements_required", round(100 * df[REQ].to_numpy().mean()))
+chk("n_region_unstated", f"{int(df.region.isna().sum()):,}")
+for s in ("conversational_ai", "developer_advocacy"):
+    chk(f"all_{s}", round(100 * df[f"req_{s}"].mean()))
+    chk(f"n_req_{s}", f"{int(df[f'req_{s}'].sum()):,}")
+aia = df[df.family == "AI Automation"]
+chk("before_admission_pct_ai_automation", round(100 * (aia.month < "2026-10").mean()))
+chk("sample_before_admission_pct_ai_automation", round(100 * (df.month < "2026-10").mean()))
+import numpy as np
+prof = df.groupby("family")[REQ].mean()
+pairs = sorted((float(np.linalg.norm(prof.loc[a] - prof.loc[b])), a, b)
+               for i, a in enumerate(prof.index) for b in prof.index[i + 1:])
+chk("closest_pair_d", f"{pairs[0][0]:.2f}")
+chk("second_pair_a", pairs[1][1]); chk("second_pair_b", pairs[1][2]); chk("second_pair_d", f"{pairs[1][0]:.2f}")
+chk("third_pair_a", pairs[2][1]); chk("third_pair_b", pairs[2][2]); chk("third_pair_d", f"{pairs[2][0]:.2f}")
+lo, hi = df[df.seniority == "entry"], df[df.seniority == "leadership"]
+chk("sen_python_points", round(abs(100 * (hi.req_python.mean() - lo.req_python.mean()))))
+
 print(f"\n{ok} figures verified against the CSV, {bad} mismatched")
+sys.exit(1 if bad else 0)  # a mismatch used to print and exit 0, so nothing that ran this could fail on it

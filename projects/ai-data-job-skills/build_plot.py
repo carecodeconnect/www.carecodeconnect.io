@@ -24,6 +24,7 @@ LABEL = {f"req_{v['id']}": v["label"] for v in VOCAB}
 AREA: dict[str, list[str]] = {}
 for v in VOCAB:
     AREA.setdefault(v["area"], []).append(v["id"])
+from window import window
 from palette import FAMILIES as _CANON, FAMILY_COLOUR as COLOUR, FAMILY_SYMBOL, INK, INK_MUTED, PANEL   # Okabe-Ito + shapes
 
 def top_skills(row) -> str:
@@ -31,7 +32,7 @@ def top_skills(row) -> str:
     return ", ".join(on[:6]) + (f" (+{len(on) - 6} more)" if len(on) > 6 else "") if on else "none named"
 
 df["hover"] = [f"<b>{t}</b><br>{f} · {r} · {m}<br><i>requires:</i> {s}"
-               for t, f, r, m, s in zip(df["title"], df["family"], df["region"], df["month"], df.apply(top_skills, axis=1))]
+               for t, f, r, m, s in zip(df["title"], df["family"], df["region"].fillna("region not stated"), df["month"], df.apply(top_skills, axis=1))]
 
 fig = go.Figure()
 # Families present in the data, in the canonical order, plus any the palette does
@@ -81,7 +82,7 @@ fig.update_layout(
     margin=dict(l=20, r=20, t=130, b=140), height=760, hoverlabel=dict(bgcolor="white", font_size=12),
 )
 fig.add_annotation(text=f"n = {len(df):,} de-duplicated job ads with a data / AI title, hiring in Germany, EU-wide, "
-                        "worldwide-remote or the UK, Apr–Oct 2026.", xref="paper", yref="paper", x=0, y=-0.21,
+                        f"worldwide-remote or the UK, {window(df)}.", xref="paper", yref="paper", x=0, y=-0.21,
                    showarrow=False, font=dict(size=11, color=INK_MUTED), xanchor="left")
 fig.add_annotation(text="www.carecodeconnect.io", xref="paper", yref="paper", x=0.995, y=0.01,
                    showarrow=False, font=dict(size=11, color=INK_MUTED), xanchor="right", yanchor="bottom")

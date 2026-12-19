@@ -74,3 +74,28 @@ publishing the repo's own notes at `/CLAUDE.html` and an image-credits file at
 `/projects/ai-data-job-skills/images/external/SOURCES.html`. Excluding them with
 `"!CLAUDE.md"` does not work in Quarto 1.8 — the entry is accepted and ignored — hence the
 positive list. **A new page must be `.qmd`, or be added to that list.**
+
+## Refreshing the AI / Data Job Skills page
+
+`projects/ai-data-job-skills/` is a published snapshot of Jobcrawler's skill judgements.
+Its two CSVs and `skills.json` are written by Jobcrawler's `scripts/eda-export.sh`
+(`skill-clusters.py plot … --www <this checkout>`), never edited by hand. After an export:
+
+```bash
+cd projects/ai-data-job-skills
+# 1. the judge record: run sql/judge.sql against the crawler's database and update
+#    data/judge.json. More than one row means a mixed pool, which the Method section
+#    must declare (it does, from the judge_* variables).
+# 2. the derived files, in this order (build_circles before build_stats):
+for s in build_circles build_stats build_figures build_plot build_conway \
+         build_titles build_titleplots build_shipping build_seniority; do uv run $s.py; done
+# 3. the checks
+uv run verify_against_csv.py          # recomputes the figures from the CSV; exits 1 on a mismatch
+cd ../.. && python3 -m unittest discover -s projects/ai-data-job-skills -p 'test_*.py'
+# 4. render, then run step 3's unittest again: it also checks the rendered page
+quarto render projects/ai-data-job-skills/index.qmd && quarto render projects.qmd
+```
+
+A skill added upstream arrives in `skills.json` on its own, but the groupings typed into
+the build scripts (`GENAI`, `CALL`, `AIML`, the Conway circles) do not follow it; the
+unittest fails until the new skill is placed in them.
