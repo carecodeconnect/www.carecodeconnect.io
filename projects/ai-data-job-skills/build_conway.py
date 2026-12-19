@@ -25,6 +25,7 @@ from matplotlib_venn import venn3, venn3_circles
 from matplotlib_venn.layout.venn3 import DefaultLayoutAlgorithm
 
 from palette import BLUE, VERMILLION, GREEN, WINE, INK, INK_MUTED, PANEL
+from window import window
 
 HERE = Path(__file__).resolve().parent
 SOURCE = "www.carecodeconnect.io"
@@ -32,7 +33,7 @@ IMG = HERE / "images"
 df = pd.read_csv(HERE / "data" / "ai-data-job-skills.csv")
 N = len(df)
 CAPTION = (f"n = {N:,} de-duplicated job ads with a data / AI title, hiring in Germany, EU-wide, "
-           f"worldwide-remote or the UK, Apr–Oct 2026.")
+           f"worldwide-remote or the UK, {window(df)}.")
 
 CONWAY = {
     "Hacking skills": ["python", "sql", "r", "scala_java", "typescript", "systems_lang",
@@ -43,7 +44,7 @@ CONWAY = {
     "Maths & statistics": ["statistics", "experimentation", "causal_inference", "forecasting",
                            "time_series", "quant_research", "classical_ml", "deep_learning",
                            "nlp", "computer_vision", "recsys_ranking"],
-    "Substantive expertise": ["stakeholder_comms", "customer_facing", "product_analytics",
+    "Substantive expertise": ["stakeholder_comms", "customer_facing", "developer_advocacy", "product_analytics",
                               "research", "bi_dashboards", "data_governance"],
 }
 # Our 2026 circles: the three things the ads actually cluster into. Stakeholder
@@ -62,7 +63,8 @@ OURS = {
     "Statistics & Inference": ["statistics", "experimentation", "causal_inference", "forecasting", "time_series",
                   "quant_research", "classical_ml", "product_analytics", "bi_dashboards"],
     "LLM & agent engineering": ["llm_apps", "agents", "rag", "model_evaluation", "fine_tuning",
-                                "llm_observability", "responsible_ai", "nlp", "deep_learning"],
+                                "llm_observability", "responsible_ai", "conversational_ai", "nlp",
+                                "deep_learning"],
 }
 ORDER = ("100", "010", "110", "001", "101", "011", "111")
 
@@ -300,7 +302,7 @@ fig.suptitle("What is data science? Sixteen years apart", x=0.03, ha="left", fon
              fontweight="bold", color=INK, y=0.992)
 fig.text(0.03, 0.012, "Above: Drew Conway, \u201cThe Data Science Venn Diagram\u201d, 2010, reproduced with attribution.\n"
          "Below: this page's circles, drawn in the same idiom \u2014 equal circles, named regions \u2014 from\n"
-         f"{N:,} European and UK data / AI job ads, Apr\u2013Oct 2026. Region shares are given on the page.",
+         f"{N:,} European and UK data / AI job ads, {window(df)}. Region shares are given on the page.",
          fontsize=8.5, color=INK_MUTED, va="bottom", linespacing=1.45)
 fig.subplots_adjust(left=0.03, right=0.97, top=0.925, bottom=0.065, hspace=0.12)
 for ax_, label in ((axT, "2010 — Drew Conway's answer"),

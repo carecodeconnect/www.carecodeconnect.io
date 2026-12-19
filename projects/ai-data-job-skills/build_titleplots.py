@@ -25,6 +25,8 @@ from plotnine import (aes, coord_flip, element_blank, element_text, facet_wrap,
                       scale_y_continuous, theme, theme_grey)
 
 from palette import BLUE, VERMILLION, GREY, INK_MUTED
+from window import window
+from figfont import FONT
 
 HERE = Path(__file__).resolve().parent
 IMG = HERE / "images"
@@ -35,6 +37,8 @@ REQ = [c for c in df.columns if c.startswith("req_")]
 
 NICE = {"nlp": "NLP", "rag": "RAG", "sql": "SQL", "r": "R", "bi_dashboards": "BI dashboards",
         "llm_apps": "LLM applications", "llm_observability": "LLM observability",
+        "conversational_ai": "conversational AI",
+        "developer_advocacy": "developer advocacy and technical writing",
         "apis_services": "APIs and services", "cicd_testing": "CI/CD and testing",
         "mlops_tooling": "MLOps tooling", "dbt_modelling": "dbt modelling", "python": "Python",
         "quant_research": "quantitative research", "stakeholder_comms": "stakeholder communication",
@@ -55,9 +59,9 @@ if [f for f in _present if f not in _CANON]:
     print("   note: families not in the canonical order, appended: "
           + ", ".join(f for f in _present if f not in _CANON))
 TRAIN = ["classical_ml", "deep_learning", "fine_tuning", "computer_vision", "recsys_ranking"]
-CALL = ["llm_apps", "agents", "rag", "llm_observability"]
+CALL = ["llm_apps", "agents", "rag", "llm_observability", "conversational_ai"]
 
-BASE = (theme_grey(base_size=10)
+BASE = (theme_grey(base_size=10, base_family=FONT)
         + theme(plot_title=element_text(weight="bold", size=12),
                 plot_subtitle=element_text(color=INK_MUTED, size=8.5),
                 plot_caption=element_text(color=INK_MUTED, size=7.5, ha="left"),
@@ -161,8 +165,8 @@ def build_vs_call() -> None:
                          "or trained to the share requiring that\none be called over an API. Titles in "
                          "the approximate order each entered data and AI hiring, oldest at the top.",
                 caption=f"Building = classical ML, deep learning, fine-tuning, computer vision, "
-                        f"recommenders. Calling = LLM applications, retrieval, agents, observability.\n"
-                        f"n = {N:,} de-duplicated job ads, Apr\u2013Oct 2026. {SOURCE}",
+                        f"recommenders.\nCalling = LLM applications, retrieval, agents, conversational AI, observability.\n"
+                        f"n = {N:,} de-duplicated job ads, {window(df)}. {SOURCE}",
                 x="", y="% of that title's ads")
          + BASE + theme(figure_size=(9, 5.4)))
     out = IMG / "build-vs-call.png"

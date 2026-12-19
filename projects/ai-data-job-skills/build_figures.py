@@ -31,8 +31,10 @@ for v in VOCAB:
     AREA.setdefault(v["area"], []).append(v["id"])
 N_SKILLS = len([c for c in REQ if c[4:] in LABEL])
 from palette import BLUE, VERMILLION as ORANGE, PURPLE, GREY, INK, INK_MUTED  # Okabe-Ito, see palette.py
+from window import ADMITTED_LATE, window
+from figfont import FONT
 CAPTION = (f"n = {N:,} de-duplicated job ads with a data / AI title, hiring in Germany, EU-wide, worldwide-remote or the UK, "
-           "Apr–Oct 2026.\nSkill requirements read from each ad's full description by a model judge (Jev); "
+           f"{window(df)}.\nSkill requirements read from each ad's full description by a model judge (Jev); "
            "'required' means the ad asks for it.")
 # Source credit, bottom-right of every figure, so a screenshot taken out of
 # context still says where it came from (owner, 2026-10-08).
@@ -42,7 +44,7 @@ SOURCE = "www.carecodeconnect.io"
 def src_at(corner: str):
     """Put the source credit in the named corner of the panel."""
     return theme(plot_tag_position=corner)
-BASE = (theme_grey(base_size=11)
+BASE = (theme_grey(base_size=11, base_family=FONT)
         + theme(plot_title=element_text(weight="bold"), plot_subtitle=element_text(color=INK_MUTED, size=9),
                 plot_caption=element_text(color=INK_MUTED, size=8, ha="left"), panel_grid_major_y=element_blank(),
                 plot_tag=element_text(color=INK_MUTED, size=7.5),
@@ -68,12 +70,13 @@ def roles() -> None:
          # counted. Computed, so it follows the data if the ranking ever changes.
          + labs(title=f'"{_t1}" is the most advertised data / AI title',
                 subtitle=f"{_p1:.0f}% of {N:,} job ads, ahead of {_t2} ({_p2:.0f}%) and {_t3} ({_p3:.0f}%)",
-                caption="n = {:,} de-duplicated job ads with a data / AI title, hiring in Germany, EU-wide, "
-                        "worldwide-remote or the UK, Apr-Oct 2026. Titles are the employer's own, matched by "
-                        "regular expression over the job title.\nEach family groups the variants of a title: "
+                # Three lines, not two: the two-line caption ran off the right edge
+                # of the figure and lost the end of both sentences.
+                caption=f"n = {N:,} de-duplicated job ads with a data / AI title, hiring in Germany, EU-wide, "
+                        f"worldwide-remote or the UK, {window(df, '-')}.\nTitles are the employer's own, matched by "
+                        "regular expression over the job title. Each family groups the variants of a title:\n"
                         "'AI Automation' covers AI, agentic, intelligent and workflow automation roles "
-                        "(Engineer, Specialist, Lead); 'Forward Deployed' includes Solutions Engineer."
-                        .format(N),
+                        "(Engineer, Specialist, Lead); 'Forward Deployed' includes Solutions Engineer.",
                 tag=SOURCE, x="", y="% of job ads") + BASE + theme(figure_size=(9, 4)) + src_at("bottomright"))
     p.save(IMG / "roles.png", dpi=200, verbose=False)
 
@@ -228,9 +231,16 @@ def demand_by_role() -> None:
         d["lab"] = [f"{x:.0f}%" for x in d["pct"]]
         note = ""
         if counts[fam] < CAUTION_MAX_N:
-            note = (f"\nTreat these percentages with caution: {counts[fam]} job ads is a small base, and this "
-                    "family entered the crawler's title rules late,\nso its ads come from a shorter stretch of "
-                    "the window than the other titles'.")
+            # Only a family with a recorded admission month is called late. The
+            # line used to say so of every small family, which was false for the
+            # rare-but-always-collected ones (Quantitative Researcher, Analytics
+            # Engineer) — the page's own prose already made that distinction.
+            note = (f"\nTreat these percentages with caution: {counts[fam]} job ads is a small base"
+                    + (", and this family entered the crawler's title rules late,\nso its ads come from "
+                       "a shorter stretch of the window than the other titles'."
+                       if fam in ADMITTED_LATE else
+                       ": a rare title in this pool,\nso a single ad moves a figure by "
+                       f"about {100 / counts[fam]:.0f} point{'' if round(100 / counts[fam]) == 1 else 's'}."))
         p = (ggplot(d, aes("label", "pct")) + geom_col(width=0.7, fill=BLUE)
              + geom_text(aes(label="lab"), ha="left", nudge_y=0.8, size=7.5, color=INK)
              + coord_flip()

@@ -18,7 +18,7 @@ and are marked as such:
     ad text and that is not changing (owner, 2026-10-08).
 
 The era given for each title is background, not a measurement: the sample covers
-Apr–Oct 2026 only and can say nothing about when a title appeared.
+one part of 2026 only and can say nothing about when a title appeared.
 """
 from pathlib import Path
 import json
@@ -26,6 +26,8 @@ import re
 
 import numpy as np
 import pandas as pd
+
+from window import ADMITTED_LATE, before_admission, month_name
 
 HERE = Path(__file__).resolve().parent
 df = pd.read_csv(HERE / "data" / "ai-data-job-skills.csv")
@@ -75,7 +77,7 @@ def phrase_count(fam, phrase):
 # "Building or training a model" vs "calling someone else's over an API" — the
 # distinction the page needs to make explicit (owner, 2026-10-08).
 TRAIN = ["classical_ml", "deep_learning", "fine_tuning", "computer_vision", "recsys_ranking"]
-CALL = ["llm_apps", "agents", "rag", "llm_observability"]
+CALL = ["llm_apps", "agents", "rag", "llm_observability", "conversational_ai"]
 
 # Phrases the extraction returns that carry no information about a role.
 STOP = {"engineering", "multitasking", "communication", "teamwork", "collaboration",
@@ -128,7 +130,7 @@ ORDER = [
      "they describe wiring an LLM into a business process rather than building a model. The QA, "
      "industrial and robotic-process senses of the word are excluded; they are a different job. "
      "**Read its share as a floor, not a measurement:** the crawler only began admitting these "
-     "titles in the final week of this window, and only began searching sources for them the "
+     "titles in October, part-way through this window, and only began searching sources for them the "
      "day after, so earlier months caught them only incidentally, through other search terms."),
 ]
 
@@ -160,6 +162,8 @@ QUOTES = {
 
 NICE = {"nlp": "NLP", "rag": "RAG", "sql": "SQL", "r": "R", "bi_dashboards": "BI dashboards",
         "llm_apps": "LLM applications", "llm_observability": "LLM observability",
+        "conversational_ai": "conversational AI",
+        "developer_advocacy": "developer advocacy and technical writing",
         "apis_services": "APIs and services", "cicd_testing": "CI/CD and testing",
         "mlops_tooling": "MLOps tooling", "dbt_modelling": "dbt modelling",
         "python": "Python", "quant_research": "quantitative research",
@@ -237,7 +241,7 @@ for i, (fam, era, blurb) in enumerate(ORDER, start=1):
     SHIPC = ["model_serving", "mlops_tooling", "containers", "cicd_testing", "cloud",
              "orchestration"]
     MODELC = ["classical_ml", "deep_learning", "nlp", "computer_vision", "llm_apps", "agents",
-              "rag", "fine_tuning"]
+              "rag", "fine_tuning", "conversational_ai"]
     sh = g[[f"req_{s}" for s in SHIPC if f"req_{s}" in g.columns]].sum(axis=1) > 0
     md = g[[f"req_{s}" for s in MODELC if f"req_{s}" in g.columns]].sum(axis=1) > 0
     tr = g[[f"req_{s}" for s in TRAIN]].sum(axis=1) > 0
@@ -273,8 +277,19 @@ for i, (fam, era, blurb) in enumerate(ORDER, start=1):
         # earlier draft asserted both for every small family, which was false
         # for Quantitative Researcher: it is small AND under-represented in the
         # final month (it was never admitted late, it is simply rare).
-        late = LATE_CONC.get(fam, 0) >= 1.4
-        tail = (" On top of that it entered the crawler's title rules late — "
+        # Lateness is read from the recorded admission month where there is one
+        # (window.ADMITTED_LATE). The final-month test alone stopped flagging
+        # AI Automation once the window ran two months past its admission.
+        if fam in ADMITTED_LATE:
+            _b, _s = before_admission(df, fam)
+            tail = (" On top of that it entered the crawler's title rules in "
+                    f"{month_name(ADMITTED_LATE[fam])}, part-way through the window — {pct(_b)}% of "
+                    f"its ads are dated before then against {pct(_s)}% for the sample — so a "
+                    "difference against another title here may be when the ads were collected "
+                    "rather than what the title asks for.")
+        else:
+          late = LATE_CONC.get(fam, 0) >= 1.4
+          tail = (" On top of that it entered the crawler's title rules late — "
                 f"{pct(LATE_CONC[fam] * BASE_FINAL)}% of its ads fall in the final month against "
                 f"{pct(BASE_FINAL)}% for the sample — so a difference against another title here "
                 "may be when the ads were collected rather than what the title asks for."

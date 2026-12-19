@@ -1,8 +1,8 @@
 ---
 title: "AI / Data Job Skills"
-subtitle: "Across ~3,100 job ads European employers posted in 2026, AI and data work has spread beyond the Data Scientist title: a spread of titles divides the skills between them, and a data scientist ad now asks for deployment as well as a model."  # one sentence, the upshot of the executive summary. The count is rounded on purpose: YAML front matter cannot expand {{< var >}}, so an exact n would go stale at the next refresh.
+subtitle: "Across ~3,900 job ads European employers posted in 2026, AI and data work has spread beyond the Data Scientist title: a spread of titles divides the skills between them, and a data scientist ad now asks for deployment as well as a model."  # one sentence, the upshot of the executive summary. The count is rounded on purpose: YAML front matter cannot expand {{< var >}}, so an exact n would go stale at the next refresh.
 date: 2026-10-08
-date-modified: 2026-10-14
+date-modified: 2026-12-19
 toc: true
 bibliography: references.bib
 nocite: |
@@ -29,7 +29,7 @@ Three results behind those answers:
 
 ![](images/roles.png){fig-alt="Bar chart of the job-title families as a share of the job ads"}
 
-**One family is not comparable with the others.** AI Automation entered the crawler's title rules in the final days of the window, so its {{< var jobskills.pct_ai_automation >}}% share is a floor rather than a measurement: {{< var jobskills.late_final_month_pct >}}% of its {{< var jobskills.n_ai_automation >}} job ads fall in the final month, against {{< var jobskills.sample_final_month_pct >}}% for the sample as a whole. The earlier ones reached the pool through a backfill from a second source rather than through the crawler's own searches, so the family was never collected at a steady rate. Its skill profile is unaffected; only its size is.
+**One family is not comparable with the others.** AI Automation entered the crawler's title rules in {{< var jobskills.admitted_month_ai_automation >}}, part-way through the window, so its {{< var jobskills.pct_ai_automation >}}% share is a floor rather than a measurement: {{< var jobskills.before_admission_pct_ai_automation >}}% of its {{< var jobskills.n_ai_automation >}} job ads are dated before that month, against {{< var jobskills.sample_before_admission_pct_ai_automation >}}% for the sample as a whole. Those earlier ones reached the pool through a backfill from a second source rather than through the crawler's own searches, so the family was never collected at a steady rate. Its skill profile is unaffected; only its size is.
 
 The rarest titles are Analytics Engineer ({{< var jobskills.pct_analytics_engineer >}}%) and Quantitative Researcher ({{< var jobskills.pct_quantitative_researcher >}}%); "AI Engineer" includes variants such as "Senior Software Engineer – AI".
 
@@ -41,7 +41,7 @@ The rarest titles are Analytics Engineer ({{< var jobskills.pct_analytics_engine
 
 - **Entry-level is {{< var jobskills.sen_pct_entry >}}%** of the sample — {{< var jobskills.sen_n_entry >}} job ads across {{< var jobskills.n_titles >}} titles. The one title that advertises it at any scale is {{< var jobskills.sen_most_entry_family >}}, at {{< var jobskills.sen_most_entry_pct >}}%.
 - **The titles differ sharply.** Senior-and-above runs from {{< var jobskills.sen_least_senior_pct >}}% ({{< var jobskills.sen_least_senior_family >}}) to {{< var jobskills.sen_most_senior_pct >}}% ({{< var jobskills.sen_most_senior_family >}}) — a spread of {{< var jobskills.sen_family_spread >}} points. The newer engineering titles skew senior; the analyst and researcher titles carry what junior hiring there is.
-- **What changes with level is responsibility, not tooling.** {{< var jobskills.sen_climb_skill >}} is the skill that moves most across the five levels — {{< var jobskills.sen_climb_entry >}}% of entry ads against {{< var jobskills.sen_climb_leadership >}}% of leadership ads, a climb of {{< var jobskills.sen_climb_points >}} points. Python barely moves ({{< var jobskills.sen_python_entry >}}% to {{< var jobskills.sen_python_leadership >}}%). A senior ad is not asking for different tools.
+- **What changes with level is responsibility, not tooling.** {{< var jobskills.sen_climb_skill >}} is the skill that moves most across the five levels — {{< var jobskills.sen_climb_entry >}}% of entry ads against {{< var jobskills.sen_climb_leadership >}}% of leadership ads, a climb of {{< var jobskills.sen_climb_points >}} points. Python does not climb with it: it {{< var jobskills.sen_python_direction >}} by {{< var jobskills.sen_python_points >}} points ({{< var jobskills.sen_python_entry >}}% to {{< var jobskills.sen_python_leadership >}}%). A senior ad is not asking for more tools.
 - **This is what the ads ask for, not what the market contains.** A crawler built to find roles for an experienced candidate will over-sample senior ads, and the filters that select these job ads are not neutral between levels. Read the ranking across titles, not the level as a population estimate.
 
 ::: {.callout-note collapse="true" appearance="simple"}
@@ -49,7 +49,7 @@ The rarest titles are Analytics Engineer ({{< var jobskills.pct_analytics_engine
 ## Where the job ads come from {.unnumbered}
 
 - **{{< var jobskills.n_ads >}} job ads**, de-duplicated, with a data / AI title: AI Engineer {{< var jobskills.n_ai_engineer >}}, Data Scientist {{< var jobskills.n_data_scientist >}}, Data Engineer {{< var jobskills.n_data_engineer >}}, Forward Deployed {{< var jobskills.n_forward_deployed >}}, Data Analyst {{< var jobskills.n_data_analyst >}}, ML Engineer {{< var jobskills.n_ml_engineer >}}, Research Scientist {{< var jobskills.n_research_scientist >}}, Analytics Engineer {{< var jobskills.n_analytics_engineer >}}, Quantitative Researcher {{< var jobskills.n_quantitative_researcher >}}.
-- **Where they hire:** Germany, EU-wide remote, worldwide remote, or the UK. Live {{< var jobskills.months >}}.
+- **Where they hire:** Germany, EU-wide remote, worldwide remote, or the UK. Live {{< var jobskills.months >}}. {{< var jobskills.n_region_unstated >}} ads passed the crawler's location filter without a region it could name; they are counted, and their region is blank in the published file.
 - **Where they come from:** employers' own boards and careers pages, aggregators, and a curated feed. The published data carries no source or employer, and the same opening reached by two routes counts once (matched on URL and on company + title).
 - **Titles come from the ad**, by regular expression over the job title; "AI Engineer" includes variants such as "Senior Software Engineer – AI".
 - **Not a random sample.** These are the ads a personal crawler targets, so they describe what the titles ask for, not how many of each exist.
@@ -61,8 +61,10 @@ The rarest titles are Analytics Engineer ({{< var jobskills.pct_analytics_engine
 
 Scores come from the production pipeline of **jobcrawler**, a personal job-board crawler that scrapes employer ATS boards, filters by title and location with deterministic rules, and stores each ad. After storage every ad is read once by **[Jev](https://typesafe.ai)** ([TypeSafe](https://typesafe.ai)'s [System One](https://typesafe.ai/blog/introducing-system-one-models-and-jev) model [@typesafe2026], version {{< var jobskills.judge_version >}}), which answers typed questions and returns probabilities rather than text.
 
+**Two versions of Jev scored this pool.** Every ad was re-read on the current {{< var jobskills.n_skills >}}-question vocabulary from mid-October, and the judge moved from version {{< var jobskills.judge_earlier_version >}} to {{< var jobskills.judge_version >}} on {{< var jobskills.judge_version_changed_on >}}, part-way through. Of the ads published here, {{< var jobskills.judge_pool_ads_earlier_version >}} were scored by the earlier version and {{< var jobskills.judge_pool_ads_version >}} by the current one. Both were asked the same questions and held to the same threshold. But no ad was read by both, and the earlier version read mostly the older ads — so a difference between the two versions cannot be told apart from a difference between older and newer ads, and it was not measured. That bears most on any comparison across months, which this page does not make. Comparisons between titles are less exposed, because every title was scored partly by each version, though not in equal shares.
+
 - For each of **{{< var jobskills.n_skills >}} tracked skills** Jev answers one four-level question: does the ad *not involve* the skill, *mention it in passing*, list it as *nice to have*, or *require* it. One question per skill, so an answer cannot contradict itself, and the same question is answered for every ad — which is the only reason the percentages compare across titles.
-- An ad requires the skill when "required" reaches probability {{< var jobskills.judge_required_threshold >}}. Most judgements come back "not involved"; roughly one in six reaches "required".
+- An ad requires the skill when "required" reaches probability {{< var jobskills.judge_required_threshold >}}. Most judgements come back "not involved"; {{< var jobskills.pct_judgements_required >}}% reach "required".
 - Jev has no part in choosing the ads: the pool is gathered and filtered by rules.
 - Cost: about 6k input tokens per ad, under a cent.
 
@@ -98,7 +100,7 @@ That ranking is the whole market at once, and it hides the structure: a skill ne
 
 - **Engineering, deployment & AI** — {{< var jobskills.c26_n_skills_eng >}} skills, {{< var jobskills.c26_pct_eng >}}% of ads. Shipping software and building on LLMs fall in one group. Most required: {{< var jobskills.c26_members_eng >}}.
 - **Data platform** — {{< var jobskills.c26_n_skills_data >}} skills, {{< var jobskills.c26_pct_data >}}%. Most required: {{< var jobskills.c26_members_data >}}.
-- **Statistics & inference** — {{< var jobskills.c26_n_skills_inference >}} skills, {{< var jobskills.c26_pct_inference >}}%. Classical ML, deep learning and computer vision cluster here, not with LLM work. Most required: {{< var jobskills.c26_members_inference >}}.
+- **Statistics & inference** — {{< var jobskills.c26_n_skills_inference >}} skills, {{< var jobskills.c26_pct_inference >}}%. {{< var jobskills.c26_ml_home >}} Most required: {{< var jobskills.c26_members_inference >}}.
 - **Communication** — {{< var jobskills.c26_n_skills_ground >}} skills, {{< var jobskills.c26_pct_ground >}}%, in every region. The ground, not a circle. Most required: {{< var jobskills.c26_members_ground >}}.
 
 ::: {.callout-note collapse="true" appearance="simple"}
@@ -114,6 +116,8 @@ A weekly review reads that ranking and proposes additions; a human accepts or re
 
 - **Accepted** — software engineering ({{< var jobskills.mentions_accepted_software_engineering >}} jobs), data governance ({{< var jobskills.mentions_accepted_data_governance >}}), APIs and integration ({{< var jobskills.mentions_accepted_apis_services >}}), responsible AI ({{< var jobskills.mentions_accepted_responsible_ai >}}).
 - **Rejected** — "problem-solving" ({{< var jobskills.mentions_rejected_problem_solving >}} jobs) and English and German ({{< var jobskills.mentions_rejected_languages >}} between them) are traits and languages rather than skills; "data science" ({{< var jobskills.mentions_rejected_data_science >}}) is the name of the field.
+
+Two skills have joined the list since that review, each re-scoring every ad: **conversational AI** — chatbots, assistants and other multi-turn interfaces — required in {{< var jobskills.n_req_conversational_ai >}} job ads ({{< var jobskills.all_conversational_ai >}}%), most of them AI Engineer ({{< var jobskills.ai_engineer_conversational_ai >}}% of that title) and AI Automation ({{< var jobskills.ai_automation_conversational_ai >}}%); and **developer advocacy & technical writing** — talks, documentation, tutorials, community work — required in {{< var jobskills.n_req_developer_advocacy >}} ({{< var jobskills.all_developer_advocacy >}}%), most often of Forward Deployed ads ({{< var jobskills.forward_deployed_developer_advocacy >}}%).
 
 Adding "software engineering" overturned one of this page's own findings: before it was tracked, Data Scientist and AI Engineer appeared to share no core skill at all. Every figure regenerates whenever the vocabulary moves (vocabulary as of {{< var jobskills.vocab_date >}}).
 :::
@@ -168,7 +172,7 @@ Each title's profile is the share of its ads requiring each skill; an edge is th
 
 {{< include _titles-diagram.qmd >}}
 
-The closest pair on the map is {{< var jobskills.closest_pair_a >}} and {{< var jobskills.closest_pair_b >}} at {{< var jobskills.closest_pair_d >}} — the automation titles ask for very nearly what AI Engineer ads ask for. Data Engineer and Analytics Engineer are next at {{< var jobskills.d_analytics_engineer__data_engineer >}}, and reach the rest of the market only through Data Analyst. Data Scientist, AI Engineer and ML Engineer share {{< var jobskills.n_core_shared >}} required skills — {{< var jobskills.core_shared >}} — and beyond those, Data Scientist and AI Engineer have nothing in common.
+The closest pair on the map is {{< var jobskills.closest_pair_a >}} and {{< var jobskills.closest_pair_b >}} at {{< var jobskills.closest_pair_d >}} — the automation titles ask for very nearly what AI Engineer ads ask for. Next are {{< var jobskills.second_pair_a >}} and {{< var jobskills.second_pair_b >}} at {{< var jobskills.second_pair_d >}}, then {{< var jobskills.third_pair_a >}} and {{< var jobskills.third_pair_b >}} at {{< var jobskills.third_pair_d >}}. Data Engineer and Analytics Engineer reach the rest of the market only through Data Analyst. Data Scientist, AI Engineer and ML Engineer share {{< var jobskills.n_core_shared >}} required skills — {{< var jobskills.core_shared >}} — and beyond those, Data Scientist and AI Engineer {{< var jobskills.core_ds_ai_beyond >}}.
 
 By skill area:
 
@@ -176,7 +180,7 @@ By skill area:
 - **GenAI / LLM engineering** is its mirror — {{< var jobskills.area_genai_llm_engineering_data_scientist >}}% against {{< var jobskills.area_genai_llm_engineering_ai_engineer >}}%.
 - **Machine learning** itself is nearly even — {{< var jobskills.area_machine_learning_data_scientist >}}% against {{< var jobskills.area_machine_learning_ai_engineer >}}%.
 
-Where AI Engineer comes from: its nearest neighbour is ML Engineer ({{< var jobskills.d_ai_engineer__ml_engineer >}}), and Data Engineer is {{< var jobskills.d_ai_engineer__data_engineer >}} away — further than Data Scientist. One skill crosses the divide: model evaluation is required in {{< var jobskills.ai_engineer_model_evaluation >}}% of AI Engineer ads and {{< var jobskills.data_scientist_model_evaluation >}}% of Data Scientist ads, against {{< var jobskills.data_engineer_model_evaluation >}}% of Data Engineer ads. Within the {{< var jobskills.n_eng_ads >}} engineering ads, evals run at {{< var jobskills.pct_evals_base_eng >}}% overall but {{< var jobskills.pct_evals_from_ab >}}% where A/B experimentation is also required (odds ratio {{< var jobskills.or_evals_ab >}}, p {{< var jobskills.p_evals_ab >}}). LLM observability shows no such link (odds ratio {{< var jobskills.or_obs_stats >}}, p {{< var jobskills.p_obs_stats >}}).
+Where AI Engineer comes from: setting the small automation family aside, its nearest neighbour is {{< var jobskills.near_ai_engineer_excl_automation >}} ({{< var jobskills.near_d_ai_engineer_excl_automation >}}), and Data Engineer is {{< var jobskills.d_ai_engineer__data_engineer >}} away — further than Data Scientist. One skill crosses the divide: model evaluation is required in {{< var jobskills.ai_engineer_model_evaluation >}}% of AI Engineer ads and {{< var jobskills.data_scientist_model_evaluation >}}% of Data Scientist ads, against {{< var jobskills.data_engineer_model_evaluation >}}% of Data Engineer ads. Within the {{< var jobskills.n_eng_ads >}} engineering ads, evals run at {{< var jobskills.pct_evals_base_eng >}}% overall but {{< var jobskills.pct_evals_from_ab >}}% where A/B experimentation is also required (odds ratio {{< var jobskills.or_evals_ab >}}, p {{< var jobskills.p_evals_ab >}}). LLM observability shows no such link (odds ratio {{< var jobskills.or_obs_stats >}}, p {{< var jobskills.p_obs_stats >}}).
 
 Each dot is one job ad, placed by the {{< var jobskills.n_skills >}} skills it requires ([t-SNE](https://www.jmlr.org/papers/v9/vandermaaten08a.html) [@maaten2008]: nearby dots have similar requirements, and distances across the map carry no scale). Click a title in the legend to hide it.
 
@@ -213,7 +217,7 @@ The remaining {{< var jobskills.mlx_silent_nothing >}} ads name neither the conc
 - **A snapshot, not a trend.** The window is {{< var jobskills.months >}} — enough to show how the work is divided today, but nothing here tracks when it divided.
 - **Read by a model, not a person.** A second model, asked the same question independently, agrees moderately (Cohen's κ ≈ {{< var jobskills.mlx_kappa >}}).
 - **Not a random sample, and the sampling frame moved.** These are the ads one crawler targets, so they describe what these titles ask for, not how many of each exist. The crawler is an ingestion pipeline under active development: title rules, regions and sources were all widened during the window, so a title's *share* reflects when the crawler started looking for it as much as how often employers post it. Shares are the least trustworthy numbers on this page; what each title asks for, measured within that title, is the most.
-- **Not every title was collected for the whole window.** {{< var jobskills.late_families >}} entered the crawler's title rules after collection had begun: {{< var jobskills.late_final_month_pct >}}% of its job ads fall in the final month, against {{< var jobskills.sample_final_month_pct >}}% for the sample. Its skill profile stands; its count is a floor.
+- **Not every title was collected for the whole window.** AI Automation entered the crawler's title rules in {{< var jobskills.admitted_month_ai_automation >}}, after collection had begun: {{< var jobskills.before_admission_pct_ai_automation >}}% of its job ads are dated before then, against {{< var jobskills.sample_before_admission_pct_ai_automation >}}% for the sample. Its skill profile stands; its count is a floor.
 - **So:** read every percentage as approximate. A gap as wide as statistics — {{< var jobskills.data_scientist_statistics >}}% of Data Scientist ads against {{< var jobskills.ai_engineer_statistics >}}% of AI Engineer ads — is unlikely to be an artefact of a few points of noise; a gap of a few points may well be.
 
 ## References

@@ -19,12 +19,13 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 from palette import BLUE, GREY, INK, INK_MUTED, ORANGE, SKY
+from window import window
 
 HERE = Path(__file__).resolve().parent
 df = pd.read_csv(HERE / "data" / "ai-data-job-skills.csv")
 SHIP = ["model_serving", "mlops_tooling", "containers", "cicd_testing", "cloud", "orchestration"]
 AIML = ["classical_ml", "deep_learning", "nlp", "computer_vision", "llm_apps", "agents",
-        "rag", "fine_tuning"]
+        "rag", "fine_tuning", "conversational_ai"]
 ship = df[[f"req_{s}" for s in SHIP if f"req_{s}" in df.columns]].sum(axis=1) > 0
 aiml = df[[f"req_{s}" for s in AIML if f"req_{s}" in df.columns]].sum(axis=1) > 0
 
@@ -71,12 +72,12 @@ HEAD = ("Most job ads that want a model also want it running in production"
         "Wanting a model and wanting it running are mostly separate asks")
 fig.suptitle(HEAD, fontsize=14,
              fontweight="bold", color=INK, x=0.015, ha="left", y=0.99)
-fig.text(0.015, 0.925, "Model = classical ML, deep learning, NLP, computer vision, LLM apps, agents, RAG or fine-tuning.\n"
+fig.text(0.015, 0.925, "Model = classical ML, deep learning, NLP, computer vision, LLM apps, agents, RAG, conversational AI or fine-tuning.\n"
                        "Deployment = serving, MLOps, containers, CI/CD, cloud or orchestration.",
          fontsize=9, color=INK_MUTED, ha="left", va="top")
 fig.text(0.015, 0.045,
          f"n = {len(df):,} de-duplicated job ads with a data / AI title, hiring in Germany, EU-wide,\n"
-         "worldwide-remote or the UK, Apr-Oct 2026 — collected by a personal job-board crawler and\n"
+         f"worldwide-remote or the UK, {window(df, '-')} — collected by a personal job-board crawler and\n"
          "scored by a model judge against a fixed vocabulary.   www.carecodeconnect.io",
          fontsize=8.5, color=INK_MUTED, ha="left", va="bottom")
 fig.subplots_adjust(top=0.80, bottom=0.30, left=0.21, right=0.98)

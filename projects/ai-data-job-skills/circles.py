@@ -14,7 +14,9 @@ differences are the point:
   - the data-platform skills (SQL, dbt, pipelines, warehouse, BI, governance,
     streaming, Spark, orchestration) form a group of their own. The hand-drawn
     version had buried them inside "software engineering & deployment".
-  - deep learning and computer vision sit with statistics and classical ML, not
+  - (as first drawn, October 2026; by December both had moved to the engineering
+    group, and build_circles.py now states where they fall rather than assuming)
+    deep learning and computer vision sit with statistics and classical ML, not
     with LLM work — so the circle previously labelled new contained skills that
     predate LLMs by a decade.
   - communication, mentoring and customer-facing form a fourth group required by
@@ -51,7 +53,7 @@ def circles(df: pd.DataFrame) -> dict[str, list[str]]:
     arbitrary and changes as the pool grows."""
     grp = _cluster(df)
     has = lambda g, *ids: any(c[4:] in ids for c in grp[g])
-    ground = min(grp, key=lambda g: len(grp[g]))                       # the 3-skill soft group
+    ground = min(grp, key=lambda g: len(grp[g]))                       # the small soft-skills group
     data = next(g for g in grp if g != ground and has(g, "dbt_modelling", "warehouse"))
     inference = next(g for g in grp if g not in (ground, data) and has(g, "statistics", "causal_inference"))
     eng = next(g for g in grp if g not in (ground, data, inference))

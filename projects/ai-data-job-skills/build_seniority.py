@@ -26,6 +26,7 @@ from plotnine import (aes, coord_flip, element_blank, element_text, geom_col, ge
                       scale_y_continuous, theme, theme_grey)
 
 from palette import INK_MUTED, SENIORITY_RAMP, SENIORITY_ORDER
+from figfont import FONT
 
 HERE = Path(__file__).resolve().parent
 IMG = HERE / "images"
@@ -113,7 +114,7 @@ g = (ggplot(s, aes("family", "pct", fill="level"))
                     "worldwide-remote or the UK.\nSegments below 6% are left unlabelled. "
                     "Seniority is the judge's reading of the ad, not a stated field.",
             x="", y="% of the title family's job ads")
-     + theme_grey(base_size=10)
+     + theme_grey(base_size=10, base_family=FONT)
      + theme(figure_size=(9.2, 5.4), plot_title=element_text(weight="bold", size=12),
              plot_subtitle=element_text(color=INK_MUTED, size=8.5),
              plot_caption=element_text(color=INK_MUTED, size=7.5, ha="left"),

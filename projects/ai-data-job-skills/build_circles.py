@@ -64,7 +64,12 @@ out = {
 # the share of DATA SCIENTIST ads that sit in the centre, and of the centre that is not them
 ds = df.family == "Data Scientist"
 out["data_scientist_in_centre"] = pct(REGIONS["111"][ds])
-out["centre_not_data_scientist"] = 100 - out["centre_title_pct"]
+# Measured against Data Scientist itself, NOT against whichever title is largest.
+# Until 2026-12-19 this was `100 - centre_title_pct`, which is the same number
+# only while Data Scientist is the centre's largest title. At the December
+# refresh AI Engineer overtook it and the page would have reported "not AI
+# Engineer" under a sentence about Data Scientist.
+out["centre_not_data_scientist"] = 100 - round(100 * (df.family[REGIONS["111"]] == "Data Scientist").mean())
 # The page describes what is in each circle. Emit the members so prose cannot
 # drift from the clustering: the six most-required labels, and the full list.
 LAB = {v["id"]: v["label"] for v in json.load(open(HERE / "data" / "skills.json"))}
@@ -74,6 +79,29 @@ for _k, _name in [("eng", "Engineering, deployment & AI"), ("data", "Data platfo
     _top = df[_cols].mean().sort_values(ascending=False).index.tolist()
     out[f"members_{_k}"] = ", ".join(LAB.get(c[4:], c[4:]) for c in _top[:6])
     out[f"members_{_k}_all"] = ", ".join(sorted(LAB.get(c[4:], c[4:]) for c in _cols))
+
+# Where machine learning falls. The page used to state "classical ML, deep
+# learning and computer vision cluster here" under Statistics & inference; at
+# the December refresh the clustering moved the last two into the engineering
+# group and the sentence became false. It is generated now, so it follows.
+_home = {s: next(k for k, cols in C.circles(df).items() if f"req_{s}" in cols)
+         for s in ("classical_ml", "deep_learning", "computer_vision")}
+_GROUP = {"Engineering, deployment & AI": "the engineering group, with LLM work",
+          "Data platform": "the data-platform group", "_ground": "the communication group"}
+_here = [LAB[s] for s, g in _home.items() if g == "Statistics & inference"]
+_away: dict[str, list[str]] = {}
+for s, g in _home.items():
+    if g != "Statistics & inference":
+        _away.setdefault(g, []).append(LAB[s].lower())
+_and = lambda xs: xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+_parts = []
+if _here:
+    _h = [_here[0]] + [x.lower() for x in _here[1:]]
+    _parts.append(f"{_and(_h)} cluster{'s' if len(_h) == 1 else ''} here"
+                  + ("" if _away else ", not with LLM work"))
+for g, xs in _away.items():
+    _parts.append(f"{_and(xs)} fall{'s' if len(xs) == 1 else ''} in {_GROUP[g]}")
+out["ml_home"] = "; ".join(_parts)[:1].upper() + "; ".join(_parts)[1:] + "."
 
 (HERE / "data" / "circles-2026.json").write_text(json.dumps(out, indent=2) + "\n")
 
